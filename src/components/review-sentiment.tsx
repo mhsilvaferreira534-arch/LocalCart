@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from 'react';
@@ -9,28 +10,27 @@ interface ReviewSentimentProps {
   sentiment: string | undefined;
 }
 
+const calculateScore = (sentiment: string | undefined) => {
+  if (!sentiment) return 50;
+  const lowerSentiment = sentiment.toLowerCase();
+  if (lowerSentiment.includes('overwhelmingly positive')) return 95;
+  if (lowerSentiment.includes('positive')) return 80;
+  if (lowerSentiment.includes('mostly positive')) return 70;
+  if (lowerSentiment.includes('neutral') || lowerSentiment.includes('mixed')) return 50;
+  if (lowerSentiment.includes('mostly negative')) return 30;
+  if (lowerSentiment.includes('negative')) return 20;
+  return 50;
+};
+
 export function ReviewSentiment({ sentiment }: ReviewSentimentProps) {
   const [progress, setProgress] = useState(0);
+  const score = calculateScore(sentiment);
 
   useEffect(() => {
     // Animate progress bar on mount
-    const timer = setTimeout(() => setProgress(calculateScore(sentiment)), 100);
+    const timer = setTimeout(() => setProgress(score), 100);
     return () => clearTimeout(timer);
-  }, [sentiment]);
-
-  const calculateScore = (sentiment: string | undefined) => {
-    if (!sentiment) return 50;
-    const lowerSentiment = sentiment.toLowerCase();
-    if (lowerSentiment.includes('overwhelmingly positive')) return 95;
-    if (lowerSentiment.includes('positive')) return 80;
-    if (lowerSentiment.includes('mostly positive')) return 70;
-    if (lowerSentiment.includes('neutral') || lowerSentiment.includes('mixed')) return 50;
-    if (lowerSentiment.includes('mostly negative')) return 30;
-    if (lowerSentiment.includes('negative')) return 20;
-    return 50;
-  };
-  
-  const score = calculateScore(sentiment);
+  }, [score]);
 
   const getSentimentIcon = () => {
     if (score >= 70) return <Smile className="h-6 w-6 text-green-500" />;
