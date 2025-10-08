@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { createContext, useContext, useReducer, ReactNode, useEffect } from 'react';
@@ -67,18 +68,31 @@ const cartReducer = (state: CartState, action: CartAction): CartState => {
   }
 };
 
+const getInitialCartState = (): CartItem[] => {
+  if (typeof window === 'undefined') {
+    return [];
+  }
+  try {
+    const item = window.localStorage.getItem('cart');
+    return item ? JSON.parse(item) : [];
+  } catch (error) {
+    console.warn(`Error reading localStorage key “cart”:`, error);
+    return [];
+  }
+};
+
+
 export const CartProvider = ({ children }: { children: ReactNode }) => {
-  const [persistedCart, setPersistedCart] = useLocalStorage<CartItem[]>('cart', []);
+  const [state, dispatch] = useReducer(cartReducer, { items: getInitialCartState() });
   const [orders, setOrders] = useLocalStorage<Order[]>('orders', []);
-  const [state, dispatch] = useReducer(cartReducer, { items: [] });
   
   useEffect(() => {
-    dispatch({ type: 'SET_CART', payload: persistedCart });
-  }, [persistedCart]);
-
-  useEffect(() => {
-    setPersistedCart(state.items);
-  }, [state.items, setPersistedCart]);
+    try {
+      window.localStorage.setItem('cart', JSON.stringify(state.items));
+    } catch (error) {
+      console.warn(`Error setting localStorage key “cart”:`, error);
+    }
+  }, [state.items]);
 
   const addItem = (item: Omit<CartItem, 'quantity'>, quantity = 1) => {
     dispatch({ type: 'ADD_ITEM', payload: { ...item, quantity } });
