@@ -9,6 +9,7 @@ export const products: Product[] = [
       'The Aura Chair combines minimalist design with maximum comfort. Its ergonomic support system is perfect for long hours of work or relaxation. Made with sustainable materials, it\'s a chair that feels good and you can feel good about.',
     price: 349.99,
     imageUrlId: 'chair',
+    category: 'Office',
     reviews: [
       {
         id: 'r1',
@@ -34,6 +35,7 @@ export const products: Product[] = [
       'Illuminate your workspace with the Lumo Desk Lamp. Featuring adjustable brightness and color temperature, this LED lamp provides perfect lighting for any task. Its sleek aluminum body adds a touch of modern elegance to any desk.',
     price: 89.99,
     imageUrlId: 'lamp',
+    category: 'Office',
     reviews: [
       {
         id: 'r3',
@@ -59,6 +61,7 @@ export const products: Product[] = [
       'The Nomad Backpack is designed for the urban explorer. With a padded laptop compartment, multiple pockets, and a water-resistant exterior, it\'s ready for your daily commute or a weekend getaway. Stylish, durable, and functional.',
     price: 129.99,
     imageUrlId: 'backpack',
+    category: 'Accessories',
     reviews: [
       {
         id: 'r5',
@@ -84,6 +87,7 @@ export const products: Product[] = [
       'The Hydro Smart Bottle tracks your water intake and glows to remind you to drink. Sync it with our app to set goals and monitor your hydration. It\'s the smartest way to stay hydrated throughout the day.',
     price: 59.99,
     imageUrlId: 'bottle',
+    category: 'Accessories',
     reviews: [
        {
         id: 'r7',
@@ -102,6 +106,7 @@ export const products: Product[] = [
       'The Zenith Smartwatch is the ultimate wearable for a connected life. Track your workouts, monitor your heart rate, receive notifications, and more, all from your wrist. With a vibrant display and a week-long battery life, it keeps up with your busy lifestyle.',
     price: 249.99,
     imageUrlId: 'smartwatch',
+    category: 'Electronics',
     reviews: [
       {
         id: 'r8',
@@ -120,6 +125,7 @@ export const products: Product[] = [
       'The Echo Wireless Speaker delivers immersive, 360° audio in a compact package. Connect via Bluetooth and enjoy crisp highs and deep bass for hours on end. Its portable design means you can take the party anywhere.',
     price: 149.99,
     imageUrlId: 'speaker',
+    category: 'Electronics',
     reviews: [],
   },
   {
@@ -130,6 +136,7 @@ export const products: Product[] = [
       'Start your day right with the Terra Coffee Mug. Crafted from high-quality ceramic with a comfortable grip and a modern matte finish, it keeps your coffee hot and your hands comfortable. A simple, elegant design for your daily brew.',
     price: 24.99,
     imageUrlId: 'mug',
+    category: 'Home',
     reviews: [
        {
         id: 'r9',
@@ -148,6 +155,47 @@ export const products: Product[] = [
       'Brighten up your workspace with the Solstice Desk Plant. This low-maintenance succulent comes in a stylish ceramic pot, adding a splash of green to your desk or shelf. It\'s the perfect way to bring a bit of nature into your home or office.',
     price: 34.99,
     imageUrlId: 'plant',
+    category: 'Office',
+    reviews: [],
+  },
+  {
+    id: '9',
+    name: 'Apex Gaming Mouse',
+    description: 'Precision and speed for the win.',
+    longDescription: 'Gain a competitive edge with the Apex Gaming Mouse. Featuring a high-precision sensor, customizable RGB lighting, and programmable buttons, it\'s engineered for peak performance and comfort during long gaming sessions.',
+    price: 79.99,
+    imageUrlId: 'mouse',
+    category: 'Electronics',
+    reviews: [],
+  },
+  {
+    id: '10',
+    name: 'Driftwood Scented Candle',
+    description: 'Relaxing and calming aroma.',
+    longDescription: 'Unwind with the soothing scent of our Driftwood Scented Candle. Made with natural soy wax and essential oils, it evokes the calming essence of a seaside escape. Perfect for creating a tranquil atmosphere in any room.',
+    price: 29.99,
+    imageUrlId: 'candle',
+    category: 'Home',
+    reviews: [],
+  },
+  {
+    id: '11',
+    name: 'Stellar Notebook Set',
+    description: 'Three sleek notebooks for your ideas.',
+    longDescription: 'Capture your thoughts and inspiration in the Stellar Notebook Set. This set of three notebooks features high-quality paper and minimalist covers. They are perfect for journaling, note-taking, or sketching on the go.',
+    price: 22.99,
+    imageUrlId: 'notebooks',
+    category: 'Office',
+    reviews: [],
+  },
+  {
+    id: '12',
+    name: 'Canvas Tote Bag',
+    description: 'Stylish, durable, and versatile.',
+    longDescription: 'Our Canvas Tote Bag is the perfect blend of style and function. Made from heavy-duty canvas, it\'s spacious enough for your daily essentials, from groceries to a laptop. An eco-friendly choice for everyday use.',
+    price: 45.00,
+    imageUrlId: 'tote',
+    category: 'Accessories',
     reviews: [],
   }
 ];

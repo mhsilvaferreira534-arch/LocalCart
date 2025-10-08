@@ -3,50 +3,74 @@
     {
       "id": "chair",
       "description": "A modern ergonomic chair",
-      "imageUrl": "https://picsum.photos/seed/modern-office-chair/600/600",
+      "imageUrl": "https://picsum.photos/seed/office-chair/600/600",
       "imageHint": "ergonomic chair"
     },
     {
       "id": "lamp",
       "description": "A sleek and modern desk lamp",
-      "imageUrl": "https://picsum.photos/seed/led-desk-lamp/600/600",
+      "imageUrl": "https://picsum.photos/seed/desk-lamp/600/600",
       "imageHint": "modern lamp"
     },
     {
       "id": "backpack",
       "description": "A minimalist backpack for everyday use",
-      "imageUrl": "https://picsum.photos/seed/stylish-backpack/600/600",
+      "imageUrl": "https://picsum.photos/seed/commuter-backpack/600/600",
       "imageHint": "durable backpack"
     },
     {
       "id": "bottle",
       "description": "A smart water bottle that tracks your intake",
-      "imageUrl": "https://picsum.photos/seed/smart-water-bottle/600/600",
+      "imageUrl": "https://picsum.photos/seed/water-bottle/600/600",
       "imageHint": "reusable bottle"
     },
     {
       "id": "smartwatch",
       "description": "A sleek smartwatch with fitness tracking",
-      "imageUrl": "https://picsum.photos/seed/fitness-smartwatch/600/600",
+      "imageUrl": "https://picsum.photos/seed/smart-watch/600/600",
       "imageHint": "sleek smartwatch"
     },
     {
       "id": "speaker",
       "description": "A portable wireless bluetooth speaker",
-      "imageUrl": "https://picsum.photos/seed/bluetooth-speaker/600/600",
+      "imageUrl": "https://picsum.photos/seed/portable-speaker/600/600",
       "imageHint": "wireless speaker"
     },
     {
       "id": "mug",
       "description": "A ceramic coffee mug",
-      "imageUrl": "https://picsum.photos/seed/ceramic-mug/600/600",
-      "imageHint": "coffee mug"
+      "imageUrl": "https://picsum.photos/seed/coffee-mug/600/600",
+      "imageHint": "ceramic mug"
     },
     {
       "id": "plant",
       "description": "A small potted plant for a desk",
-      "imageUrl": "https://picsum.photos/seed/desk-plant/600/600",
+      "imageUrl": "https://picsum.photos/seed/succulent-plant/600/600",
       "imageHint": "potted plant"
+    },
+    {
+      "id": "mouse",
+      "description": "A high-performance gaming mouse",
+      "imageUrl": "https://picsum.photos/seed/gaming-mouse/600/600",
+      "imageHint": "gaming mouse"
+    },
+    {
+      "id": "candle",
+      "description": "A scented candle in a glass jar",
+      "imageUrl": "https://picsum.photos/seed/scented-candle/600/600",
+      "imageHint": "soy candle"
+    },
+    {
+      "id": "notebooks",
+      "description": "A set of three stylish notebooks",
+      "imageUrl": "https://picsum.photos/seed/notebook-set/600/600",
+      "imageHint": "journal notebook"
+    },
+    {
+      "id": "tote",
+      "description": "A durable canvas tote bag",
+      "imageUrl": "https://picsum.photos/seed/canvas-tote/600/600",
+      "imageHint": "tote bag"
     }
   ]
 }

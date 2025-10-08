@@ -7,6 +7,7 @@ export type Product = {
   longDescription: string;
   price: number;
   imageUrlId: string;
+  category: string;
   reviews: Review[];
 };
 
