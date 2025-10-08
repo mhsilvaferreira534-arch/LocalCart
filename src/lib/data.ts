@@ -94,4 +94,60 @@ export const products: Product[] = [
       },
     ],
   },
+  {
+    id: '5',
+    name: 'Zenith Smartwatch',
+    description: 'Track your fitness, stay connected.',
+    longDescription:
+      'The Zenith Smartwatch is the ultimate wearable for a connected life. Track your workouts, monitor your heart rate, receive notifications, and more, all from your wrist. With a vibrant display and a week-long battery life, it keeps up with your busy lifestyle.',
+    price: 249.99,
+    imageUrlId: 'smartwatch',
+    reviews: [
+      {
+        id: 'r8',
+        author: 'Alex G.',
+        rating: 5,
+        text: 'This smartwatch is incredible! The battery life is amazing and it tracks my runs perfectly.',
+        date: '2023-11-01',
+      },
+    ],
+  },
+  {
+    id: '6',
+    name: 'Echo Wireless Speaker',
+    description: 'Rich sound that fills any room.',
+    longDescription:
+      'The Echo Wireless Speaker delivers immersive, 360° audio in a compact package. Connect via Bluetooth and enjoy crisp highs and deep bass for hours on end. Its portable design means you can take the party anywhere.',
+    price: 149.99,
+    imageUrlId: 'speaker',
+    reviews: [],
+  },
+  {
+    id: '7',
+    name: 'Terra Coffee Mug',
+    description: 'The perfect mug for your morning ritual.',
+    longDescription:
+      'Start your day right with the Terra Coffee Mug. Crafted from high-quality ceramic with a comfortable grip and a modern matte finish, it keeps your coffee hot and your hands comfortable. A simple, elegant design for your daily brew.',
+    price: 24.99,
+    imageUrlId: 'mug',
+    reviews: [
+       {
+        id: 'r9',
+        author: 'Linda H.',
+        rating: 5,
+        text: 'I love this mug. It has a great feel and keeps my coffee warm for a long time. Simple and beautiful.',
+        date: '2023-11-15',
+      },
+    ],
+  },
+  {
+    id: '8',
+    name: 'Solstice Desk Plant',
+    description: 'Bring a touch of nature indoors.',
+    longDescription:
+      'Brighten up your workspace with the Solstice Desk Plant. This low-maintenance succulent comes in a stylish ceramic pot, adding a splash of green to your desk or shelf. It\'s the perfect way to bring a bit of nature into your home or office.',
+    price: 34.99,
+    imageUrlId: 'plant',
+    reviews: [],
+  }
 ];
