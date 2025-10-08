@@ -1,6 +1,7 @@
+
 "use client";
 
-import { useState, useEffect, useTransition } from 'react';
+import { useState, useEffect, useTransition, useCallback } from 'react';
 import type { Product, Review, ProductAnalysis } from '@/lib/types';
 import { analyzeProductReviews } from '@/ai/flows/analyze-product-reviews';
 import { ReviewList } from './review-list';
@@ -20,7 +21,7 @@ export function ProductReviews({ product }: ProductReviewsProps) {
   const [isAnalyzing, startTransition] = useTransition();
   const { toast } = useToast();
 
-  const handleAnalyzeReviews = () => {
+  const handleAnalyzeReviews = useCallback(() => {
     startTransition(async () => {
       if (reviews.length === 0) {
         setAnalysis(null);
@@ -41,12 +42,11 @@ export function ProductReviews({ product }: ProductReviewsProps) {
         });
       }
     });
-  };
+  }, [reviews, product.name, toast]);
 
   useEffect(() => {
     handleAnalyzeReviews();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [reviews]);
+  }, [handleAnalyzeReviews]);
 
 
   const handleAddReview = (newReviewData: Omit<Review, 'id' | 'date'>) => {
