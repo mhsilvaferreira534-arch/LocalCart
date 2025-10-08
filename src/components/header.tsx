@@ -1,7 +1,7 @@
 "use client";
 
 import Link from 'next/link';
-import { ShoppingCart, Package } from 'lucide-react';
+import { ShoppingCart, Package, Settings } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { useCart } from '@/context/cart-context';
@@ -31,8 +31,11 @@ export function Header() {
           <Link href="/orders" className="transition-colors hover:text-foreground/80 text-foreground/60">
             Orders
           </Link>
+          <Link href="/settings" className="transition-colors hover:text-foreground/80 text-foreground/60">
+            Settings
+          </Link>
         </nav>
-        <div className="flex items-center justify-end">
+        <div className="flex items-center justify-end space-x-2">
            <Sheet>
             <SheetTrigger asChild>
                <Button variant="ghost" size="icon" className="relative">
