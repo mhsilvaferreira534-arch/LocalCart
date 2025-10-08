@@ -1,0 +1,87 @@
+"use client";
+
+import Image from 'next/image';
+import useLocalStorage from '@/hooks/use-local-storage';
+import type { Order } from '@/lib/types';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/components/ui/accordion';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { getPlaceholderImage } from '@/lib/placeholder-images';
+import { PackageSearch } from 'lucide-react';
+import { Separator } from '@/components/ui/separator';
+
+export default function OrdersPage() {
+  const [orders] = useLocalStorage<Order[]>('orders', []);
+  const sortedOrders = [...orders].reverse();
+
+  return (
+    <div className="container mx-auto max-w-4xl px-4 py-8">
+      <h1 className="mb-8 text-3xl font-bold tracking-tight md:text-4xl font-headline">Order History</h1>
+      {sortedOrders.length === 0 ? (
+        <div className="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-muted-foreground/30 bg-muted/20 py-24 text-center">
+            <PackageSearch className="h-16 w-16 text-muted-foreground" />
+            <h2 className="mt-4 text-xl font-semibold">No orders yet</h2>
+            <p className="mt-2 text-muted-foreground">You haven&apos;t placed any orders.</p>
+        </div>
+      ) : (
+        <Card>
+          <CardContent className="p-0">
+            <Accordion type="single" collapsible className="w-full">
+              {sortedOrders.map((order) => (
+                <AccordionItem value={order.id} key={order.id}>
+                  <AccordionTrigger className="px-6 py-4 hover:bg-muted/50">
+                    <div className="flex w-full items-center justify-between">
+                      <div className='text-left'>
+                        <p className="font-medium">Order #{order.id.slice(0, 8)}</p>
+                        <p className="text-sm text-muted-foreground">Placed on {order.date}</p>
+                      </div>
+                      <p className="text-lg font-semibold text-primary">${order.total.toFixed(2)}</p>
+                    </div>
+                  </AccordionTrigger>
+                  <AccordionContent className="px-6 pb-4">
+                    <div className="space-y-4">
+                      <Separator />
+                      <h4 className="font-semibold">Items</h4>
+                      {order.items.map((item) => {
+                        const image = getPlaceholderImage(item.imageUrlId);
+                        return (
+                          <div key={item.id} className="flex items-center justify-between">
+                            <div className="flex items-center gap-4">
+                              {image && (
+                                <Image
+                                  src={image.imageUrl}
+                                  alt={item.name}
+                                  width={64}
+                                  height={64}
+                                  className="rounded-md object-cover"
+                                  data-ai-hint={image.imageHint}
+                                />
+                              )}
+                              <div>
+                                <p className="font-medium">{item.name}</p>
+                                <p className="text-sm text-muted-foreground">
+                                  {item.quantity} x ${item.price.toFixed(2)}
+                                </p>
+                              </div>
+                            </div>
+                            <p className="font-medium">
+                              ${(item.price * item.quantity).toFixed(2)}
+                            </p>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </CardContent>
+        </Card>
+      )}
+    </div>
+  );
+}

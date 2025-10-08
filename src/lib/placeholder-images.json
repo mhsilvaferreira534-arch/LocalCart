@@ -1,3 +1,28 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "chair",
+      "description": "A modern ergonomic chair",
+      "imageUrl": "https://picsum.photos/seed/chair/600/600",
+      "imageHint": "modern chair"
+    },
+    {
+      "id": "lamp",
+      "description": "A sleek and modern desk lamp",
+      "imageUrl": "https://picsum.photos/seed/lamp/600/600",
+      "imageHint": "desk lamp"
+    },
+    {
+      "id": "backpack",
+      "description": "A minimalist backpack for everyday use",
+      "imageUrl": "https://picsum.photos/seed/backpack/600/600",
+      "imageHint": "minimalist backpack"
+    },
+    {
+      "id": "bottle",
+      "description": "A smart water bottle that tracks your intake",
+      "imageUrl": "https://picsum.photos/seed/bottle/600/600",
+      "imageHint": "water bottle"
+    }
+  ]
 }
