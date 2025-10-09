@@ -184,7 +184,34 @@
             "description": "Verwalten Sie Ihre Lieferadressen.",
             "empty_title": "Keine Adressen gefunden",
             "empty_desc": "Fügen Sie eine neue Adresse hinzu, um zu beginnen.",
-            "add_button": "Adresse hinzufügen"
+            "add_button": "Adresse hinzufügen",
+            "add_title": "Eine neue Adresse hinzufügen",
+            "edit_title": "Adresse bearbeiten",
+            "edit_button": "Bearbeiten",
+            "delete_button": "Löschen",
+            "type_home": "Zuhause",
+            "type_work": "Arbeit",
+            "type_other": "Andere",
+            "form": {
+                "type": "Typ",
+                "select_type": "Wählen Sie einen Adresstyp",
+                "street": "Straße",
+                "street_placeholder": "Musterstraße 123",
+                "city": "Stadt",
+                "state": "Bundesland / Provinz",
+                "zipCode": "PLZ / Postleitzahl",
+                "country": "Land",
+                "save": "Adresse speichern",
+                "cancel": "Abbrechen"
+            },
+            "errors": {
+                "type_required": "Bitte wählen Sie einen Adresstyp.",
+                "street_required": "Straßenadresse ist erforderlich.",
+                "city_required": "Stadt ist erforderlich.",
+                "state_required": "Bundesland oder Provinz ist erforderlich.",
+                "zipCode_required": "Postleitzahl ist erforderlich.",
+                "country_required": "Land ist erforderlich."
+            }
         },
         "payment": {
             "title": "Zahlung",

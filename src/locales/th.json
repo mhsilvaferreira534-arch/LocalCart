@@ -184,7 +184,34 @@
             "description": "จัดการที่อยู่สำหรับจัดส่งของคุณ",
             "empty_title": "ไม่พบที่อยู่",
             "empty_desc": "เพิ่มที่อยู่ใหม่เพื่อเริ่มต้น",
-            "add_button": "เพิ่มที่อยู่"
+            "add_button": "เพิ่มที่อยู่",
+            "add_title": "เพิ่มที่อยู่ใหม่",
+            "edit_title": "แก้ไขที่อยู่",
+            "edit_button": "แก้ไข",
+            "delete_button": "ลบ",
+            "type_home": "บ้าน",
+            "type_work": "ที่ทำงาน",
+            "type_other": "อื่นๆ",
+            "form": {
+                "type": "ประเภท",
+                "select_type": "เลือกประเภทที่อยู่",
+                "street": "ถนน",
+                "street_placeholder": "123 ถนนหลัก",
+                "city": "เมือง",
+                "state": "จังหวัด",
+                "zipCode": "รหัสไปรษณีย์",
+                "country": "ประเทศ",
+                "save": "บันทึกที่อยู่",
+                "cancel": "ยกเลิก"
+            },
+            "errors": {
+                "type_required": "กรุณาเลือกประเภทที่อยู่",
+                "street_required": "ที่อยู่ถนนเป็นสิ่งจำเป็น",
+                "city_required": "เมืองเป็นสิ่งจำเป็น",
+                "state_required": "จังหวัดเป็นสิ่งจำเป็น",
+                "zipCode_required": "รหัสไปรษณีย์เป็นสิ่งจำเป็น",
+                "country_required": "ประเทศเป็นสิ่งจำเป็น"
+            }
         },
         "payment": {
             "title": "การชำระเงิน",

@@ -35,6 +35,33 @@
         "lastName",
         "registrationDate"
       ]
+    },
+    "Address": {
+      "title": "Address",
+      "type": "object",
+      "description": "Represents a user's shipping address.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["Home", "Work", "Other"]
+        },
+        "street": {
+          "type": "string"
+        },
+        "city": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "zipCode": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        }
+      },
+      "required": ["type", "street", "city", "state", "zipCode", "country"]
     }
   },
   "auth": {
@@ -52,10 +79,16 @@
             "$ref": "#/backend/entities/UserAccount"
           },
           "description": "Stores user account information. Uses path-based ownership, simplifying security rules as only the authenticated user can access their own account.",
-          "params": [
+          "subcollections": [
             {
-              "name": "userId",
-              "description": "The unique identifier for the user.  This parameter ensures that only the authenticated user (request.auth.uid) can access data under their respective user ID."
+              "path": "addresses",
+              "definition": {
+                "entityName": "Address",
+                "schema": {
+                  "$ref": "#/backend/entities/Address"
+                },
+                "description": "Stores the user's shipping addresses."
+              }
             }
           ]
         }

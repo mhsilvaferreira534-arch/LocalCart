@@ -45,3 +45,13 @@ export type UserAccount = {
   lastName: string;
   registrationDate: string;
 };
+
+export type Address = {
+  id?: string;
+  type: 'Home' | 'Work' | 'Other';
+  street: string;
+  city: string;
+  state: string;
+  zipCode: string;
+  country: string;
+};

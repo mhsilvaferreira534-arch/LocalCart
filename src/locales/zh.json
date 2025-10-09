@@ -184,7 +184,34 @@
             "description": "管理您的送货地址。",
             "empty_title": "未找到地址",
             "empty_desc": "添加新地址以开始。",
-            "add_button": "添加地址"
+            "add_button": "添加地址",
+            "add_title": "添加新地址",
+            "edit_title": "编辑地址",
+            "edit_button": "编辑",
+            "delete_button": "删除",
+            "type_home": "家",
+            "type_work": "公司",
+            "type_other": "其他",
+            "form": {
+                "type": "类型",
+                "select_type": "选择地址类型",
+                "street": "街道",
+                "street_placeholder": "主街123号",
+                "city": "城市",
+                "state": "省/州",
+                "zipCode": "邮政编码",
+                "country": "国家",
+                "save": "保存地址",
+                "cancel": "取消"
+            },
+            "errors": {
+                "type_required": "请选择地址类型。",
+                "street_required": "街道地址是必需的。",
+                "city_required": "城市是必需的。",
+                "state_required": "省/州是必需的。",
+                "zipCode_required": "邮政编码是必需的。",
+                "country_required": "国家是必需的。"
+            }
         },
         "payment": {
             "title": "付款",

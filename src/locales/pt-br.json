@@ -184,7 +184,34 @@
             "description": "Gerencie seus endereços de entrega.",
             "empty_title": "Nenhum endereço encontrado",
             "empty_desc": "Adicione um novo endereço para começar.",
-            "add_button": "Adicionar Endereço"
+            "add_button": "Adicionar Endereço",
+            "add_title": "Adicionar um novo endereço",
+            "edit_title": "Editar endereço",
+            "edit_button": "Editar",
+            "delete_button": "Excluir",
+            "type_home": "Casa",
+            "type_work": "Trabalho",
+            "type_other": "Outro",
+            "form": {
+                "type": "Tipo",
+                "select_type": "Selecione um tipo de endereço",
+                "street": "Rua",
+                "street_placeholder": "Rua Principal, 123",
+                "city": "Cidade",
+                "state": "Estado / Província",
+                "zipCode": "CEP / Código Postal",
+                "country": "País",
+                "save": "Salvar Endereço",
+                "cancel": "Cancelar"
+            },
+            "errors": {
+                "type_required": "Por favor, selecione um tipo de endereço.",
+                "street_required": "O endereço da rua é obrigatório.",
+                "city_required": "A cidade é obrigatória.",
+                "state_required": "O estado ou província é obrigatório.",
+                "zipCode_required": "O CEP ou código postal é obrigatório.",
+                "country_required": "O país é obrigatório."
+            }
         },
         "payment": {
             "title": "Pagamento",

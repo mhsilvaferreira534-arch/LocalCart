@@ -2,18 +2,20 @@
 
 import { useUser, useAuth } from '@/firebase';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useLanguage } from '@/context/language-context';
 import { PrivateRoute } from '@/components/private-route';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { PackageSearch, CreditCard, Home, User as UserIcon, Bell } from 'lucide-react';
+import { CreditCard, Home, Bell, PackageSearch } from 'lucide-react';
 import { useDoc } from '@/firebase/firestore/use-doc';
 import { useMemo } from 'react';
 import { doc, getFirestore } from 'firebase/firestore';
 import type { UserAccount } from '@/lib/types';
 import { Skeleton } from '@/components/ui/skeleton';
 import OrdersPage from '../orders/page';
+import { AddressesTab } from './addresses-tab';
+import { CardDescription } from '@/components/ui/card';
 
 function AccountPage() {
   const { user, isUserLoading } = useUser();
@@ -105,20 +107,7 @@ function AccountPage() {
         </TabsContent>
         
         <TabsContent value="addresses">
-           <Card>
-            <CardHeader>
-              <CardTitle>{t('account.addresses.title')}</CardTitle>
-              <CardDescription>{t('account.addresses.description')}</CardDescription>
-            </CardHeader>
-            <CardContent>
-               <div className="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-muted-foreground/30 bg-muted/20 py-24 text-center">
-                  <Home className="h-16 w-16 text-muted-foreground" />
-                  <h2 className="mt-4 text-xl font-semibold">{t('account.addresses.empty_title')}</h2>
-                  <p className="mt-2 text-muted-foreground">{t('account.addresses.empty_desc')}</p>
-                  <Button className="mt-4">{t('account.addresses.add_button')}</Button>
-              </div>
-            </CardContent>
-          </Card>
+          <AddressesTab />
         </TabsContent>
 
         <TabsContent value="payment">

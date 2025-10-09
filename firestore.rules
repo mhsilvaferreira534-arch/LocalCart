@@ -1,57 +1,47 @@
 /**
- * @fileoverview Firestore Security Rules for LocalCart application.
+ * @file Firestore Security Rules for LocalCart Application
  *
  * Core Philosophy:
- * This ruleset enforces a strict user-ownership model for user accounts.
- * Each user has full access only to their own data, and no access to others' data.
+ * This ruleset enforces a strict user-ownership model, ensuring that each user can only access and modify their own data.
  *
  * Data Structure:
- * User account data is stored under the `/users/{userId}` path, where `{userId}`
- * corresponds to the Firebase Authentication UID.
+ * All user data is stored under the `/users/{userId}` path, where `{userId}` corresponds to the user's unique ID.
  *
  * Key Security Decisions:
- * - Users can only read and write their own user document.
- * - No user listing is allowed.
+ * - Users can only access their own documents.
+ * - Listing of users is disallowed for privacy.
+ * - Write access to a user document is only allowed if the authenticated user ID matches the document ID.
  *
+ * Denormalization for Authorization:
+ * To avoid costly `get()` calls, the rules assume that any data required for authorization is denormalized directly onto the documents being secured.  For example, the `/users/{userId}` document's ID *is* the `userId`.
  */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
-     * @description Controls access to user account documents.
+     * @description Secure user account information. Only the authenticated user can access their own account.
      * @path /users/{userId}
-     * @allow (get) Authenticated user can read their own profile.
-     * @allow (create) Authenticated user can create their own profile (self-registration).
-     * @allow (update) Authenticated user can update their own profile.
-     * @allow (delete) Authenticated user can delete their own profile.
-     * @deny (get) Authenticated user cannot read another user's profile.
-     * @deny (create) Authenticated user cannot create a profile with a mismatched user ID.
-     * @deny (update) Authenticated user cannot update another user's profile.
-     * @deny (delete) Authenticated user cannot delete another user's profile.
+     * @allow (get, create, update, delete) - User with UID 'user123' can access /users/user123.
+     * @deny (get, create, update, delete) - User with UID 'user456' cannot access /users/user123.
      * @principle Enforces document ownership for all operations.
      */
     match /users/{userId} {
-      // Helper function to check if the user is signed in
-      function isSignedIn() {
-        return request.auth != null;
-      }
-
-      // Helper function to check if the requested user ID matches the authenticated user's ID.
+      // Helper function to check if the request is from the owner of the document
       function isOwner(userId) {
-        return isSignedIn() && request.auth.uid == userId;
+        return request.auth.uid == userId;
       }
 
-      //Helper function to check if the user is an existing owner (exists and is owner)
+      // Helper function to check if the request is from an existing owner of the document.
       function isExistingOwner(userId) {
         return isOwner(userId) && resource != null;
       }
 
-      // Read Rules
+      // Read rules: Only the owner can read their own document.
       allow get: if isOwner(userId);
       allow list: if false;
 
-      // Write Rules
+      // Write rules: Only the owner can create, update, or delete their own document.
       allow create: if isOwner(userId) && request.resource.data.id == userId;
       allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
       allow delete: if isExistingOwner(userId);

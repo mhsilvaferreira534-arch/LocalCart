@@ -184,7 +184,34 @@
             "description": "Faça a gestão das suas moradas de envio.",
             "empty_title": "Nenhuma morada encontrada",
             "empty_desc": "Adicione uma nova morada para começar.",
-            "add_button": "Adicionar Morada"
+            "add_button": "Adicionar Morada",
+            "add_title": "Adicionar uma nova morada",
+            "edit_title": "Editar morada",
+            "edit_button": "Editar",
+            "delete_button": "Eliminar",
+            "type_home": "Casa",
+            "type_work": "Trabalho",
+            "type_other": "Outra",
+            "form": {
+                "type": "Tipo",
+                "select_type": "Selecione um tipo de morada",
+                "street": "Rua",
+                "street_placeholder": "Rua Principal, 123",
+                "city": "Cidade",
+                "state": "Distrito",
+                "zipCode": "Código Postal",
+                "country": "País",
+                "save": "Guardar Morada",
+                "cancel": "Cancelar"
+            },
+            "errors": {
+                "type_required": "Por favor, selecione um tipo de morada.",
+                "street_required": "A morada da rua é obrigatória.",
+                "city_required": "A cidade é obrigatória.",
+                "state_required": "O distrito é obrigatório.",
+                "zipCode_required": "O código postal é obrigatório.",
+                "country_required": "O país é obrigatório."
+            }
         },
         "payment": {
             "title": "Pagamento",

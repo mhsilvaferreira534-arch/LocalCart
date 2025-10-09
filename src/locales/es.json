@@ -184,7 +184,34 @@
             "description": "Gestiona tus direcciones de envío.",
             "empty_title": "No se encontraron direcciones",
             "empty_desc": "Añade una nueva dirección para empezar.",
-            "add_button": "Añadir Dirección"
+            "add_button": "Añadir Dirección",
+            "add_title": "Añadir una nueva dirección",
+            "edit_title": "Editar dirección",
+            "edit_button": "Editar",
+            "delete_button": "Eliminar",
+            "type_home": "Casa",
+            "type_work": "Trabajo",
+            "type_other": "Otro",
+            "form": {
+                "type": "Tipo",
+                "select_type": "Seleccione un tipo de dirección",
+                "street": "Calle",
+                "street_placeholder": "Calle Principal 123",
+                "city": "Ciudad",
+                "state": "Estado / Provincia",
+                "zipCode": "Código Postal",
+                "country": "País",
+                "save": "Guardar Dirección",
+                "cancel": "Cancelar"
+            },
+            "errors": {
+                "type_required": "Por favor, seleccione un tipo de dirección.",
+                "street_required": "La dirección de la calle es obligatoria.",
+                "city_required": "La ciudad es obligatoria.",
+                "state_required": "El estado o provincia es obligatorio.",
+                "zipCode_required": "El código postal es obligatorio.",
+                "country_required": "El país es obligatorio."
+            }
         },
         "payment": {
             "title": "Pago",

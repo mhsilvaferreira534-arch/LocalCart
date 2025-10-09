@@ -184,7 +184,34 @@
             "description": "配送先住所を管理します。",
             "empty_title": "住所が見つかりません",
             "empty_desc": "開始するには新しい住所を追加してください。",
-            "add_button": "住所を追加"
+            "add_button": "住所を追加",
+            "add_title": "新しい住所を追加",
+            "edit_title": "住所を編集",
+            "edit_button": "編集",
+            "delete_button": "削除",
+            "type_home": "自宅",
+            "type_work": "職場",
+            "type_other": "その他",
+            "form": {
+                "type": "タイプ",
+                "select_type": "住所タイプを選択",
+                "street": "通り",
+                "street_placeholder": "メインストリート123",
+                "city": "市",
+                "state": "都道府県",
+                "zipCode": "郵便番号",
+                "country": "国",
+                "save": "住所を保存",
+                "cancel": "キャンセル"
+            },
+            "errors": {
+                "type_required": "住所タイプを選択してください。",
+                "street_required": "通りの住所は必須です。",
+                "city_required": "市は必須です。",
+                "state_required": "都道府県は必須です。",
+                "zipCode_required": "郵便番号は必須です。",
+                "country_required": "国は必須です。"
+            }
         },
         "payment": {
             "title": "支払い",

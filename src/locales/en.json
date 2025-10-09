@@ -184,7 +184,34 @@
             "description": "Manage your shipping addresses.",
             "empty_title": "No addresses found",
             "empty_desc": "Add a new address to get started.",
-            "add_button": "Add Address"
+            "add_button": "Add Address",
+            "add_title": "Add a new address",
+            "edit_title": "Edit address",
+            "edit_button": "Edit",
+            "delete_button": "Delete",
+            "type_home": "Home",
+            "type_work": "Work",
+            "type_other": "Other",
+            "form": {
+                "type": "Type",
+                "select_type": "Select an address type",
+                "street": "Street",
+                "street_placeholder": "123 Main St",
+                "city": "City",
+                "state": "State / Province",
+                "zipCode": "Zip / Postal Code",
+                "country": "Country",
+                "save": "Save Address",
+                "cancel": "Cancel"
+            },
+            "errors": {
+                "type_required": "Please select an address type.",
+                "street_required": "Street address is required.",
+                "city_required": "City is required.",
+                "state_required": "State or province is required.",
+                "zipCode_required": "Zip or postal code is required.",
+                "country_required": "Country is required."
+            }
         },
         "payment": {
             "title": "Payment",
