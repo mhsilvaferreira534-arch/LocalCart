@@ -14,11 +14,31 @@ import { getPlaceholderImage } from '@/lib/placeholder-images';
 import { PackageSearch } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { useLanguage } from '@/context/language-context';
+import { useState, useEffect } from 'react';
 
 export default function OrdersPage() {
   const [orders] = useLocalStorage<Order[]>('orders', []);
   const { t } = useLanguage();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+  
   const sortedOrders = [...orders].reverse();
+
+  if (!mounted) {
+    return (
+       <div className="container mx-auto max-w-4xl px-4 py-8">
+          <h1 className="mb-8 text-3xl font-bold tracking-tight md:text-4xl font-headline">{t('orders.title')}</h1>
+           <div className="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-muted-foreground/30 bg-muted/20 py-24 text-center">
+              <PackageSearch className="h-16 w-16 text-muted-foreground" />
+              <h2 className="mt-4 text-xl font-semibold">{t('orders.no_orders_title')}</h2>
+              <p className="mt-2 text-muted-foreground">{t('orders.no_orders_desc')}</p>
+          </div>
+      </div>
+    );
+  }
 
   return (
     <div className="container mx-auto max-w-4xl px-4 py-8">
