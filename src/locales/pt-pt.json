@@ -2,7 +2,9 @@
     "header": {
         "products": "Produtos",
         "orders": "Encomendas",
-        "settings": "Definições"
+        "settings": "Definições",
+        "account": "Conta",
+        "login": "Iniciar Sessão"
     },
     "home": {
         "title": "Explore os Nossos Produtos",
@@ -138,5 +140,34 @@
         "save_button": "Implementar",
         "saved_title": "Definições Guardadas",
         "saved_desc": "As suas novas definições foram aplicadas."
+    },
+     "login": {
+        "title": "Inicie sessão na sua conta",
+        "description": "Introduza o seu e-mail e palavra-passe para aceder à sua conta.",
+        "email_label": "E-mail",
+        "password_label": "Palavra-passe",
+        "submit_button": "Iniciar Sessão",
+        "no_account": "Não tem uma conta?",
+        "signup_link": "Registe-se",
+        "toast_title": "A tentar iniciar sessão",
+        "toast_description": "Por favor, aguarde enquanto iniciamos a sua sessão."
+    },
+    "signup": {
+        "title": "Criar uma conta",
+        "description": "Introduza o seu e-mail e palavra-passe para criar uma conta.",
+        "email_label": "E-mail",
+        "password_label": "Palavra-passe",
+        "submit_button": "Criar Conta",
+        "has_account": "Já tem uma conta?",
+        "login_link": "Iniciar Sessão",
+        "toast_title": "A criar conta",
+        "toast_description": "Por favor, aguarde enquanto criamos a sua conta."
+    },
+    "account": {
+        "title": "A Minha Conta",
+        "loading": "A carregar detalhes da conta...",
+        "user_info": "Informação do Utilizador",
+        "email": "E-mail",
+        "logout": "Terminar Sessão"
     }
 }

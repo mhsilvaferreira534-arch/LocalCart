@@ -2,7 +2,9 @@
     "header": {
         "products": "製品",
         "orders": "注文",
-        "settings": "設定"
+        "settings": "設定",
+        "account": "アカウント",
+        "login": "ログイン"
     },
     "home": {
         "title": "製品を探す",
@@ -138,5 +140,34 @@
         "save_button": "実装",
         "saved_title": "設定が保存されました",
         "saved_desc": "新しい設定が適用されました。"
+    },
+    "login": {
+        "title": "アカウントにログイン",
+        "description": "メールアドレスとパスワードを入力してアカウントにアクセスしてください。",
+        "email_label": "メールアドレス",
+        "password_label": "パスワード",
+        "submit_button": "ログイン",
+        "no_account": "アカウントをお持ちではありませんか？",
+        "signup_link": "サインアップ",
+        "toast_title": "ログイン試行中",
+        "toast_description": "ログイン中です。しばらくお待ちください。"
+    },
+    "signup": {
+        "title": "アカウントを作成",
+        "description": "メールアドレスとパスワードを入力してアカウントを作成してください。",
+        "email_label": "メールアドレス",
+        "password_label": "パスワード",
+        "submit_button": "アカウントを作成",
+        "has_account": "すでにアカウントをお持ちですか？",
+        "login_link": "ログイン",
+        "toast_title": "アカウント作成中",
+        "toast_description": "アカウントを作成中です。しばらくお待ちください。"
+    },
+    "account": {
+        "title": "マイアカウント",
+        "loading": "アカウント詳細を読み込んでいます...",
+        "user_info": "ユーザー情報",
+        "email": "メールアドレス",
+        "logout": "ログアウト"
     }
 }

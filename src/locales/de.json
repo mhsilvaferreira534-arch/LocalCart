@@ -2,7 +2,9 @@
     "header": {
         "products": "Produkte",
         "orders": "Bestellungen",
-        "settings": "Einstellungen"
+        "settings": "Einstellungen",
+        "account": "Konto",
+        "login": "Anmelden"
     },
     "home": {
         "title": "Entdecken Sie unsere Produkte",
@@ -138,5 +140,34 @@
         "save_button": "Implementieren",
         "saved_title": "Einstellungen gespeichert",
         "saved_desc": "Ihre neuen Einstellungen wurden übernommen."
+    },
+    "login": {
+        "title": "In Ihr Konto einloggen",
+        "description": "Geben Sie Ihre E-Mail-Adresse und Ihr Passwort ein, um auf Ihr Konto zuzugreifen.",
+        "email_label": "E-Mail",
+        "password_label": "Passwort",
+        "submit_button": "Anmelden",
+        "no_account": "Sie haben noch kein Konto?",
+        "signup_link": "Registrieren",
+        "toast_title": "Anmeldeversuch",
+        "toast_description": "Bitte warten Sie, während wir Sie anmelden."
+    },
+    "signup": {
+        "title": "Ein Konto erstellen",
+        "description": "Geben Sie Ihre E-Mail-Adresse und Ihr Passwort ein, um ein Konto zu erstellen.",
+        "email_label": "E-Mail",
+        "password_label": "Passwort",
+        "submit_button": "Konto erstellen",
+        "has_account": "Sie haben bereits ein Konto?",
+        "login_link": "Anmelden",
+        "toast_title": "Konto wird erstellt",
+        "toast_description": "Bitte warten Sie, während wir Ihr Konto erstellen."
+    },
+    "account": {
+        "title": "Mein Konto",
+        "loading": "Kontodetails werden geladen...",
+        "user_info": "Benutzerinformationen",
+        "email": "E-Mail",
+        "logout": "Abmelden"
     }
 }

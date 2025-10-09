@@ -2,7 +2,9 @@
     "header": {
         "products": "Productos",
         "orders": "Pedidos",
-        "settings": "Configuración"
+        "settings": "Configuración",
+        "account": "Cuenta",
+        "login": "Iniciar sesión"
     },
     "home": {
         "title": "Explora Nuestros Productos",
@@ -138,5 +140,34 @@
         "save_button": "Implementar",
         "saved_title": "Configuración Guardada",
         "saved_desc": "Tus nuevas configuraciones han sido aplicadas."
+    },
+    "login": {
+        "title": "Inicia sesión en tu cuenta",
+        "description": "Introduce tu correo electrónico y contraseña para acceder a tu cuenta.",
+        "email_label": "Correo electrónico",
+        "password_label": "Contraseña",
+        "submit_button": "Iniciar sesión",
+        "no_account": "¿No tienes una cuenta?",
+        "signup_link": "Regístrate",
+        "toast_title": "Intentando iniciar sesión",
+        "toast_description": "Por favor, espera mientras te iniciamos sesión."
+    },
+    "signup": {
+        "title": "Crear una cuenta",
+        "description": "Introduce tu correo electrónico y contraseña para crear una cuenta.",
+        "email_label": "Correo electrónico",
+        "password_label": "Contraseña",
+        "submit_button": "Crear cuenta",
+        "has_account": "¿Ya tienes una cuenta?",
+        "login_link": "Iniciar sesión",
+        "toast_title": "Creando cuenta",
+        "toast_description": "Por favor, espera mientras creamos tu cuenta."
+    },
+    "account": {
+        "title": "Mi cuenta",
+        "loading": "Cargando detalles de la cuenta...",
+        "user_info": "Información del usuario",
+        "email": "Correo electrónico",
+        "logout": "Cerrar sesión"
     }
 }

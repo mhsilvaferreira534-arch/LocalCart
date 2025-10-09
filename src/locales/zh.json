@@ -2,7 +2,9 @@
     "header": {
         "products": "产品",
         "orders": "订单",
-        "settings": "设置"
+        "settings": "设置",
+        "account": "账户",
+        "login": "登录"
     },
     "home": {
         "title": "探索我们的产品",
@@ -138,5 +140,34 @@
         "save_button": "实施",
         "saved_title": "设置已保存",
         "saved_desc": "您的新设置已应用。"
+    },
+     "login": {
+        "title": "登录您的账户",
+        "description": "输入您的电子邮件和密码以访问您的账户。",
+        "email_label": "电子邮件",
+        "password_label": "密码",
+        "submit_button": "登录",
+        "no_account": "没有账户？",
+        "signup_link": "注册",
+        "toast_title": "正在尝试登录",
+        "toast_description": "请稍候，我们正在为您登录。"
+    },
+    "signup": {
+        "title": "创建账户",
+        "description": "输入您的电子邮件和密码以创建账户。",
+        "email_label": "电子邮件",
+        "password_label": "密码",
+        "submit_button": "创建账户",
+        "has_account": "已有账户？",
+        "login_link": "登录",
+        "toast_title": "正在创建账户",
+        "toast_description": "请稍候，我们正在为您创建账户。"
+    },
+    "account": {
+        "title": "我的账户",
+        "loading": "正在加载账户详情...",
+        "user_info": "用户信息",
+        "email": "电子邮件",
+        "logout": "注销"
     }
 }

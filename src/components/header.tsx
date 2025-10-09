@@ -1,7 +1,7 @@
 "use client";
 
 import Link from 'next/link';
-import { ShoppingCart, Package } from 'lucide-react';
+import { ShoppingCart, Package, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { useCart } from '@/context/cart-context';
@@ -11,10 +11,12 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { useLanguage } from '@/context/language-context';
+import { useUser as useFirebaseUser } from '@/firebase'; // Renamed to avoid conflict
 
 export function Header() {
   const { getCartItemCount } = useCart();
   const { t } = useLanguage();
+  const { user, isUserLoading } = useFirebaseUser();
   const itemCount = getCartItemCount();
 
   return (
@@ -36,8 +38,11 @@ export function Header() {
           <Link href="/settings" className="transition-colors hover:text-foreground/80 text-foreground/60">
             {t('header.settings')}
           </Link>
+           <Link href="/account" className="transition-colors hover:text-foreground/80 text-foreground/60">
+            {t('header.account')}
+          </Link>
         </nav>
-        <div className="flex items-center justify-end space-x-2">
+        <div className="flex items-center justify-end space-x-4">
            <Sheet>
             <SheetTrigger asChild>
                <Button variant="ghost" size="icon" className="relative">
@@ -54,6 +59,17 @@ export function Header() {
             </SheetTrigger>
             <Cart />
           </Sheet>
+          {isUserLoading ? null : user ? (
+            <Link href="/account">
+              <Button variant="ghost" size="icon">
+                <User className="h-5 w-5" />
+              </Button>
+            </Link>
+          ) : (
+            <Link href="/login">
+              <Button variant="outline">{t('header.login')}</Button>
+            </Link>
+          )}
         </div>
       </div>
     </header>

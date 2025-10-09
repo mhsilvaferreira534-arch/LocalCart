@@ -2,7 +2,9 @@
     "header": {
         "products": "Products",
         "orders": "Orders",
-        "settings": "Settings"
+        "settings": "Settings",
+        "account": "Account",
+        "login": "Login"
     },
     "home": {
         "title": "Explore Our Products",
@@ -138,5 +140,34 @@
         "save_button": "Implement",
         "saved_title": "Settings Saved",
         "saved_desc": "Your new settings have been applied."
+    },
+    "login": {
+        "title": "Login to your Account",
+        "description": "Enter your email and password to access your account.",
+        "email_label": "Email",
+        "password_label": "Password",
+        "submit_button": "Login",
+        "no_account": "Don't have an account?",
+        "signup_link": "Sign up",
+        "toast_title": "Attempting Login",
+        "toast_description": "Please wait while we log you in."
+    },
+    "signup": {
+        "title": "Create an Account",
+        "description": "Enter your email and password to create an account.",
+        "email_label": "Email",
+        "password_label": "Password",
+        "submit_button": "Create Account",
+        "has_account": "Already have an account?",
+        "login_link": "Login",
+        "toast_title": "Creating Account",
+        "toast_description": "Please wait while we create your account."
+    },
+    "account": {
+        "title": "My Account",
+        "loading": "Loading account details...",
+        "user_info": "User Information",
+        "email": "Email",
+        "logout": "Logout"
     }
 }

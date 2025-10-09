@@ -6,6 +6,7 @@ import { Header } from '@/components/header';
 import { Toaster } from '@/components/ui/toaster';
 import { ThemeProvider } from '@/components/theme-provider';
 import { LanguageProvider } from '@/context/language-context';
+import { FirebaseClientProvider } from '@/firebase';
 
 export const metadata: Metadata = {
   title: 'LocalCart',
@@ -35,13 +36,15 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <LanguageProvider>
-            <CartProvider>
-              <div className="flex min-h-screen w-full flex-col">
-                <Header />
-                <main className="flex-grow">{children}</main>
-              </div>
-              <Toaster />
-            </CartProvider>
+            <FirebaseClientProvider>
+              <CartProvider>
+                <div className="flex min-h-screen w-full flex-col">
+                  <Header />
+                  <main className="flex-grow">{children}</main>
+                </div>
+                <Toaster />
+              </CartProvider>
+            </FirebaseClientProvider>
           </LanguageProvider>
         </ThemeProvider>
       </body>

@@ -2,7 +2,9 @@
     "header": {
         "products": "Продукты",
         "orders": "Заказы",
-        "settings": "Настройки"
+        "settings": "Настройки",
+        "account": "Аккаунт",
+        "login": "Войти"
     },
     "home": {
         "title": "Изучите наши продукты",
@@ -138,5 +140,34 @@
         "save_button": "Применить",
         "saved_title": "Настройки сохранены",
         "saved_desc": "Ваши новые настройки были применены."
+    },
+    "login": {
+        "title": "Войдите в свой аккаунт",
+        "description": "Введите свой email и пароль для доступа к вашему аккаунту.",
+        "email_label": "Email",
+        "password_label": "Пароль",
+        "submit_button": "Войти",
+        "no_account": "У вас нет аккаунта?",
+        "signup_link": "Зарегистрироваться",
+        "toast_title": "Попытка входа",
+        "toast_description": "Пожалуйста, подождите, мы входим в систему."
+    },
+    "signup": {
+        "title": "Создать аккаунт",
+        "description": "Введите свой email и пароль для создания аккаунта.",
+        "email_label": "Email",
+        "password_label": "Пароль",
+        "submit_button": "Создать аккаунт",
+        "has_account": "Уже есть аккаунт?",
+        "login_link": "Войти",
+        "toast_title": "Создание аккаунта",
+        "toast_description": "Пожалуйста, подождите, мы создаем ваш аккаунт."
+    },
+    "account": {
+        "title": "Мой аккаунт",
+        "loading": "Загрузка данных аккаунта...",
+        "user_info": "Информация о пользователе",
+        "email": "Email",
+        "logout": "Выйти"
     }
 }

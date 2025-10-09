@@ -2,7 +2,9 @@
     "header": {
         "products": "제품",
         "orders": "주문",
-        "settings": "설정"
+        "settings": "설정",
+        "account": "계정",
+        "login": "로그인"
     },
     "home": {
         "title": "제품 둘러보기",
@@ -138,5 +140,34 @@
         "save_button": "적용",
         "saved_title": "설정 저장됨",
         "saved_desc": "새 설정이 적용되었습니다."
+    },
+    "login": {
+        "title": "계정에 로그인",
+        "description": "계정에 액세스하려면 이메일과 비밀번호를 입력하세요.",
+        "email_label": "이메일",
+        "password_label": "비밀번호",
+        "submit_button": "로그인",
+        "no_account": "계정이 없으신가요?",
+        "signup_link": "가입하기",
+        "toast_title": "로그인 시도 중",
+        "toast_description": "로그인하는 동안 잠시 기다려 주세요."
+    },
+    "signup": {
+        "title": "계정 만들기",
+        "description": "계정을 만들려면 이메일과 비밀번호를 입력하세요.",
+        "email_label": "이메일",
+        "password_label": "비밀번호",
+        "submit_button": "계정 만들기",
+        "has_account": "이미 계정이 있으신가요?",
+        "login_link": "로그인",
+        "toast_title": "계정 생성 중",
+        "toast_description": "계정을 만드는 동안 잠시 기다려 주세요."
+    },
+    "account": {
+        "title": "내 계정",
+        "loading": "계정 정보를 불러오는 중...",
+        "user_info": "사용자 정보",
+        "email": "이메일",
+        "logout": "로그아웃"
     }
 }

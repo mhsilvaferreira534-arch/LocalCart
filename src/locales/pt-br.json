@@ -2,7 +2,9 @@
     "header": {
         "products": "Produtos",
         "orders": "Pedidos",
-        "settings": "Configurações"
+        "settings": "Configurações",
+        "account": "Conta",
+        "login": "Login"
     },
     "home": {
         "title": "Explore Nossos Produtos",
@@ -138,5 +140,34 @@
         "save_button": "Implementar",
         "saved_title": "Configurações Salvas",
         "saved_desc": "Suas novas configurações foram aplicadas."
+    },
+    "login": {
+        "title": "Acesse sua Conta",
+        "description": "Digite seu e-mail e senha para acessar sua conta.",
+        "email_label": "E-mail",
+        "password_label": "Senha",
+        "submit_button": "Login",
+        "no_account": "Não tem uma conta?",
+        "signup_link": "Cadastre-se",
+        "toast_title": "Tentando fazer login",
+        "toast_description": "Por favor, aguarde enquanto fazemos seu login."
+    },
+    "signup": {
+        "title": "Crie uma Conta",
+        "description": "Digite seu e-mail e senha para criar uma conta.",
+        "email_label": "E-mail",
+        "password_label": "Senha",
+        "submit_button": "Criar Conta",
+        "has_account": "Já tem uma conta?",
+        "login_link": "Login",
+        "toast_title": "Criando Conta",
+        "toast_description": "Por favor, aguarde enquanto criamos sua conta."
+    },
+    "account": {
+        "title": "Minha Conta",
+        "loading": "Carregando detalhes da conta...",
+        "user_info": "Informações do Usuário",
+        "email": "E-mail",
+        "logout": "Sair"
     }
 }
