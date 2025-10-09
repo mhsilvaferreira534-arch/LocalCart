@@ -21,6 +21,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useEffect } from 'react';
+import { FirebaseError } from 'firebase/app';
 
 const formSchema = z.object({
   email: z.string().email('Invalid email address.'),
@@ -49,12 +50,35 @@ export default function SignUpPage() {
   }, [user, router]);
 
 
-  const onSubmit = (values: z.infer<typeof formSchema>) => {
-    initiateEmailSignUp(auth, values.email, values.password);
-    toast({
-      title: t('signup.toast_title'),
-      description: t('signup.toast_description'),
-    });
+  const onSubmit = async (values: z.infer<typeof formSchema>) => {
+    try {
+      await initiateEmailSignUp(auth, values.email, values.password);
+      toast({
+        title: t('signup.toast_title'),
+        description: t('signup.toast_description'),
+      });
+    } catch (error) {
+      console.error("Sign up failed:", error);
+      let errorMessage = 'An unexpected error occurred.';
+      if (error instanceof FirebaseError) {
+        switch (error.code) {
+          case 'auth/email-already-in-use':
+            errorMessage = 'This email is already in use by another account.';
+            break;
+          case 'auth/weak-password':
+            errorMessage = 'The password is too weak. Please use at least 6 characters.';
+            break;
+          default:
+            errorMessage = 'Sign up failed. Please try again.';
+            break;
+        }
+      }
+      toast({
+        variant: 'destructive',
+        title: 'Sign Up Failed',
+        description: errorMessage,
+      });
+    }
   };
 
   return (

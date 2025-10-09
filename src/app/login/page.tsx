@@ -21,6 +21,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useEffect } from 'react';
+import { FirebaseError } from 'firebase/app';
 
 const formSchema = z.object({
   email: z.string().email('Invalid email address.'),
@@ -48,12 +49,35 @@ export default function LoginPage() {
     }
   }, [user, router]);
 
-  const onSubmit = (values: z.infer<typeof formSchema>) => {
-    initiateEmailSignIn(auth, values.email, values.password);
-    toast({
-      title: t('login.toast_title'),
-      description: t('login.toast_description'),
-    });
+  const onSubmit = async (values: z.infer<typeof formSchema>) => {
+    try {
+      await initiateEmailSignIn(auth, values.email, values.password);
+      toast({
+        title: t('login.toast_title'),
+        description: t('login.toast_description'),
+      });
+    } catch (error) {
+      console.error("Login failed:", error);
+      let errorMessage = 'An unexpected error occurred.';
+      if (error instanceof FirebaseError) {
+        switch (error.code) {
+          case 'auth/invalid-credential':
+            errorMessage = 'Invalid credentials. Please check your email and password.';
+            break;
+          case 'auth/user-not-found':
+            errorMessage = 'No account found with this email.';
+            break;
+          default:
+            errorMessage = 'Login failed. Please try again.';
+            break;
+        }
+      }
+      toast({
+        variant: 'destructive',
+        title: 'Login Failed',
+        description: errorMessage,
+      });
+    }
   };
 
   return (
