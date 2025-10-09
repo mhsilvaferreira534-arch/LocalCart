@@ -9,6 +9,7 @@ import { useCart } from '@/context/cart-context';
 import { getPlaceholderImage } from '@/lib/placeholder-images';
 import { ShoppingCart } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { useLanguage } from '@/context/language-context';
 
 interface ProductCardProps {
   product: Product;
@@ -17,14 +18,15 @@ interface ProductCardProps {
 export function ProductCard({ product }: ProductCardProps) {
   const { addItem } = useCart();
   const { toast } = useToast();
+  const { t } = useLanguage();
   const image = getPlaceholderImage(product.imageUrlId);
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
     addItem({ id: product.id, name: product.name, price: product.price, imageUrlId: product.imageUrlId });
     toast({
-      title: "Added to cart",
-      description: `${product.name} is now in your cart.`,
+      title: t('product.added_to_cart_title'),
+      description: t('product.added_to_cart_desc', { name: product.name }),
     });
   };
 

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from 'next/link';
-import { ShoppingCart, Package, Settings } from 'lucide-react';
+import { ShoppingCart, Package } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { useCart } from '@/context/cart-context';
@@ -10,9 +10,11 @@ import {
   Sheet,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { useLanguage } from '@/context/language-context';
 
 export function Header() {
   const { getCartItemCount } = useCart();
+  const { t } = useLanguage();
   const itemCount = getCartItemCount();
 
   return (
@@ -26,13 +28,13 @@ export function Header() {
         </Link>
         <nav className="flex flex-1 items-center space-x-6 text-sm font-medium">
           <Link href="/" className="transition-colors hover:text-foreground/80 text-foreground/60">
-            Products
+            {t('header.products')}
           </Link>
           <Link href="/orders" className="transition-colors hover:text-foreground/80 text-foreground/60">
-            Orders
+            {t('header.orders')}
           </Link>
           <Link href="/settings" className="transition-colors hover:text-foreground/80 text-foreground/60">
-            Settings
+            {t('header.settings')}
           </Link>
         </nav>
         <div className="flex items-center justify-end space-x-2">

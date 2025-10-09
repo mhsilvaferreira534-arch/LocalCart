@@ -5,6 +5,7 @@ import { CartProvider } from '@/context/cart-context';
 import { Header } from '@/components/header';
 import { Toaster } from '@/components/ui/toaster';
 import { ThemeProvider } from '@/components/theme-provider';
+import { LanguageProvider } from '@/context/language-context';
 
 export const metadata: Metadata = {
   title: 'LocalCart',
@@ -33,13 +34,15 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <CartProvider>
-            <div className="flex min-h-screen w-full flex-col">
-              <Header />
-              <main className="flex-grow">{children}</main>
-            </div>
-            <Toaster />
-          </CartProvider>
+          <LanguageProvider>
+            <CartProvider>
+              <div className="flex min-h-screen w-full flex-col">
+                <Header />
+                <main className="flex-grow">{children}</main>
+              </div>
+              <Toaster />
+            </CartProvider>
+          </LanguageProvider>
         </ThemeProvider>
       </body>
     </html>

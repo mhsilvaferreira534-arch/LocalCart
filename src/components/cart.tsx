@@ -15,16 +15,18 @@ import {
 } from "@/components/ui/sheet";
 import { Separator } from './ui/separator';
 import { useToast } from '@/hooks/use-toast';
+import { useLanguage } from '@/context/language-context';
 
 export function Cart() {
   const { cart, removeItem, updateQuantity, getCartTotal, checkout, getCartItemCount } = useCart();
   const { toast } = useToast();
+  const { t } = useLanguage();
 
   const handleCheckout = () => {
     checkout();
     toast({
-      title: "Checkout Successful!",
-      description: "Your order has been placed.",
+      title: t('cart.checkout_success_title'),
+      description: t('cart.checkout_success_desc'),
     });
   };
 
@@ -34,13 +36,13 @@ export function Cart() {
   return (
     <SheetContent className="flex w-full flex-col pr-0 sm:max-w-lg">
        <SheetHeader className="px-6">
-        <SheetTitle>Cart ({itemCount})</SheetTitle>
+        <SheetTitle>{t('cart.title')} ({itemCount})</SheetTitle>
       </SheetHeader>
       <Separator />
       {cart.length === 0 ? (
         <div className="flex flex-1 flex-col items-center justify-center space-y-4">
             <ShoppingCart className="h-16 w-16 text-muted-foreground" />
-            <p className="text-muted-foreground">Your cart is empty</p>
+            <p className="text-muted-foreground">{t('cart.empty')}</p>
         </div>
       ) : (
         <>
@@ -99,12 +101,12 @@ export function Cart() {
         <SheetFooter className="px-6 py-4 bg-secondary/50">
             <div className='w-full space-y-4'>
                 <div className="flex justify-between text-lg font-medium">
-                    <p>Total</p>
+                    <p>{t('cart.total')}</p>
                     <p>${total.toFixed(2)}</p>
                 </div>
                 <SheetClose asChild>
                     <Button className="w-full bg-accent text-accent-foreground hover:bg-accent/90" onClick={handleCheckout}>
-                        Checkout
+                        {t('cart.checkout')}
                     </Button>
                 </SheetClose>
             </div>

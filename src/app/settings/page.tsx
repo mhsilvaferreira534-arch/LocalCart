@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useState, useEffect } from "react"
@@ -23,66 +22,71 @@ import {
 } from "@/components/ui/select"
 import { useToast } from "@/hooks/use-toast"
 import { Skeleton } from "@/components/ui/skeleton"
+import { useLanguage } from "@/context/language-context"
 
 export default function SettingsPage() {
   const { setTheme, theme } = useTheme()
+  const { language, setLanguage, t } = useLanguage();
   const { toast } = useToast()
 
   const [selectedTheme, setSelectedTheme] = useState(theme)
-  const [selectedLanguage, setSelectedLanguage] = useState("en")
+  const [selectedLanguage, setSelectedLanguage] = useState(language)
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
     setMounted(true)
     setSelectedTheme(theme)
-  }, [theme])
+    setSelectedLanguage(language)
+  }, [theme, language])
 
   const handleSaveChanges = () => {
     if (selectedTheme) {
       setTheme(selectedTheme)
     }
-    // Logic to change language would go here
+    if (selectedLanguage) {
+      setLanguage(selectedLanguage as "en" | "pt-br" | "pt-pt" | "es" | "de" | "zh" | "ja" | "ko" | "ru" | "th");
+    }
     toast({
-      title: "Settings Saved",
-      description: "Your new settings have been applied.",
+      title: t('settings.saved_title'),
+      description: t('settings.saved_desc'),
     })
   }
   
   if (!mounted) {
     return (
         <div className="container mx-auto max-w-4xl px-4 py-8">
-            <h1 className="mb-8 text-3xl font-bold tracking-tight md:text-4xl font-headline">Settings</h1>
+            <h1 className="mb-8 text-3xl font-bold tracking-tight md:text-4xl font-headline">{t('settings.title')}</h1>
             <div className="grid gap-6">
                 <Card>
                     <CardHeader>
-                        <CardTitle>Appearance</CardTitle>
+                        <CardTitle>{t('settings.appearance_title')}</CardTitle>
                         <CardDescription>
-                            Customize the look and feel of the application.
+                            {t('settings.appearance_desc')}
                         </CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-6">
                         <div className="flex items-center justify-between">
-                            <Label htmlFor="theme">Theme</Label>
+                            <Label htmlFor="theme">{t('settings.theme')}</Label>
                             <Skeleton className="h-10 w-[180px]" />
                         </div>
                     </CardContent>
                 </Card>
                 <Card>
                     <CardHeader>
-                        <CardTitle>Language</CardTitle>
+                        <CardTitle>{t('settings.language_title')}</CardTitle>
                         <CardDescription>
-                            Choose your preferred language for the application.
+                            {t('settings.language_desc')}
                         </CardDescription>
                     </CardHeader>
                     <CardContent>
                          <div className="flex items-center justify-between">
-                            <Label htmlFor="language">Language</Label>
+                            <Label htmlFor="language">{t('settings.language')}</Label>
                             <Skeleton className="h-10 w-[180px]" />
                         </div>
                     </CardContent>
                 </Card>
                 <div className="flex justify-end">
-                    <Button disabled>Implementar</Button>
+                    <Button disabled>{t('settings.save_button')}</Button>
                 </div>
             </div>
         </div>
@@ -91,26 +95,26 @@ export default function SettingsPage() {
 
   return (
     <div className="container mx-auto max-w-4xl px-4 py-8">
-      <h1 className="mb-8 text-3xl font-bold tracking-tight md:text-4xl font-headline">Settings</h1>
+      <h1 className="mb-8 text-3xl font-bold tracking-tight md:text-4xl font-headline">{t('settings.title')}</h1>
       <div className="grid gap-6">
         <Card>
           <CardHeader>
-            <CardTitle>Appearance</CardTitle>
+            <CardTitle>{t('settings.appearance_title')}</CardTitle>
             <CardDescription>
-              Customize the look and feel of the application.
+              {t('settings.appearance_desc')}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
             <div className="flex items-center justify-between">
-              <Label htmlFor="theme">Theme</Label>
+              <Label htmlFor="theme">{t('settings.theme')}</Label>
               <Select onValueChange={setSelectedTheme} value={selectedTheme}>
                 <SelectTrigger className="w-[180px]">
-                  <SelectValue placeholder="Select theme" />
+                  <SelectValue placeholder={t('settings.select_theme')} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="light">Light</SelectItem>
-                  <SelectItem value="dark">Dark</SelectItem>
-                  <SelectItem value="system">System</SelectItem>
+                  <SelectItem value="light">{t('settings.light')}</SelectItem>
+                  <SelectItem value="dark">{t('settings.dark')}</SelectItem>
+                  <SelectItem value="system">{t('settings.system')}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -119,17 +123,17 @@ export default function SettingsPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Language</CardTitle>
+            <CardTitle>{t('settings.language_title')}</CardTitle>
             <CardDescription>
-              Choose your preferred language for the application.
+              {t('settings.language_desc')}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <div className="flex items-center justify-between">
-              <Label htmlFor="language">Language</Label>
+              <Label htmlFor="language">{t('settings.language')}</Label>
                <Select onValueChange={setSelectedLanguage} value={selectedLanguage}>
                 <SelectTrigger className="w-[180px]">
-                  <SelectValue placeholder="Select language" />
+                  <SelectValue placeholder={t('settings.select_language')} />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="en">English</SelectItem>
@@ -149,7 +153,7 @@ export default function SettingsPage() {
         </Card>
         
         <div className="flex justify-end">
-            <Button onClick={handleSaveChanges}>Implementar</Button>
+            <Button onClick={handleSaveChanges}>{t('settings.save_button')}</Button>
         </div>
       </div>
     </div>

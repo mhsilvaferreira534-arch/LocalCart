@@ -1,0 +1,142 @@
+{
+    "header": {
+        "products": "Produtos",
+        "orders": "Encomendas",
+        "settings": "Definições"
+    },
+    "home": {
+        "title": "Explore os Nossos Produtos",
+        "all_category": "Todos"
+    },
+    "categories": {
+        "office": "Escritório",
+        "accessories": "Acessórios",
+        "electronics": "Eletrónica",
+        "home": "Casa"
+    },
+    "products": {
+        "1": {
+            "name": "Cadeira Aura",
+            "description": "Cadeira ergonómica para a vida moderna.",
+            "longDescription": "A Cadeira Aura combina um design minimalista com o máximo conforto. O seu sistema de suporte ergonómico é perfeito para longas horas de trabalho ou relaxamento. Feita com materiais sustentáveis, é uma cadeira que proporciona bem-estar e da qual se pode orgulhar."
+        },
+        "2": {
+            "name": "Candeeiro de Secretária Lumo",
+            "description": "Candeeiro de secretária elegante e minimalista.",
+            "longDescription": "Ilumine o seu espaço de trabalho com o Candeeiro de Secretária Lumo. Com brilho e temperatura de cor ajustáveis, este candeeiro LED oferece a iluminação perfeita para qualquer tarefa. O seu corpo elegante em alumínio adiciona um toque de elegância moderna a qualquer secretária."
+        },
+        "3": {
+            "name": "Mochila Nomad",
+            "description": "A sua companheira de aventura diária.",
+            "longDescription": "A Mochila Nomad foi desenhada para o explorador urbano. Com um compartimento acolchoado para portátil, vários bolsos e um exterior resistente à água, está pronta para o seu trajeto diário ou uma escapadela de fim de semana. Elegante, durável e funcional."
+        },
+        "4": {
+            "name": "Garrafa Inteligente Hydro",
+            "description": "Mantenha-se hidratado, mantenha-se saudável.",
+            "longDescription": "A Garrafa Inteligente Hydro monitoriza a sua ingestão de água e acende-se para o lembrar de beber. Sincronize-a com a nossa aplicação para definir metas e monitorizar a sua hidratação. É a forma mais inteligente de se manter hidratado ao longo do dia."
+        },
+        "5": {
+            "name": "Smartwatch Zenith",
+            "description": "Monitorize a sua forma física, mantenha-se ligado.",
+            "longDescription": "O Smartwatch Zenith é o wearable definitivo para uma vida conectada. Monitorize os seus treinos, a sua frequência cardíaca, receba notificações e muito mais, tudo a partir do seu pulso. Com um ecrã vibrante e uma bateria que dura uma semana, acompanha o seu estilo de vida agitado."
+        },
+        "6": {
+            "name": "Coluna Sem Fios Echo",
+            "description": "Som rico que preenche qualquer divisão.",
+            "longDescription": "A Coluna Sem Fios Echo oferece áudio imersivo de 360° num formato compacto. Conecte-se via Bluetooth e desfrute de agudos cristalinos e graves profundos durante horas. O seu design portátil permite-lhe levar a festa para qualquer lugar."
+        },
+        "7": {
+            "name": "Caneca de Café Terra",
+            "description": "A caneca perfeita para o seu ritual matinal.",
+            "longDescription": "Comece o seu dia da melhor forma com a Caneca de Café Terra. Fabricada em cerâmica de alta qualidade com uma pega confortável e um acabamento mate moderno, mantém o seu café quente e as suas mãos confortáveis. Um design simples e elegante para o seu café diário."
+        },
+        "8": {
+            "name": "Planta de Secretária Solstice",
+            "description": "Traga um toque da natureza para dentro de casa.",
+            "longDescription": "Dê mais vida ao seu espaço de trabalho com a Planta de Secretária Solstice. Esta suculenta de baixa manutenção vem num elegante vaso de cerâmica, adicionando um toque de verde à sua secretária ou prateleira. É a forma perfeita de trazer um pouco da natureza para a sua casa ou escritório."
+        },
+        "9": {
+            "name": "Rato Gaming Apex",
+            "description": "Precisão e velocidade para a vitória.",
+            "longDescription": "Ganhe uma vantagem competitiva com o Rato Gaming Apex. Com um sensor de alta precisão, iluminação RGB personalizável e botões programáveis, foi concebido para um desempenho de pico e conforto durante longas sessões de jogo."
+        },
+        "10": {
+            "name": "Vela Perfumada Driftwood",
+            "description": "Aroma relaxante e calmante.",
+            "longDescription": "Relaxe com o aroma calmante da nossa Vela Perfumada Driftwood. Feita com cera de soja natural e óleos essenciais, evoca a essência calmante de uma escapadela à beira-mar. Perfeita para criar uma atmosfera tranquila em qualquer divisão."
+        },
+        "11": {
+            "name": "Conjunto de Cadernos Stellar",
+            "description": "Três cadernos elegantes para as suas ideias.",
+            "longDescription": "Capture os seus pensamentos e inspiração no Conjunto de Cadernos Stellar. Este conjunto de três cadernos apresenta papel de alta qualidade e capas minimalistas. São perfeitos para fazer um diário, tirar notas ou desenhar em qualquer lugar."
+        },
+        "12": {
+            "name": "Saco de Lona",
+            "description": "Elegante, durável e versátil.",
+            "longDescription": "O nosso Saco de Lona é a combinação perfeita de estilo e funcionalidade. Feito de lona resistente, é espaçoso o suficiente para os seus itens essenciais do dia a dia, desde compras a um portátil. Uma escolha ecológica para o uso diário."
+        }
+    },
+    "product": {
+        "add_to_cart": "Adicionar ao Carrinho",
+        "added_to_cart_title": "Adicionado ao carrinho",
+        "added_to_cart_desc": "{name} está agora no seu carrinho.",
+        "description_tab": "Descrição",
+        "reviews_tab": "Avaliações"
+    },
+    "cart": {
+        "title": "Carrinho",
+        "empty": "O seu carrinho está vazio",
+        "total": "Total",
+        "checkout": "Finalizar Compra",
+        "checkout_success_title": "Compra efetuada com sucesso!",
+        "checkout_success_desc": "A sua encomenda foi efetuada."
+    },
+    "orders": {
+        "title": "Histórico de Encomendas",
+        "no_orders_title": "Ainda sem encomendas",
+        "no_orders_desc": "Ainda não efetuou nenhuma encomenda.",
+        "order_id": "Encomenda #{id}",
+        "placed_on": "Efetuada em {date}",
+        "items": "Itens"
+    },
+    "reviews": {
+        "customer_reviews_title": "Avaliações de Clientes",
+        "no_reviews": "Ainda sem avaliações. Seja o primeiro a escrever uma!",
+        "ai_sentiment_analysis": "Análise de Sentimento por IA",
+        "overall_sentiment": "Sentimento Geral",
+        "awaiting_analysis": "A aguardar análise...",
+        "negative": "Negativo",
+        "neutral": "Neutro",
+        "positive": "Positivo",
+        "analysis_failed_title": "Análise de IA falhou",
+        "analysis_failed_desc": "Não foi possível obter a análise de sentimento para as avaliações.",
+        "submitted_title": "Avaliação Submetida",
+        "submitted_desc": "Obrigado pelo seu feedback!"
+    },
+    "review_form": {
+        "title": "Escrever uma Avaliação",
+        "name_label": "O Seu Nome",
+        "name_placeholder": "João Ninguém",
+        "rating_label": "Classificação",
+        "review_label": "A Sua Avaliação",
+        "review_placeholder": "Diga-nos o que pensa sobre o produto...",
+        "submit_button": "Submeter Avaliação"
+    },
+    "settings": {
+        "title": "Definições",
+        "appearance_title": "Aparência",
+        "appearance_desc": "Personalize a aparência da aplicação.",
+        "theme": "Tema",
+        "select_theme": "Selecione o tema",
+        "light": "Claro",
+        "dark": "Escuro",
+        "system": "Sistema",
+        "language_title": "Idioma",
+        "language_desc": "Escolha o seu idioma de preferência para a aplicação.",
+        "language": "Idioma",
+        "select_language": "Selecione o idioma",
+        "save_button": "Implementar",
+        "saved_title": "Definições Guardadas",
+        "saved_desc": "As suas novas definições foram aplicadas."
+    }
+}

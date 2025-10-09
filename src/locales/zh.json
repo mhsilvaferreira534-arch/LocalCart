@@ -1,0 +1,142 @@
+{
+    "header": {
+        "products": "产品",
+        "orders": "订单",
+        "settings": "设置"
+    },
+    "home": {
+        "title": "探索我们的产品",
+        "all_category": "全部"
+    },
+    "categories": {
+        "office": "办公",
+        "accessories": "配件",
+        "electronics": "电子产品",
+        "home": "家居"
+    },
+    "products": {
+        "1": {
+            "name": "灵光椅",
+            "description": "为现代生活打造的人体工学椅。",
+            "longDescription": "灵光椅将简约设计与最大舒适度融为一体。其人体工学支撑系统非常适合长时间工作或放松。采用可持续材料制成，这是一款感觉良好且让您感觉良好的椅子。"
+        },
+        "2": {
+            "name": "卢莫台灯",
+            "description": "时尚简约的台灯。",
+            "longDescription": "用卢莫台灯照亮您的工作空间。这款LED灯具有可调节的亮度和色温，可为任何任务提供完美的照明。其时尚的铝制机身可为任何办公桌增添一抹现代优雅气息。"
+        },
+        "3": {
+            "name": "诺曼德背包",
+            "description": "您的日常探險伴侶。",
+            "longDescription": "诺曼德背包专为城市探险家而设计。它配有带衬垫的笔记本电脑隔层、多个口袋和防水外層，可满足您的日常通勤或周末度假的需求。时尚、耐用、实用。"
+        },
+        "4": {
+            "name": "海德鲁智能水瓶",
+            "description": "保持水分，保持健康。",
+            "longDescription": "海德鲁智能水瓶可追踪您的饮水量，并会发光提醒您喝水。将其与我们的应用程序同步以设定目标并监控您的水分状况。这是全天保持水分的最智能方式。"
+        },
+        "5": {
+            "name": "天顶智能手表",
+            "description": "追踪您的健康状况，保持联系。",
+            "longDescription": "天顶智能手表是互联生活的终极可穿戴设备。追踪您的锻炼、监测您的心率、接收通知等等，一切尽在您的手腕上。凭借鲜艳的显示屏和长达一周的电池续航时间，它可以跟上您忙碌的生活节奏。"
+        },
+        "6": {
+            "name": "回声无线音箱",
+            "description": "充满任何房间的丰富音效。",
+            "longDescription": "回声无线音箱以紧凑的体积提供身临其境的360°音频。通过蓝牙连接，享受数小时清脆的高音和深沉的低音。其便携式设计意味着您可以随身携带派对。"
+        },
+        "7": {
+            "name": "泰拉咖啡杯",
+            "description": "您早晨仪式的完美杯子。",
+            "longDescription": "用泰拉咖啡杯开始美好的一天。它由优质陶瓷制成，握感舒适，表面采用现代哑光处理，可让您的咖啡保持温热，双手感觉舒适。简约优雅的设计，适合您的日常冲泡。"
+        },
+        "8": {
+            "name": "至日桌面植物",
+            "description": "为室内带来一抹自然气息。",
+            "longDescription": "用至日桌面植物点亮您的工作空间。这款易于维护的多肉植物装在一个时尚的陶瓷花盆里，为您的办公桌或架子增添一抹绿色。这是将大自然带入您的家庭或办公室的完美方式。"
+        },
+        "9": {
+            "name": "顶点游戏鼠标",
+            "description": "精准和速度，助您获胜。",
+            "longDescription": "使用顶点游戏鼠标获得竞争优势。它配备高精度传感器、可自定义的RGB灯光和可编程按钮，专为长时间游戏过程中的最佳性能和舒适度而设计。"
+        },
+        "10": {
+            "name": "浮木香薰蜡烛",
+            "description": "放松舒缓的香气。",
+            "longDescription": "用我们浮木香薰蜡烛的舒缓香气放松身心。它由天然大豆蜡和精油制成，唤起海滨度假的平静本质。非常适合在任何房间营造宁静的氛围。"
+        },
+        "11": {
+            "name": "群星笔记本套装",
+            "description": "三本時尚的筆記本，供您記錄創意。",
+            "longDescription": "在群星笔记本套装中捕捉您的思想和灵感。这套三本笔记本采用优质纸张和简约封面。它们非常适合在旅途中写日记、做笔记或素描。"
+        },
+        "12": {
+            "name": "帆布手提袋",
+            "description": "时尚、耐用、多功能。",
+            "longDescription": "我们的帆布手提袋是时尚与功能的完美结合。它由重型帆布制成，空间宽敞，足以容纳您的日常必需品，从杂货到笔记本电脑。是日常使用的环保选择。"
+        }
+    },
+    "product": {
+        "add_to_cart": "加入购物车",
+        "added_to_cart_title": "已添加到购物车",
+        "added_to_cart_desc": "{name} 已添加到您的购物车。",
+        "description_tab": "描述",
+        "reviews_tab": "评论"
+    },
+    "cart": {
+        "title": "购物车",
+        "empty": "您的购物车是空的",
+        "total": "总计",
+        "checkout": "结账",
+        "checkout_success_title": "结账成功！",
+        "checkout_success_desc": "您的订单已下达。"
+    },
+    "orders": {
+        "title": "订单历史",
+        "no_orders_title": "暂无订单",
+        "no_orders_desc": "您还没有下任何订单。",
+        "order_id": "订单 #{id}",
+        "placed_on": "下单日期 {date}",
+        "items": "商品"
+    },
+    "reviews": {
+        "customer_reviews_title": "顾客评论",
+        "no_reviews": "暂无评论。快来写第一条评论吧！",
+        "ai_sentiment_analysis": "AI 情感分析",
+        "overall_sentiment": "总体情感",
+        "awaiting_analysis": "等待分析...",
+        "negative": "负面",
+        "neutral": "中性",
+        "positive": "正面",
+        "analysis_failed_title": "AI 分析失败",
+        "analysis_failed_desc": "无法获取评论的情感分析。",
+        "submitted_title": "评论已提交",
+        "submitted_desc": "感谢您的反馈！"
+    },
+    "review_form": {
+        "title": "撰写评论",
+        "name_label": "您的姓名",
+        "name_placeholder": "张三",
+        "rating_label": "评分",
+        "review_label": "您的评论",
+        "review_placeholder": "告诉我们您对该产品的看法...",
+        "submit_button": "提交评论"
+    },
+    "settings": {
+        "title": "设置",
+        "appearance_title": "外观",
+        "appearance_desc": "自定义应用程序的外观和感觉。",
+        "theme": "主题",
+        "select_theme": "选择主题",
+        "light": "浅色",
+        "dark": "深色",
+        "system": "系统",
+        "language_title": "语言",
+        "language_desc": "为应用程序选择您的首选语言。",
+        "language": "语言",
+        "select_language": "选择语言",
+        "save_button": "实施",
+        "saved_title": "设置已保存",
+        "saved_desc": "您的新设置已应用。"
+    }
+}

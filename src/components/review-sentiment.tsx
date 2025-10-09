@@ -1,10 +1,10 @@
-
 "use client";
 
 import { useEffect, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { Smile, Meh, Frown, Sparkles } from 'lucide-react';
+import { useLanguage } from '@/context/language-context';
 
 interface ReviewSentimentProps {
   sentiment: string | undefined;
@@ -25,9 +25,9 @@ const calculateScore = (sentiment: string | undefined) => {
 export function ReviewSentiment({ sentiment }: ReviewSentimentProps) {
   const [progress, setProgress] = useState(0);
   const score = calculateScore(sentiment);
+  const { t } = useLanguage();
 
   useEffect(() => {
-    // Animate progress bar on mount
     const timer = setTimeout(() => setProgress(score), 100);
     return () => clearTimeout(timer);
   }, [score]);
@@ -43,23 +43,23 @@ export function ReviewSentiment({ sentiment }: ReviewSentimentProps) {
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-xl font-headline">
           <Sparkles className="h-5 w-5 text-primary" />
-          AI Sentiment Analysis
+          {t('reviews.ai_sentiment_analysis')}
         </CardTitle>
       </CardHeader>
       <CardContent>
         <div className="flex items-center gap-4">
           {getSentimentIcon()}
           <div className="flex-grow space-y-2">
-            <p className="text-sm font-medium text-muted-foreground">Overall Sentiment</p>
-            <p className="font-semibold">{sentiment || 'Awaiting analysis...'}</p>
+            <p className="text-sm font-medium text-muted-foreground">{t('reviews.overall_sentiment')}</p>
+            <p className="font-semibold">{sentiment || t('reviews.awaiting_analysis')}</p>
           </div>
         </div>
         <div className="mt-4">
           <Progress value={progress} className="h-2" />
           <div className="mt-2 flex justify-between text-xs text-muted-foreground">
-            <span>Negative</span>
-            <span>Neutral</span>
-            <span>Positive</span>
+            <span>{t('reviews.negative')}</span>
+            <span>{t('reviews.neutral')}</span>
+            <span>{t('reviews.positive')}</span>
           </div>
         </div>
       </CardContent>

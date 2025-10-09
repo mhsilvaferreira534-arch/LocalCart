@@ -7,7 +7,7 @@ export type Product = {
   longDescription: string;
   price: number;
   imageUrlId: string;
-  category: string;
+  category: 'Office' | 'Accessories' | 'Electronics' | 'Home';
   reviews: Review[];
 };
 

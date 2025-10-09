@@ -1,0 +1,142 @@
+{
+    "header": {
+        "products": "Produkte",
+        "orders": "Bestellungen",
+        "settings": "Einstellungen"
+    },
+    "home": {
+        "title": "Entdecken Sie unsere Produkte",
+        "all_category": "Alle"
+    },
+    "categories": {
+        "office": "Büro",
+        "accessories": "Zubehör",
+        "electronics": "Elektronik",
+        "home": "Zuhause"
+    },
+    "products": {
+        "1": {
+            "name": "Aura Stuhl",
+            "description": "Ergonomischer Stuhl für modernes Wohnen.",
+            "longDescription": "Der Aura Stuhl kombiniert minimalistisches Design mit maximalem Komfort. Sein ergonomisches Stützsystem ist perfekt für lange Arbeits- oder Entspannungsstunden. Hergestellt aus nachhaltigen Materialien, ist es ein Stuhl, der sich gut anfühlt und bei dem Sie sich gut fühlen können."
+        },
+        "2": {
+            "name": "Lumo Schreibtischlampe",
+            "description": "Schlanke, minimalistische Schreibtischlampe.",
+            "longDescription": "Erleuchten Sie Ihren Arbeitsbereich mit der Lumo Schreibtischlampe. Mit einstellbarer Helligkeit und Farbtemperatur bietet diese LED-Lampe die perfekte Beleuchtung für jede Aufgabe. Ihr schlanker Aluminiumkörper verleiht jedem Schreibtisch einen Hauch moderner Eleganz."
+        },
+        "3": {
+            "name": "Nomad Rucksack",
+            "description": "Ihr täglicher Abenteuerbegleiter.",
+            "longDescription": "Der Nomad Rucksack ist für den urbanen Entdecker konzipiert. Mit einem gepolsterten Laptopfach, mehreren Taschen und einer wasserabweisenden Außenseite ist er für Ihren täglichen Weg zur Arbeit oder einen Wochenendausflug bereit. Stilvoll, langlebig und funktional."
+        },
+        "4": {
+            "name": "Hydro Smart Flasche",
+            "description": "Bleiben Sie hydriert, bleiben Sie gesund.",
+            "longDescription": "Die Hydro Smart Flasche verfolgt Ihre Wasseraufnahme und leuchtet auf, um Sie daran zu erinnern zu trinken. Synchronisieren Sie sie mit unserer App, um Ziele zu setzen und Ihre Flüssigkeitszufuhr zu überwachen. Es ist der intelligenteste Weg, den ganzen Tag über hydriert zu bleiben."
+        },
+        "5": {
+            "name": "Zenith Smartwatch",
+            "description": "Verfolgen Sie Ihre Fitness, bleiben Sie in Verbindung.",
+            "longDescription": "Die Zenith Smartwatch ist das ultimative Wearable für ein vernetztes Leben. Verfolgen Sie Ihre Trainingseinheiten, überwachen Sie Ihre Herzfrequenz, erhalten Sie Benachrichtigungen und mehr, alles von Ihrem Handgelenk aus. Mit einem lebendigen Display und einer einwöchigen Akkulaufzeit hält sie mit Ihrem geschäftigen Lebensstil Schritt."
+        },
+        "6": {
+            "name": "Echo Drahtloser Lautsprecher",
+            "description": "Satter Klang, der jeden Raum füllt.",
+            "longDescription": "Der Echo Drahtlose Lautsprecher liefert immersiven 360°-Sound in einem kompakten Paket. Verbinden Sie sich über Bluetooth und genießen Sie stundenlang klare Höhen und tiefe Bässe. Sein tragbares Design bedeutet, dass Sie die Party überallhin mitnehmen können."
+        },
+        "7": {
+            "name": "Terra Kaffeetasse",
+            "description": "Die perfekte Tasse für Ihr Morgenritual.",
+            "longDescription": "Beginnen Sie Ihren Tag richtig mit der Terra Kaffeetasse. Hergestellt aus hochwertiger Keramik mit einem bequemen Griff und einem modernen matten Finish, hält sie Ihren Kaffee heiß und Ihre Hände bequem. Ein schlichtes, elegantes Design für Ihren täglichen Kaffee."
+        },
+        "8": {
+            "name": "Solstice Schreibtischpflanze",
+            "description": "Bringen Sie einen Hauch von Natur ins Haus.",
+            "longDescription": "Erhellen Sie Ihren Arbeitsbereich mit der Solstice Schreibtischpflanze. Diese pflegeleichte Sukkulente wird in einem stilvollen Keramiktopf geliefert und verleiht Ihrem Schreibtisch oder Regal einen Hauch von Grün. Es ist der perfekte Weg, ein Stück Natur in Ihr Zuhause oder Büro zu bringen."
+        },
+        "9": {
+            "name": "Apex Gaming-Maus",
+            "description": "Präzision und Geschwindigkeit für den Sieg.",
+            "longDescription": "Verschaffen Sie sich einen Wettbewerbsvorteil mit der Apex Gaming-Maus. Mit einem hochpräzisen Sensor, anpassbarer RGB-Beleuchtung und programmierbaren Tasten ist sie für Spitzenleistung und Komfort bei langen Gaming-Sessions ausgelegt."
+        },
+        "10": {
+            "name": "Driftwood Duftkerze",
+            "description": "Entspannendes und beruhigendes Aroma.",
+            "longDescription": "Entspannen Sie sich mit dem beruhigenden Duft unserer Driftwood Duftkerze. Hergestellt aus natürlichem Sojawachs und ätherischen Ölen, erinnert sie an die beruhigende Essenz eines Küstenurlaubs. Perfekt, um in jedem Raum eine ruhige Atmosphäre zu schaffen."
+        },
+        "11": {
+            "name": "Stellar Notizbuch-Set",
+            "description": "Drei elegante Notizbücher für Ihre Ideen.",
+            "longDescription": "Halten Sie Ihre Gedanken und Inspirationen im Stellar Notizbuch-Set fest. dieses Set aus drei Notizbüchern verfügt über hochwertiges Papier und minimalistische Einbände. Sie eignen sich perfekt zum Journaling, Notizenmachen oder Skizzieren unterwegs."
+        },
+        "12": {
+            "name": "Canvas Tragetasche",
+            "description": "Stilvoll, langlebig und vielseitig.",
+            "longDescription": "Unsere Canvas Tragetasche ist die perfekte Mischung aus Stil und Funktion. Hergestellt aus strapazierfähigem Canvas, ist sie geräumig genug für Ihre täglichen Essentials, von Lebensmitteln bis hin zu einem Laptop. Eine umweltfreundliche Wahl für den täglichen Gebrauch."
+        }
+    },
+    "product": {
+        "add_to_cart": "In den Warenkorb",
+        "added_to_cart_title": "Zum Warenkorb hinzugefügt",
+        "added_to_cart_desc": "{name} ist jetzt in Ihrem Warenkorb.",
+        "description_tab": "Beschreibung",
+        "reviews_tab": "Bewertungen"
+    },
+    "cart": {
+        "title": "Warenkorb",
+        "empty": "Ihr Warenkorb ist leer",
+        "total": "Gesamt",
+        "checkout": "Zur Kasse",
+        "checkout_success_title": "Kauf erfolgreich!",
+        "checkout_success_desc": "Ihre Bestellung wurde aufgegeben."
+    },
+    "orders": {
+        "title": "Bestellverlauf",
+        "no_orders_title": "Noch keine Bestellungen",
+        "no_orders_desc": "Sie haben noch keine Bestellungen aufgegeben.",
+        "order_id": "Bestellung #{id}",
+        "placed_on": "Bestellt am {date}",
+        "items": "Artikel"
+    },
+    "reviews": {
+        "customer_reviews_title": "Kundenbewertungen",
+        "no_reviews": "Noch keine Bewertungen. Seien Sie der Erste!",
+        "ai_sentiment_analysis": "KI-Stimmungsanalyse",
+        "overall_sentiment": "Gesamtstimmung",
+        "awaiting_analysis": "Analyse wird erwartet...",
+        "negative": "Negativ",
+        "neutral": "Neutral",
+        "positive": "Positiv",
+        "analysis_failed_title": "KI-Analyse fehlgeschlagen",
+        "analysis_failed_desc": "Stimmungsanalyse für Bewertungen konnte nicht abgerufen werden.",
+        "submitted_title": "Bewertung eingereicht",
+        "submitted_desc": "Vielen Dank für Ihr Feedback!"
+    },
+    "review_form": {
+        "title": "Eine Bewertung schreiben",
+        "name_label": "Ihr Name",
+        "name_placeholder": "Max Mustermann",
+        "rating_label": "Bewertung",
+        "review_label": "Ihre Bewertung",
+        "review_placeholder": "Sagen Sie uns, was Sie über das Produkt denken...",
+        "submit_button": "Bewertung abschicken"
+    },
+    "settings": {
+        "title": "Einstellungen",
+        "appearance_title": "Erscheinungsbild",
+        "appearance_desc": "Passen Sie das Aussehen und Verhalten der Anwendung an.",
+        "theme": "Thema",
+        "select_theme": "Thema auswählen",
+        "light": "Hell",
+        "dark": "Dunkel",
+        "system": "System",
+        "language_title": "Sprache",
+        "language_desc": "Wählen Sie Ihre bevorzugte Sprache für die Anwendung.",
+        "language": "Sprache",
+        "select_language": "Sprache auswählen",
+        "save_button": "Implementieren",
+        "saved_title": "Einstellungen gespeichert",
+        "saved_desc": "Ihre neuen Einstellungen wurden übernommen."
+    }
+}

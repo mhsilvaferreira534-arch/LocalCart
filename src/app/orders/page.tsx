@@ -9,23 +9,25 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { getPlaceholderImage } from '@/lib/placeholder-images';
 import { PackageSearch } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
+import { useLanguage } from '@/context/language-context';
 
 export default function OrdersPage() {
   const [orders] = useLocalStorage<Order[]>('orders', []);
+  const { t } = useLanguage();
   const sortedOrders = [...orders].reverse();
 
   return (
     <div className="container mx-auto max-w-4xl px-4 py-8">
-      <h1 className="mb-8 text-3xl font-bold tracking-tight md:text-4xl font-headline">Order History</h1>
+      <h1 className="mb-8 text-3xl font-bold tracking-tight md:text-4xl font-headline">{t('orders.title')}</h1>
       {sortedOrders.length === 0 ? (
         <div className="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-muted-foreground/30 bg-muted/20 py-24 text-center">
             <PackageSearch className="h-16 w-16 text-muted-foreground" />
-            <h2 className="mt-4 text-xl font-semibold">No orders yet</h2>
-            <p className="mt-2 text-muted-foreground">You haven&apos;t placed any orders.</p>
+            <h2 className="mt-4 text-xl font-semibold">{t('orders.no_orders_title')}</h2>
+            <p className="mt-2 text-muted-foreground">{t('orders.no_orders_desc')}</p>
         </div>
       ) : (
         <Card>
@@ -36,8 +38,8 @@ export default function OrdersPage() {
                   <AccordionTrigger className="px-6 py-4 hover:bg-muted/50">
                     <div className="flex w-full items-center justify-between">
                       <div className='text-left'>
-                        <p className="font-medium">Order #{order.id.slice(0, 8)}</p>
-                        <p className="text-sm text-muted-foreground">Placed on {order.date}</p>
+                        <p className="font-medium">{t('orders.order_id', { id: order.id.slice(0, 8) })}</p>
+                        <p className="text-sm text-muted-foreground">{t('orders.placed_on', { date: order.date })}</p>
                       </div>
                       <p className="text-lg font-semibold text-primary">${order.total.toFixed(2)}</p>
                     </div>
@@ -45,7 +47,7 @@ export default function OrdersPage() {
                   <AccordionContent className="px-6 pb-4">
                     <div className="space-y-4">
                       <Separator />
-                      <h4 className="font-semibold">Items</h4>
+                      <h4 className="font-semibold">{t('orders.items')}</h4>
                       {order.items.map((item) => {
                         const image = getPlaceholderImage(item.imageUrlId);
                         return (

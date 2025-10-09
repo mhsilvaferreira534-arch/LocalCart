@@ -19,6 +19,7 @@ import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { useState } from 'react';
 import { Star } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useLanguage } from '@/context/language-context';
 
 const reviewSchema = z.object({
   author: z.string().min(2, 'Name must be at least 2 characters.'),
@@ -34,6 +35,7 @@ interface ReviewFormProps {
 
 export function ReviewForm({ onSubmit }: ReviewFormProps) {
   const [hoverRating, setHoverRating] = useState(0);
+  const { t } = useLanguage();
 
   const form = useForm<ReviewFormValues>({
     resolver: zodResolver(reviewSchema),
@@ -52,7 +54,7 @@ export function ReviewForm({ onSubmit }: ReviewFormProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="font-headline">Write a Review</CardTitle>
+        <CardTitle className="font-headline">{t('review_form.title')}</CardTitle>
       </CardHeader>
       <CardContent>
         <Form {...form}>
@@ -62,9 +64,9 @@ export function ReviewForm({ onSubmit }: ReviewFormProps) {
               name="author"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Your Name</FormLabel>
+                  <FormLabel>{t('review_form.name_label')}</FormLabel>
                   <FormControl>
-                    <Input placeholder="John Doe" {...field} />
+                    <Input placeholder={t('review_form.name_placeholder')} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -75,7 +77,7 @@ export function ReviewForm({ onSubmit }: ReviewFormProps) {
               name="rating"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Rating</FormLabel>
+                  <FormLabel>{t('review_form.rating_label')}</FormLabel>
                   <FormControl>
                     <div className="flex items-center gap-1" onMouseLeave={() => setHoverRating(0)}>
                       {[1, 2, 3, 4, 5].map((star) => (
@@ -102,10 +104,10 @@ export function ReviewForm({ onSubmit }: ReviewFormProps) {
               name="text"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Your Review</FormLabel>
+                  <FormLabel>{t('review_form.review_label')}</FormLabel>
                   <FormControl>
                     <Textarea
-                      placeholder="Tell us what you think about the product..."
+                      placeholder={t('review_form.review_placeholder')}
                       rows={4}
                       {...field}
                     />
@@ -115,7 +117,7 @@ export function ReviewForm({ onSubmit }: ReviewFormProps) {
               )}
             />
             <Button type="submit" className="bg-accent text-accent-foreground hover:bg-accent/90">
-              Submit Review
+              {t('review_form.submit_button')}
             </Button>
           </form>
         </Form>

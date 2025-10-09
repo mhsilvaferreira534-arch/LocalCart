@@ -1,0 +1,142 @@
+{
+    "header": {
+        "products": "Productos",
+        "orders": "Pedidos",
+        "settings": "Configuración"
+    },
+    "home": {
+        "title": "Explora Nuestros Productos",
+        "all_category": "Todos"
+    },
+    "categories": {
+        "office": "Oficina",
+        "accessories": "Accesorios",
+        "electronics": "Electrónica",
+        "home": "Hogar"
+    },
+    "products": {
+        "1": {
+            "name": "Silla Aura",
+            "description": "Silla ergonómica para la vida moderna.",
+            "longDescription": "La Silla Aura combina un diseño minimalista con el máximo confort. Su sistema de soporte ergonómico es perfecto para largas horas de trabajo o relajación. Hecha con materiales sostenibles, es una silla que se siente bien y te hace sentir bien."
+        },
+        "2": {
+            "name": "Lámpara de Escritorio Lumo",
+            "description": "Lámpara de escritorio elegante y minimalista.",
+            "longDescription": "Ilumina tu espacio de trabajo con la Lámpara de Escritorio Lumo. Con brillo y temperatura de color ajustables, esta lámpara LED proporciona la iluminación perfecta para cualquier tarea. Su elegante cuerpo de aluminio añade un toque de elegancia moderna a cualquier escritorio."
+        },
+        "3": {
+            "name": "Mochila Nomad",
+            "description": "Tu compañera de aventuras diaria.",
+            "longDescription": "La Mochila Nomad está diseñada para el explorador urbano. Con un compartimento acolchado para el portátil, múltiples bolsillos y un exterior resistente al agua, está lista para tu trayecto diario o una escapada de fin de semana. Elegante, duradera y funcional."
+        },
+        "4": {
+            "name": "Botella Inteligente Hydro",
+            "description": "Mantente hidratado, mantente sano.",
+            "longDescription": "La Botella Inteligente Hydro registra tu consumo de agua y se ilumina para recordarte que bebas. Sincronízala con nuestra aplicación para establecer metas y monitorear tu hidratación. Es la forma más inteligente de mantenerte hidratado durante todo el día."
+        },
+        "5": {
+            "name": "Smartwatch Zenith",
+            "description": "Registra tu estado físico, mantente conectado.",
+            "longDescription": "El Smartwatch Zenith es el wearable definitivo para una vida conectada. Registra tus entrenamientos, monitorea tu ritmo cardíaco, recibe notificaciones y más, todo desde tu muñeca. Con una pantalla vibrante y una batería que dura una semana, se adapta a tu ajetreado estilo de vida."
+        },
+        "6": {
+            "name": "Altavoz Inalámbrico Echo",
+            "description": "Sonido rico que llena cualquier habitación.",
+            "longDescription": "El Altavoz Inalámbrico Echo ofrece un audio inmersivo de 360° en un paquete compacto. Conéctate a través de Bluetooth y disfruta de agudos nítidos y graves profundos durante horas. Su diseño portátil te permite llevar la fiesta a cualquier lugar."
+        },
+        "7": {
+            "name": "Taza de Café Terra",
+            "description": "La taza perfecta para tu ritual matutino.",
+            "longDescription": "Empieza bien el día con la Taza de Café Terra. Hecha de cerámica de alta calidad con un agarre cómodo y un moderno acabado mate, mantiene tu café caliente y tus manos cómodas. Un diseño simple y elegante para tu café diario."
+        },
+        "8": {
+            "name": "Planta de Escritorio Solstice",
+            "description": "Trae un toque de naturaleza al interior.",
+            "longDescription": "Alegra tu espacio de trabajo con la Planta de Escritorio Solstice. Esta suculenta de bajo mantenimiento viene en una elegante maceta de cerámica, añadiendo un toque de verde a tu escritorio o estantería. Es la manera perfecta de traer un poco de naturaleza a tu hogar u oficina."
+        },
+        "9": {
+            "name": "Ratón Gaming Apex",
+            "description": "Precisión y velocidad para la victoria.",
+            "longDescription": "Obtén una ventaja competitiva con el Ratón Gaming Apex. Con un sensor de alta precisión, iluminación RGB personalizable y botones programables, está diseñado para un rendimiento máximo y comodidad durante largas sesiones de juego."
+        },
+        "10": {
+            "name": "Vela Aromática Driftwood",
+            "description": "Aroma relajante y calmante.",
+            "longDescription": "Relájate con el aroma relajante de nuestra Vela Aromática Driftwood. Hecha con cera de soja natural y aceites esenciales, evoca la esencia calmante de una escapada junto al mar. Perfecta para crear una atmósfera tranquila en cualquier habitación."
+        },
+        "11": {
+            "name": "Set de Cuadernos Stellar",
+            "description": "Tres elegantes cuadernos para tus ideas.",
+            "longDescription": "Captura tus pensamientos e inspiración en el Set de Cuadernos Stellar. Este juego de tres cuadernos cuenta con papel de alta calidad y cubiertas minimalistas. Son perfectos para llevar un diario, tomar notas o dibujar sobre la marcha."
+        },
+        "12": {
+            "name": "Bolsa de Lona",
+            "description": "Elegante, duradera y versátil.",
+            "longDescription": "Nuestra Bolsa de Lona es la combinación perfecta de estilo y funcionalidad. Hecha de lona resistente, es lo suficientemente espaciosa para tus esenciales diarios, desde la compra hasta un portátil. Una opción ecológica para el uso diario."
+        }
+    },
+    "product": {
+        "add_to_cart": "Añadir al carrito",
+        "added_to_cart_title": "Añadido al carrito",
+        "added_to_cart_desc": "{name} está ahora en tu carrito.",
+        "description_tab": "Descripción",
+        "reviews_tab": "Reseñas"
+    },
+    "cart": {
+        "title": "Carrito",
+        "empty": "Tu carrito está vacío",
+        "total": "Total",
+        "checkout": "Pagar",
+        "checkout_success_title": "¡Compra exitosa!",
+        "checkout_success_desc": "Tu pedido ha sido realizado."
+    },
+    "orders": {
+        "title": "Historial de Pedidos",
+        "no_orders_title": "Aún no hay pedidos",
+        "no_orders_desc": "No has realizado ningún pedido.",
+        "order_id": "Pedido #{id}",
+        "placed_on": "Realizado el {date}",
+        "items": "Artículos"
+    },
+    "reviews": {
+        "customer_reviews_title": "Reseñas de Clientes",
+        "no_reviews": "Aún no hay reseñas. ¡Sé el primero en escribir una!",
+        "ai_sentiment_analysis": "Análisis de Sentimiento por IA",
+        "overall_sentiment": "Sentimiento General",
+        "awaiting_analysis": "Esperando análisis...",
+        "negative": "Negativo",
+        "neutral": "Neutral",
+        "positive": "Positivo",
+        "analysis_failed_title": "Análisis de IA fallido",
+        "analysis_failed_desc": "No se pudo obtener el análisis de sentimiento de las reseñas.",
+        "submitted_title": "Reseña Enviada",
+        "submitted_desc": "¡Gracias por tus comentarios!"
+    },
+    "review_form": {
+        "title": "Escribir una Reseña",
+        "name_label": "Tu Nombre",
+        "name_placeholder": "Juan Pérez",
+        "rating_label": "Calificación",
+        "review_label": "Tu Reseña",
+        "review_placeholder": "Dinos qué piensas del producto...",
+        "submit_button": "Enviar Reseña"
+    },
+    "settings": {
+        "title": "Configuración",
+        "appearance_title": "Apariencia",
+        "appearance_desc": "Personaliza la apariencia de la aplicación.",
+        "theme": "Tema",
+        "select_theme": "Seleccionar tema",
+        "light": "Claro",
+        "dark": "Oscuro",
+        "system": "Sistema",
+        "language_title": "Idioma",
+        "language_desc": "Elige tu idioma preferido para la aplicación.",
+        "language": "Idioma",
+        "select_language": "Seleccionar idioma",
+        "save_button": "Implementar",
+        "saved_title": "Configuración Guardada",
+        "saved_desc": "Tus nuevas configuraciones han sido aplicadas."
+    }
+}

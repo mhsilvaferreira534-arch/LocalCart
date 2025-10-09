@@ -4,6 +4,7 @@ import type { Review } from '@/lib/types';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Star, StarHalf } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
+import { useLanguage } from '@/context/language-context';
 
 interface ReviewListProps {
   reviews: Review[];
@@ -28,8 +29,9 @@ const StarRating = ({ rating }: { rating: number }) => {
 };
 
 export function ReviewList({ reviews }: ReviewListProps) {
+  const { t } = useLanguage();
   if (!reviews || reviews.length === 0) {
-    return <p className="py-8 text-center text-muted-foreground">No reviews yet. Be the first to write one!</p>;
+    return <p className="py-8 text-center text-muted-foreground">{t('reviews.no_reviews')}</p>;
   }
 
   const sortedReviews = [...reviews].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());

@@ -1,0 +1,71 @@
+
+"use client";
+
+import Image from 'next/image';
+import { useLanguage } from '@/context/language-context';
+import type { Product } from '@/lib/types';
+import type { ImagePlaceholder } from '@/lib/placeholder-images';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { ProductReviews } from '@/components/product-reviews';
+import { AddToCartButton } from './add-to-cart-button';
+
+interface ProductDetailsClientProps {
+    product: Product;
+    image: ImagePlaceholder | undefined;
+}
+
+export function ProductDetailsClient({ product, image }: ProductDetailsClientProps) {
+  const { t } = useLanguage();
+
+  const localizedProduct = {
+    ...product,
+    name: t(`products.${product.id}.name`),
+    description: t(`products.${product.id}.description`),
+    longDescription: t(`products.${product.id}.longDescription`),
+  };
+
+  return (
+    <div className="container mx-auto px-4 py-12">
+      <div className="grid md:grid-cols-2 gap-12 items-start">
+        <div className="flex flex-col gap-4">
+          <div className="aspect-square relative w-full overflow-hidden rounded-xl shadow-lg">
+            {image && (
+              <Image
+                src={image.imageUrl}
+                alt={localizedProduct.name}
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 50vw"
+                data-ai-hint={image.imageHint}
+                priority
+              />
+            )}
+          </div>
+        </div>
+        <div className="space-y-6">
+          <h1 className="text-4xl font-bold tracking-tight font-headline">{localizedProduct.name}</h1>
+          <p className="text-3xl font-semibold text-primary">${localizedProduct.price.toFixed(2)}</p>
+          <p className="text-lg text-muted-foreground">{localizedProduct.description}</p>
+          <AddToCartButton product={localizedProduct} />
+        </div>
+      </div>
+
+      <div className="mt-16">
+        <Tabs defaultValue="description">
+          <TabsList className="grid w-full max-w-md grid-cols-2">
+            <TabsTrigger value="description">{t('product.description_tab')}</TabsTrigger>
+            <TabsTrigger value="reviews">{t('product.reviews_tab')}</TabsTrigger>
+          </TabsList>
+          <TabsContent value="description" className="mt-6">
+            <div className="prose max-w-none text-foreground/90">
+              <p>{localizedProduct.longDescription}</p>
+            </div>
+          </TabsContent>
+          <TabsContent value="reviews" className="mt-6">
+            <ProductReviews product={localizedProduct} />
+          </TabsContent>
+        </Tabs>
+      </div>
+    </div>
+  );
+}
