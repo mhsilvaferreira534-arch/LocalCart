@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useState, useEffect } from "react"
@@ -21,6 +22,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { useToast } from "@/hooks/use-toast"
+import { Skeleton } from "@/components/ui/skeleton"
 
 export default function SettingsPage() {
   const { setTheme, theme } = useTheme()
@@ -28,8 +30,10 @@ export default function SettingsPage() {
 
   const [selectedTheme, setSelectedTheme] = useState(theme)
   const [selectedLanguage, setSelectedLanguage] = useState("en")
+  const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
+    setMounted(true)
     setSelectedTheme(theme)
   }, [theme])
 
@@ -42,6 +46,47 @@ export default function SettingsPage() {
       title: "Settings Saved",
       description: "Your new settings have been applied.",
     })
+  }
+  
+  if (!mounted) {
+    return (
+        <div className="container mx-auto max-w-4xl px-4 py-8">
+            <h1 className="mb-8 text-3xl font-bold tracking-tight md:text-4xl font-headline">Settings</h1>
+            <div className="grid gap-6">
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Appearance</CardTitle>
+                        <CardDescription>
+                            Customize the look and feel of the application.
+                        </CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-6">
+                        <div className="flex items-center justify-between">
+                            <Label htmlFor="theme">Theme</Label>
+                            <Skeleton className="h-10 w-[180px]" />
+                        </div>
+                    </CardContent>
+                </Card>
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Language</CardTitle>
+                        <CardDescription>
+                            Choose your preferred language for the application.
+                        </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                         <div className="flex items-center justify-between">
+                            <Label htmlFor="language">Language</Label>
+                            <Skeleton className="h-10 w-[180px]" />
+                        </div>
+                    </CardContent>
+                </Card>
+                <div className="flex justify-end">
+                    <Button disabled>Implementar</Button>
+                </div>
+            </div>
+        </div>
+    )
   }
 
   return (
