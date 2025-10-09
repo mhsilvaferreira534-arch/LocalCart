@@ -63,25 +63,6 @@ export function AddressesTab() {
           <CardTitle>{t('account.addresses.title')}</CardTitle>
           <CardDescription>{t('account.addresses.description')}</CardDescription>
         </div>
-        <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-          <DialogTrigger asChild>
-            <Button onClick={handleAddAddress}>
-              <Plus className="mr-2 h-4 w-4" /> {t('account.addresses.add_button')}
-            </Button>
-          </DialogTrigger>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>
-                {editingAddress ? t('account.addresses.edit_title') : t('account.addresses.add_title')}
-              </DialogTitle>
-            </DialogHeader>
-            <AddressForm
-              onSubmit={handleFormSubmit}
-              initialData={editingAddress}
-              onCancel={() => setIsDialogOpen(false)}
-            />
-          </DialogContent>
-        </Dialog>
       </CardHeader>
       <CardContent>
         {isLoading && (
@@ -91,26 +72,61 @@ export function AddressesTab() {
           </div>
         )}
         {!isLoading && addresses && addresses.length > 0 ? (
-          <div className="grid gap-4 md:grid-cols-2">
-            {addresses.map((address) => (
-              <AddressCard
-                key={address.id}
-                address={address}
-                onEdit={() => handleEditAddress(address)}
-                onDelete={() => handleDeleteAddress(address.id)}
-              />
-            ))}
+          <div className="space-y-4">
+            <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+              <DialogTrigger asChild>
+                <Button onClick={handleAddAddress}>
+                  <Plus className="mr-2 h-4 w-4" /> {t('account.addresses.add_button')}
+                </Button>
+              </DialogTrigger>
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle>
+                    {editingAddress ? t('account.addresses.edit_title') : t('account.addresses.add_title')}
+                  </DialogTitle>
+                </DialogHeader>
+                <AddressForm
+                  onSubmit={handleFormSubmit}
+                  initialData={editingAddress}
+                  onCancel={() => setIsDialogOpen(false)}
+                />
+              </DialogContent>
+            </Dialog>
+            <div className="grid gap-4 md:grid-cols-2">
+              {addresses.map((address) => (
+                <AddressCard
+                  key={address.id}
+                  address={address}
+                  onEdit={() => handleEditAddress(address)}
+                  onDelete={() => handleDeleteAddress(address.id)}
+                />
+              ))}
+            </div>
           </div>
         ) : (
           !isLoading && (
-            <div className="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-muted-foreground/30 bg-muted/20 py-24 text-center">
-              <Home className="h-16 w-16 text-muted-foreground" />
-              <h2 className="mt-4 text-xl font-semibold">{t('account.addresses.empty_title')}</h2>
-              <p className="mt-2 text-muted-foreground">{t('account.addresses.empty_desc')}</p>
-              <Button className="mt-4" onClick={handleAddAddress}>
-                {t('account.addresses.add_button')}
-              </Button>
-            </div>
+            <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+              <div className="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-muted-foreground/30 bg-muted/20 py-24 text-center">
+                <Home className="h-16 w-16 text-muted-foreground" />
+                <h2 className="mt-4 text-xl font-semibold">{t('account.addresses.empty_title')}</h2>
+                <p className="mt-2 text-muted-foreground">{t('account.addresses.empty_desc')}</p>
+                <DialogTrigger asChild>
+                  <Button className="mt-4" onClick={handleAddAddress}>
+                    {t('account.addresses.add_button')}
+                  </Button>
+                </DialogTrigger>
+                <DialogContent>
+                  <DialogHeader>
+                    <DialogTitle>{t('account.addresses.add_title')}</DialogTitle>
+                  </DialogHeader>
+                  <AddressForm
+                    onSubmit={handleFormSubmit}
+                    initialData={null}
+                    onCancel={() => setIsDialogOpen(false)}
+                  />
+                </DialogContent>
+              </div>
+            </Dialog>
           )
         )}
       </CardContent>
