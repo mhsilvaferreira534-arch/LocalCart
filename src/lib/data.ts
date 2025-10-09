@@ -126,7 +126,22 @@ export const products: Product[] = [
     price: 149.99,
     imageUrlId: 'speaker',
     category: 'Electronics',
-    reviews: [],
+    reviews: [
+      {
+        id: 'r10',
+        author: 'Jessica W.',
+        rating: 5,
+        text: 'The sound quality is fantastic for its size. Fills my entire living room.',
+        date: '2023-12-01',
+      },
+      {
+        id: 'r11',
+        author: 'Tom H.',
+        rating: 4,
+        text: 'Great speaker. Connects easily and the battery lasts a long time. Bass could be a little stronger.',
+        date: '2023-12-05',
+      },
+    ],
   },
   {
     id: '7',
@@ -156,7 +171,15 @@ export const products: Product[] = [
     price: 34.99,
     imageUrlId: 'plant',
     category: 'Office',
-    reviews: [],
+    reviews: [
+      {
+        id: 'r12',
+        author: 'Karen O.',
+        rating: 5,
+        text: 'Adds such a nice touch to my desk. It is very easy to take care of.',
+        date: '2023-11-20',
+      },
+    ],
   },
   {
     id: '9',
@@ -166,7 +189,15 @@ export const products: Product[] = [
     price: 79.99,
     imageUrlId: 'mouse',
     category: 'Electronics',
-    reviews: [],
+    reviews: [
+       {
+        id: 'r13',
+        author: 'Daniel R.',
+        rating: 5,
+        text: 'Best gaming mouse I have ever used. Super responsive and comfortable.',
+        date: '2023-10-25',
+      },
+    ],
   },
   {
     id: '10',
@@ -176,7 +207,15 @@ export const products: Product[] = [
     price: 29.99,
     imageUrlId: 'candle',
     category: 'Home',
-    reviews: [],
+    reviews: [
+      {
+        id: 'r14',
+        author: 'Olivia M.',
+        rating: 4,
+        text: 'Smells amazing, very relaxing scent. I wish it burned a little longer.',
+        date: '2023-09-30',
+      }
+    ],
   },
   {
     id: '11',
@@ -186,7 +225,15 @@ export const products: Product[] = [
     price: 22.99,
     imageUrlId: 'notebooks',
     category: 'Office',
-    reviews: [],
+    reviews: [
+      {
+        id: 'r15',
+        author: 'Ben C.',
+        rating: 5,
+        text: 'High quality paper and I love the minimal design. Perfect for my meeting notes.',
+        date: '2023-08-15',
+      },
+    ],
   },
   {
     id: '12',
@@ -196,6 +243,14 @@ export const products: Product[] = [
     price: 45.00,
     imageUrlId: 'tote',
     category: 'Accessories',
-    reviews: [],
+    reviews: [
+      {
+        id: 'r16',
+        author: 'Grace P.',
+        rating: 5,
+        text: 'My new favorite bag. It is super sturdy and holds a surprising amount of stuff.',
+        date: '2023-07-28',
+      },
+    ],
   }
 ];
