@@ -16,6 +16,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import OrdersPage from '../orders/page';
 import { AddressesTab } from './addresses-tab';
 import { CardDescription } from '@/components/ui/card';
+import { PaymentMethodsTab } from './payment-methods-tab';
 
 function AccountPage() {
   const { user, isUserLoading } = useUser();
@@ -65,7 +66,7 @@ function AccountPage() {
     <div className="container mx-auto max-w-4xl px-4 py-8">
        <div className="flex items-center space-x-4 mb-8">
           <Avatar className="h-24 w-24">
-            <AvatarImage src={user.photoURL || undefined} alt="User profile picture" />
+            <AvatarImage src="https://i.ibb.co/fz7hr1KN/Foto-Perfil.jpg" alt="User profile picture" />
             <AvatarFallback>{getInitials(userAccount?.firstName, userAccount?.lastName)}</AvatarFallback>
           </Avatar>
           <div>
@@ -111,20 +112,7 @@ function AccountPage() {
         </TabsContent>
 
         <TabsContent value="payment">
-          <Card>
-            <CardHeader>
-              <CardTitle>{t('account.payment.title')}</CardTitle>
-              <CardDescription>{t('account.payment.description')}</CardDescription>
-            </CardHeader>
-            <CardContent>
-               <div className="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-muted-foreground/30 bg-muted/20 py-24 text-center">
-                  <CreditCard className="h-16 w-16 text-muted-foreground" />
-                  <h2 className="mt-4 text-xl font-semibold">{t('account.payment.empty_title')}</h2>
-                  <p className="mt-2 text-muted-foreground">{t('account.payment.empty_desc')}</p>
-                  <Button className="mt-4">{t('account.payment.add_button')}</Button>
-              </div>
-            </CardContent>
-          </Card>
+          <PaymentMethodsTab />
         </TabsContent>
 
         <TabsContent value="notifications">
