@@ -1,5 +1,6 @@
 "use client"
 
+import { useState, useEffect } from "react"
 import { useTheme } from "next-themes"
 
 import { Button } from "@/components/ui/button"
@@ -7,6 +8,7 @@ import {
   Card,
   CardContent,
   CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
@@ -18,9 +20,29 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { useToast } from "@/hooks/use-toast"
 
 export default function SettingsPage() {
   const { setTheme, theme } = useTheme()
+  const { toast } = useToast()
+
+  const [selectedTheme, setSelectedTheme] = useState(theme)
+  const [selectedLanguage, setSelectedLanguage] = useState("en")
+
+  useEffect(() => {
+    setSelectedTheme(theme)
+  }, [theme])
+
+  const handleSaveChanges = () => {
+    if (selectedTheme) {
+      setTheme(selectedTheme)
+    }
+    // Logic to change language would go here
+    toast({
+      title: "Settings Saved",
+      description: "Your new settings have been applied.",
+    })
+  }
 
   return (
     <div className="container mx-auto max-w-4xl px-4 py-8">
@@ -36,7 +58,7 @@ export default function SettingsPage() {
           <CardContent className="space-y-6">
             <div className="flex items-center justify-between">
               <Label htmlFor="theme">Theme</Label>
-              <Select onValueChange={setTheme} defaultValue={theme}>
+              <Select onValueChange={setSelectedTheme} value={selectedTheme}>
                 <SelectTrigger className="w-[180px]">
                   <SelectValue placeholder="Select theme" />
                 </SelectTrigger>
@@ -60,7 +82,7 @@ export default function SettingsPage() {
           <CardContent>
             <div className="flex items-center justify-between">
               <Label htmlFor="language">Language</Label>
-               <Select defaultValue="en">
+               <Select onValueChange={setSelectedLanguage} value={selectedLanguage}>
                 <SelectTrigger className="w-[180px]">
                   <SelectValue placeholder="Select language" />
                 </SelectTrigger>
@@ -80,6 +102,10 @@ export default function SettingsPage() {
             </div>
           </CardContent>
         </Card>
+        
+        <div className="flex justify-end">
+            <Button onClick={handleSaveChanges}>Implementar</Button>
+        </div>
       </div>
     </div>
   )
