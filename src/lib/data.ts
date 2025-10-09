@@ -58,7 +58,7 @@ export const products: Product[] = [
     name: 'Nomad Backpack',
     description: 'Your everyday adventure companion.',
     longDescription:
-      'The Nomad Backpack is designed for the urban explorer. With a padded laptop compartment, multiple pockets, and a water-resistant exterior, it\'s ready for your daily commute or a weekend getaway. Stylish, durable, and functional.',
+      'A Mochila Nomad é a sua companheira definitiva para a exploração urbana e aventuras ao ar livre. Projetada para ser versátil e resistente, ela combina um design moderno com funcionalidade excepcional. O fecho superior enrolável (roll-top) com fivelas de alta resistência permite expandir a capacidade conforme a sua necessidade, garantindo que seus pertences fiquem seguros e protegidos. Construída com lona de alta densidade resistente à água, esta mochila foi feita para durar. No interior, um compartimento acolchoado protege laptops de até 15 polegadas, enquanto múltiplos bolsos organizadores mantêm seus itens essenciais em ordem. O bolso lateral expansível é perfeito para garrafas de água ou um guarda-chuva. Com alças de ombro acolchoadas e ajustáveis e um painel traseiro respirável, a Nomad oferece conforto durante todo o dia, seja no seu trajeto para o trabalho ou em uma trilha de fim de semana. Capacidade: 25L. Material: Lona resistente à água. Dimensões: 45cm x 30cm x 15cm.',
     price: 129.99,
     imageUrlId: 'backpack',
     category: 'Accessories',
