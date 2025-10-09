@@ -23,7 +23,7 @@ function AccountPage() {
 
   const userDocRef = useMemo(() => {
     if (!user) return null;
-    return doc(firestore, `users/${user.uid}/account`);
+    return doc(firestore, `users/${user.uid}`);
   }, [user, firestore]);
 
   const { data: userAccount, isLoading: isAccountLoading } = useDoc<UserAccount>(userDocRef);

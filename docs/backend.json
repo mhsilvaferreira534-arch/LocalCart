@@ -45,7 +45,7 @@
   "firestore": {
     "structure": [
       {
-        "path": "/users/{userId}/account",
+        "path": "/users/{userId}",
         "definition": {
           "entityName": "UserAccount",
           "schema": {

@@ -66,7 +66,7 @@ export default function SignUpPage() {
         lastName: values.lastName,
         registrationDate: new Date().toISOString(),
       };
-      const userDocRef = doc(firestore, `users/${user.uid}/account`);
+      const userDocRef = doc(firestore, `users/${user.uid}`);
       setDocumentNonBlocking(userDocRef, userAccount, { merge: true });
     }
   };
