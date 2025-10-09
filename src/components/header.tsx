@@ -38,9 +38,6 @@ export function Header() {
           <Link href="/settings" className="transition-colors hover:text-foreground/80 text-foreground/60">
             {t('header.settings')}
           </Link>
-           <Link href="/account" className="transition-colors hover:text-foreground/80 text-foreground/60">
-            {t('header.account')}
-          </Link>
         </nav>
         <div className="flex items-center justify-end space-x-4">
            <Sheet>
