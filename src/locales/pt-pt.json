@@ -154,9 +154,13 @@
     },
     "signup": {
         "title": "Criar uma conta",
-        "description": "Introduza o seu e-mail e palavra-passe para criar uma conta.",
+        "description": "Introduza os seus dados para criar uma conta.",
         "email_label": "E-mail",
         "password_label": "Palavra-passe",
+        "firstName_label": "Nome Próprio",
+        "lastName_label": "Apelido",
+        "firstName_placeholder": "João",
+        "lastName_placeholder": "Ninguém",
         "submit_button": "Criar Conta",
         "has_account": "Já tem uma conta?",
         "login_link": "Iniciar Sessão",
@@ -168,6 +172,32 @@
         "loading": "A carregar detalhes da conta...",
         "user_info": "Informação do Utilizador",
         "email": "E-mail",
-        "logout": "Terminar Sessão"
+        "firstName": "Nome Próprio",
+        "lastName": "Apelido",
+        "registrationDate": "Data de Registo",
+        "logout": "Terminar Sessão",
+        "profile": {
+            "title": "Perfil"
+        },
+        "addresses": {
+            "title": "Moradas",
+            "description": "Faça a gestão das suas moradas de envio.",
+            "empty_title": "Nenhuma morada encontrada",
+            "empty_desc": "Adicione uma nova morada para começar.",
+            "add_button": "Adicionar Morada"
+        },
+        "payment": {
+            "title": "Pagamento",
+            "description": "Faça a gestão dos seus métodos de pagamento.",
+            "empty_title": "Nenhum método de pagamento encontrado",
+            "empty_desc": "Adicione um novo método de pagamento para começar.",
+            "add_button": "Adicionar Método de Pagamento"
+        },
+        "notifications": {
+            "title": "Notificações",
+            "description": "Faça a gestão das suas preferências de notificação.",
+            "empty_title": "Ainda sem notificações",
+            "empty_desc": "Iremos informá-lo sobre quaisquer atualizações importantes."
+        }
     }
 }

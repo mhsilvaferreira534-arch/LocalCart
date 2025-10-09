@@ -154,9 +154,13 @@
     },
     "signup": {
         "title": "Создать аккаунт",
-        "description": "Введите свой email и пароль для создания аккаунта.",
+        "description": "Введите свои данные для создания аккаунта.",
         "email_label": "Email",
         "password_label": "Пароль",
+        "firstName_label": "Имя",
+        "lastName_label": "Фамилия",
+        "firstName_placeholder": "Иван",
+        "lastName_placeholder": "Иванов",
         "submit_button": "Создать аккаунт",
         "has_account": "Уже есть аккаунт?",
         "login_link": "Войти",
@@ -168,6 +172,32 @@
         "loading": "Загрузка данных аккаунта...",
         "user_info": "Информация о пользователе",
         "email": "Email",
-        "logout": "Выйти"
+        "firstName": "Имя",
+        "lastName": "Фамилия",
+        "registrationDate": "Дата регистрации",
+        "logout": "Выйти",
+        "profile": {
+            "title": "Профиль"
+        },
+        "addresses": {
+            "title": "Адреса",
+            "description": "Управляйте вашими адресами доставки.",
+            "empty_title": "Адреса не найдены",
+            "empty_desc": "Добавьте новый адрес, чтобы начать.",
+            "add_button": "Добавить адрес"
+        },
+        "payment": {
+            "title": "Оплата",
+            "description": "Управляйте вашими способами оплаты.",
+            "empty_title": "Способы оплаты не найдены",
+            "empty_desc": "Добавьте новый способ оплаты, чтобы начать.",
+            "add_button": "Добавить способ оплаты"
+        },
+        "notifications": {
+            "title": "Уведомления",
+            "description": "Управляйте вашими настройками уведомлений.",
+            "empty_title": "Уведомлений пока нет",
+            "empty_desc": "Мы сообщим вам о любых важных обновлениях."
+        }
     }
 }

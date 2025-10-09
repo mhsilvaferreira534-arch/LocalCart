@@ -37,3 +37,11 @@ export type Order = {
 export type ProductAnalysis = AnalyzeProductReviewsOutput & {
   productName: string;
 };
+
+export type UserAccount = {
+  id: string;
+  email: string;
+  firstName: string;
+  lastName: string;
+  registrationDate: string;
+};

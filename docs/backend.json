@@ -1,7 +1,6 @@
 {
   "entities": {
     "UserAccount": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "UserAccount",
       "type": "object",
       "description": "Represents a user account within the LocalCart application.",
@@ -40,8 +39,7 @@
   },
   "auth": {
     "providers": [
-      "password",
-      "anonymous"
+      "password"
     ]
   },
   "firestore": {
@@ -62,7 +60,6 @@
           ]
         }
       }
-    ],
-    "reasoning": "This design prioritizes user account management with a focus on security and scalability, adhering to the core design principles of Authorization Independence, Clarity of Intent, DBAC (Database-Based Access Control), and QAPs (Rules are not Filters). The `/users/{userId}/account` path stores user account details, leveraging path-based ownership for simplified security rules.  No denormalization is needed as there is no collaboration. All `list` operations will be secured as they are on the user's private data."
+    ]
   }
 }

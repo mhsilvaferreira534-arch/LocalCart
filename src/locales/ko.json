@@ -154,9 +154,13 @@
     },
     "signup": {
         "title": "계정 만들기",
-        "description": "계정을 만들려면 이메일과 비밀번호를 입력하세요.",
+        "description": "계정을 만들려면 세부 정보를 입력하세요.",
         "email_label": "이메일",
         "password_label": "비밀번호",
+        "firstName_label": "이름",
+        "lastName_label": "성",
+        "firstName_placeholder": "길동",
+        "lastName_placeholder": "홍",
         "submit_button": "계정 만들기",
         "has_account": "이미 계정이 있으신가요?",
         "login_link": "로그인",
@@ -168,6 +172,32 @@
         "loading": "계정 정보를 불러오는 중...",
         "user_info": "사용자 정보",
         "email": "이메일",
-        "logout": "로그아웃"
+        "firstName": "이름",
+        "lastName": "성",
+        "registrationDate": "등록 날짜",
+        "logout": "로그아웃",
+        "profile": {
+            "title": "프로필"
+        },
+        "addresses": {
+            "title": "주소",
+            "description": "배송 주소를 관리합니다.",
+            "empty_title": "주소를 찾을 수 없습니다",
+            "empty_desc": "시작하려면 새 주소를 추가하세요.",
+            "add_button": "주소 추가"
+        },
+        "payment": {
+            "title": "결제",
+            "description": "결제 수단을 관리합니다.",
+            "empty_title": "결제 수단을 찾을 수 없습니다",
+            "empty_desc": "시작하려면 새 결제 수단을 추가하세요.",
+            "add_button": "결제 수단 추가"
+        },
+        "notifications": {
+            "title": "알림",
+            "description": "알림 기본 설정을 관리합니다.",
+            "empty_title": "아직 알림이 없습니다",
+            "empty_desc": "중요한 업데이트가 있으면 알려드리겠습니다."
+        }
     }
 }

@@ -154,9 +154,13 @@
     },
     "signup": {
         "title": "Ein Konto erstellen",
-        "description": "Geben Sie Ihre E-Mail-Adresse und Ihr Passwort ein, um ein Konto zu erstellen.",
+        "description": "Geben Sie Ihre Daten ein, um ein Konto zu erstellen.",
         "email_label": "E-Mail",
         "password_label": "Passwort",
+        "firstName_label": "Vorname",
+        "lastName_label": "Nachname",
+        "firstName_placeholder": "Max",
+        "lastName_placeholder": "Mustermann",
         "submit_button": "Konto erstellen",
         "has_account": "Sie haben bereits ein Konto?",
         "login_link": "Anmelden",
@@ -168,6 +172,32 @@
         "loading": "Kontodetails werden geladen...",
         "user_info": "Benutzerinformationen",
         "email": "E-Mail",
-        "logout": "Abmelden"
+        "firstName": "Vorname",
+        "lastName": "Nachname",
+        "registrationDate": "Registrierungsdatum",
+        "logout": "Abmelden",
+        "profile": {
+            "title": "Profil"
+        },
+        "addresses": {
+            "title": "Adressen",
+            "description": "Verwalten Sie Ihre Lieferadressen.",
+            "empty_title": "Keine Adressen gefunden",
+            "empty_desc": "Fügen Sie eine neue Adresse hinzu, um zu beginnen.",
+            "add_button": "Adresse hinzufügen"
+        },
+        "payment": {
+            "title": "Zahlung",
+            "description": "Verwalten Sie Ihre Zahlungsmethoden.",
+            "empty_title": "Keine Zahlungsmethoden gefunden",
+            "empty_desc": "Fügen Sie eine neue Zahlungsmethode hinzu, um zu beginnen.",
+            "add_button": "Zahlungsmethode hinzufügen"
+        },
+        "notifications": {
+            "title": "Benachrichtigungen",
+            "description": "Verwalten Sie Ihre Benachrichtigungseinstellungen.",
+            "empty_title": "Noch keine Benachrichtigungen",
+            "empty_desc": "Wir werden Sie über wichtige Updates informieren."
+        }
     }
 }

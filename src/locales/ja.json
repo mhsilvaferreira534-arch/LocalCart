@@ -154,9 +154,13 @@
     },
     "signup": {
         "title": "アカウントを作成",
-        "description": "メールアドレスとパスワードを入力してアカウントを作成してください。",
+        "description": "詳細を入力してアカウントを作成してください。",
         "email_label": "メールアドレス",
         "password_label": "パスワード",
+        "firstName_label": "名",
+        "lastName_label": "姓",
+        "firstName_placeholder": "太郎",
+        "lastName_placeholder": "山田",
         "submit_button": "アカウントを作成",
         "has_account": "すでにアカウントをお持ちですか？",
         "login_link": "ログイン",
@@ -168,6 +172,32 @@
         "loading": "アカウント詳細を読み込んでいます...",
         "user_info": "ユーザー情報",
         "email": "メールアドレス",
-        "logout": "ログアウト"
+        "firstName": "名",
+        "lastName": "姓",
+        "registrationDate": "登録日",
+        "logout": "ログアウト",
+        "profile": {
+            "title": "プロフィール"
+        },
+        "addresses": {
+            "title": "住所",
+            "description": "配送先住所を管理します。",
+            "empty_title": "住所が見つかりません",
+            "empty_desc": "開始するには新しい住所を追加してください。",
+            "add_button": "住所を追加"
+        },
+        "payment": {
+            "title": "支払い",
+            "description": "支払い方法を管理します。",
+            "empty_title": "支払い方法が見つかりません",
+            "empty_desc": "開始するには新しい支払い方法を追加してください。",
+            "add_button": "支払い方法を追加"
+        },
+        "notifications": {
+            "title": "通知",
+            "description": "通知設定を管理します。",
+            "empty_title": "まだ通知はありません",
+            "empty_desc": "重要な更新についてはお知らせします。"
+        }
     }
 }

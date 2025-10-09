@@ -40,7 +40,7 @@
         "5": {
             "name": "Smartwatch Zenith",
             "description": "Monitore sua atividade física, fique conectado.",
-            "longDescription": "O Smartwatch Zenith é o wearable definitivo para uma vida conectada. Monitore seus treinos, sua frequência cardíaca, receba notificações e muito mais, tudo a partir do seu pulso. Com uma tela vibrante e uma bateria que dura uma semana, ele acompanha seu estilo de vida agitado."
+            "longDescription": "O Smartwatch Zenith é o wearable definitivo para uma vida conectada. Monitore seus treinos, sua frequência cardíaca, receba notificações e muito more, tudo a partir do seu pulso. Com uma tela vibrante e uma bateria que dura uma semana, ele acompanha seu estilo de vida agitado."
         },
         "6": {
             "name": "Caixa de Som Sem Fio Echo",
@@ -154,9 +154,13 @@
     },
     "signup": {
         "title": "Crie uma Conta",
-        "description": "Digite seu e-mail e senha para criar uma conta.",
+        "description": "Insira seus dados para criar uma conta.",
         "email_label": "E-mail",
         "password_label": "Senha",
+        "firstName_label": "Nome",
+        "lastName_label": "Sobrenome",
+        "firstName_placeholder": "João",
+        "lastName_placeholder": "Silva",
         "submit_button": "Criar Conta",
         "has_account": "Já tem uma conta?",
         "login_link": "Login",
@@ -168,6 +172,32 @@
         "loading": "Carregando detalhes da conta...",
         "user_info": "Informações do Usuário",
         "email": "E-mail",
-        "logout": "Sair"
+        "firstName": "Nome",
+        "lastName": "Sobrenome",
+        "registrationDate": "Data de Cadastro",
+        "logout": "Sair",
+        "profile": {
+            "title": "Perfil"
+        },
+        "addresses": {
+            "title": "Endereços",
+            "description": "Gerencie seus endereços de entrega.",
+            "empty_title": "Nenhum endereço encontrado",
+            "empty_desc": "Adicione um novo endereço para começar.",
+            "add_button": "Adicionar Endereço"
+        },
+        "payment": {
+            "title": "Pagamento",
+            "description": "Gerencie seus métodos de pagamento.",
+            "empty_title": "Nenhum método de pagamento encontrado",
+            "empty_desc": "Adicione um novo método de pagamento para começar.",
+            "add_button": "Adicionar Método de Pagamento"
+        },
+        "notifications": {
+            "title": "Notificações",
+            "description": "Gerencie suas preferências de notificação.",
+            "empty_title": "Nenhuma notificação ainda",
+            "empty_desc": "Avisaremos sobre quaisquer atualizações importantes."
+        }
     }
 }

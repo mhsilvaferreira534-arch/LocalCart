@@ -154,9 +154,13 @@
     },
     "signup": {
         "title": "Crear una cuenta",
-        "description": "Introduce tu correo electrónico y contraseña para crear una cuenta.",
+        "description": "Introduce tus datos para crear una cuenta.",
         "email_label": "Correo electrónico",
         "password_label": "Contraseña",
+        "firstName_label": "Nombre",
+        "lastName_label": "Apellido",
+        "firstName_placeholder": "Juan",
+        "lastName_placeholder": "Pérez",
         "submit_button": "Crear cuenta",
         "has_account": "¿Ya tienes una cuenta?",
         "login_link": "Iniciar sesión",
@@ -168,6 +172,32 @@
         "loading": "Cargando detalles de la cuenta...",
         "user_info": "Información del usuario",
         "email": "Correo electrónico",
-        "logout": "Cerrar sesión"
+        "firstName": "Nombre",
+        "lastName": "Apellido",
+        "registrationDate": "Fecha de registro",
+        "logout": "Cerrar sesión",
+        "profile": {
+            "title": "Perfil"
+        },
+        "addresses": {
+            "title": "Direcciones",
+            "description": "Gestiona tus direcciones de envío.",
+            "empty_title": "No se encontraron direcciones",
+            "empty_desc": "Añade una nueva dirección para empezar.",
+            "add_button": "Añadir Dirección"
+        },
+        "payment": {
+            "title": "Pago",
+            "description": "Gestiona tus métodos de pago.",
+            "empty_title": "No se encontraron métodos de pago",
+            "empty_desc": "Añade un nuevo método de pago para empezar.",
+            "add_button": "Añadir Método de Pago"
+        },
+        "notifications": {
+            "title": "Notificaciones",
+            "description": "Gestiona tus preferencias de notificación.",
+            "empty_title": "Aún no hay notificaciones",
+            "empty_desc": "Te informaremos sobre cualquier actualización importante."
+        }
     }
 }

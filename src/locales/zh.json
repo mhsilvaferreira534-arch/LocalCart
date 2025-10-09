@@ -154,9 +154,13 @@
     },
     "signup": {
         "title": "创建账户",
-        "description": "输入您的电子邮件和密码以创建账户。",
+        "description": "输入您的详细信息以创建账户。",
         "email_label": "电子邮件",
         "password_label": "密码",
+        "firstName_label": "名",
+        "lastName_label": "姓",
+        "firstName_placeholder": "三",
+        "lastName_placeholder": "张",
         "submit_button": "创建账户",
         "has_account": "已有账户？",
         "login_link": "登录",
@@ -168,6 +172,32 @@
         "loading": "正在加载账户详情...",
         "user_info": "用户信息",
         "email": "电子邮件",
-        "logout": "注销"
+        "firstName": "名",
+        "lastName": "姓",
+        "registrationDate": "注册日期",
+        "logout": "注销",
+        "profile": {
+            "title": "个人资料"
+        },
+        "addresses": {
+            "title": "地址",
+            "description": "管理您的送货地址。",
+            "empty_title": "未找到地址",
+            "empty_desc": "添加新地址以开始。",
+            "add_button": "添加地址"
+        },
+        "payment": {
+            "title": "付款",
+            "description": "管理您的付款方式。",
+            "empty_title": "未找到付款方式",
+            "empty_desc": "添加新的付款方式以开始。",
+            "add_button": "添加付款方式"
+        },
+        "notifications": {
+            "title": "通知",
+            "description": "管理您的通知偏好。",
+            "empty_title": "暂无通知",
+            "empty_desc": "我们将通知您任何重要更新。"
+        }
     }
 }

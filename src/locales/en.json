@@ -154,9 +154,13 @@
     },
     "signup": {
         "title": "Create an Account",
-        "description": "Enter your email and password to create an account.",
+        "description": "Enter your details to create an account.",
         "email_label": "Email",
         "password_label": "Password",
+        "firstName_label": "First Name",
+        "lastName_label": "Last Name",
+        "firstName_placeholder": "John",
+        "lastName_placeholder": "Doe",
         "submit_button": "Create Account",
         "has_account": "Already have an account?",
         "login_link": "Login",
@@ -168,6 +172,32 @@
         "loading": "Loading account details...",
         "user_info": "User Information",
         "email": "Email",
-        "logout": "Logout"
+        "firstName": "First Name",
+        "lastName": "Last Name",
+        "registrationDate": "Registration Date",
+        "logout": "Logout",
+        "profile": {
+            "title": "Profile"
+        },
+        "addresses": {
+            "title": "Addresses",
+            "description": "Manage your shipping addresses.",
+            "empty_title": "No addresses found",
+            "empty_desc": "Add a new address to get started.",
+            "add_button": "Add Address"
+        },
+        "payment": {
+            "title": "Payment",
+            "description": "Manage your payment methods.",
+            "empty_title": "No payment methods found",
+            "empty_desc": "Add a new payment method to get started.",
+            "add_button": "Add Payment Method"
+        },
+        "notifications": {
+            "title": "Notifications",
+            "description": "Manage your notification preferences.",
+            "empty_title": "No notifications yet",
+            "empty_desc": "We'll let you know about any important updates."
+        }
     }
 }
