@@ -37,6 +37,8 @@ export function ReviewSentiment({ sentiment }: ReviewSentimentProps) {
     if (score >= 40) return <Meh className="h-6 w-6 text-yellow-500" />;
     return <Frown className="h-6 w-6 text-red-500" />;
   };
+  
+  if (!sentiment) return null;
 
   return (
     <Card className="bg-secondary/50">
