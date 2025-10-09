@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from 'next/image';
@@ -7,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { useCart } from '@/context/cart-context';
 import { getPlaceholderImage } from '@/lib/placeholder-images';
-import { ShoppingCart } from 'lucide-react';
+import { ShoppingCart, Star } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useLanguage } from '@/context/language-context';
 
@@ -15,11 +16,37 @@ interface ProductCardProps {
   product: Product;
 }
 
+const StarRating = ({ rating, reviewCount }: { rating: number; reviewCount: number }) => {
+  if (reviewCount === 0) {
+    return null;
+  }
+  
+  const fullStars = Math.floor(rating);
+  const emptyStars = 5 - fullStars;
+
+  return (
+    <div className="flex items-center gap-1">
+      {[...Array(fullStars)].map((_, i) => (
+        <Star key={`full-${i}`} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+      ))}
+      {[...Array(emptyStars)].map((_, i) => (
+        <Star key={`empty-${i}`} className="h-4 w-4 text-gray-300" />
+      ))}
+      <span className="text-xs text-muted-foreground">({reviewCount})</span>
+    </div>
+  );
+};
+
+
 export function ProductCard({ product }: ProductCardProps) {
   const { addItem } = useCart();
   const { toast } = useToast();
   const { t } = useLanguage();
   const image = getPlaceholderImage(product.imageUrlId);
+  
+  const averageRating = product.reviews.length > 0
+    ? product.reviews.reduce((acc, review) => acc + review.rating, 0) / product.reviews.length
+    : 0;
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -51,11 +78,14 @@ export function ProductCard({ product }: ProductCardProps) {
           <CardTitle className="text-lg font-medium font-headline">{product.name}</CardTitle>
           <p className="mt-2 text-sm text-muted-foreground">{product.description}</p>
         </CardContent>
-        <CardFooter className="flex items-center justify-between p-4 pt-0">
-          <p className="text-lg font-semibold text-primary">${product.price.toFixed(2)}</p>
-          <Button onClick={handleAddToCart} size="icon" variant="outline">
-            <ShoppingCart className="h-4 w-4" />
-          </Button>
+        <CardFooter className="flex flex-col items-start gap-4 p-4 pt-0">
+            <StarRating rating={averageRating} reviewCount={product.reviews.length} />
+            <div className="flex w-full items-center justify-between">
+                <p className="text-lg font-semibold text-primary">${product.price.toFixed(2)}</p>
+                <Button onClick={handleAddToCart} size="icon" variant="outline">
+                    <ShoppingCart className="h-4 w-4" />
+                </Button>
+            </div>
         </CardFooter>
       </Link>
     </Card>
