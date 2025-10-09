@@ -1,0 +1,63 @@
+/**
+ * @file Firestore Security Rules for LocalCart User Accounts
+ *
+ * Core Philosophy:
+ * This ruleset enforces a strict user-ownership model. Each user can only access their own account data stored under their unique user ID.
+ *
+ * Data Structure:
+ * All user account data is nested under /users/{userId}/account.
+ *
+ * Key Security Decisions:
+ * - Users can only create, read, update, and delete their own account data.
+ * - Listing all user accounts is explicitly forbidden.
+ * - Data consistency between the path and the document's internal ID is enforced on create and update.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Controls access to user account information.
+     * @path /users/{userId}/account
+     * @allow (create) - Authenticated user creates their own account under their userId. request.auth.uid must match {userId} and request.resource.data.id.
+     * @allow (get) - Authenticated user reads their own account. request.auth.uid must match {userId}.
+     * @allow (update) - Authenticated user updates their own account. request.auth.uid must match {userId}.
+     * @allow (delete) - Authenticated user deletes their own account. request.auth.uid must match {userId}.
+     * @deny (create) - User attempts to create an account under a different userId.
+     * @deny (get) - User attempts to read another user's account.
+     * @deny (update) - User attempts to update another user's account.
+     * @deny (delete) - User attempts to delete another user's account.
+     * @principle Enforces document ownership and validates relational integrity.
+     */
+    match /users/{userId}/account {
+      // Only signed-in users can access their data.
+      allow get: if isSignedIn() && isOwner(userId);
+      // Only the owner can list.
+      allow list: if false;
+
+      // Signed-in users can create their own account if the userId matches.
+      allow create: if isSignedIn() && isOwner(userId) && request.resource.data.id == userId;
+
+      // Signed-in users can update their own account if the userId matches and the document exists
+      allow update: if isSignedIn() && isExistingOwner(userId) && resource.data.id == request.resource.data.id;
+
+      // Signed-in users can delete their own account if the userId matches and the document exists.
+      allow delete: if isSignedIn() && isExistingOwner(userId);
+    }
+
+    // ---- Helper functions ----
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Returns true if the user ID matches the authenticated user's ID.
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+
+    // Returns true if the user ID matches the authenticated user's ID and the resource exists.
+    function isExistingOwner(userId) {
+      return isOwner(userId) && resource != null;
+    }
+  }
+}
