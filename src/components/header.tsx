@@ -1,5 +1,7 @@
+
 "use client";
 
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ShoppingCart, Package, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -18,6 +20,11 @@ export function Header() {
   const { t } = useLanguage();
   const { user, isUserLoading } = useFirebaseUser();
   const itemCount = getCartItemCount();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -56,16 +63,20 @@ export function Header() {
             </SheetTrigger>
             <Cart />
           </Sheet>
-          {isUserLoading ? null : user ? (
-            <Link href="/account">
-              <Button variant="ghost" size="icon">
-                <User className="h-5 w-5" />
-              </Button>
-            </Link>
-          ) : (
-            <Link href="/login">
-              <Button variant="outline">{t('header.login')}</Button>
-            </Link>
+          {mounted && (
+            <>
+              {isUserLoading ? null : user ? (
+                <Link href="/account">
+                  <Button variant="ghost" size="icon">
+                    <User className="h-5 w-5" />
+                  </Button>
+                </Link>
+              ) : (
+                <Link href="/login">
+                  <Button variant="outline">{t('header.login')}</Button>
+                </Link>
+              )}
+            </>
           )}
         </div>
       </div>
