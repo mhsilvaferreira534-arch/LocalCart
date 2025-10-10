@@ -11,7 +11,7 @@ export const products: Product[] = [
     imageUrlId: 'chair',
     category: 'Office',
     seller: {
-      name: 'Modern Living Inc.',
+      name: 'Carlos F.',
       rating: 4.8,
       reviewCount: 210,
     },
@@ -42,7 +42,7 @@ export const products: Product[] = [
     imageUrlId: 'lamp',
     category: 'Office',
     seller: {
-      name: 'Bright Ideas Co.',
+      name: 'Ana P.',
       rating: 4.5,
       reviewCount: 150,
     },
@@ -73,7 +73,7 @@ export const products: Product[] = [
     imageUrlId: 'backpack',
     category: 'Accessories',
     seller: {
-      name: 'Urban Gear',
+      name: 'Thiago M.',
       rating: 4.7,
       reviewCount: 320,
     },
@@ -104,7 +104,7 @@ export const products: Product[] = [
     imageUrlId: 'bottle',
     category: 'Accessories',
     seller: {
-      name: 'Wellness Tech',
+      name: 'Juliana R.',
       rating: 4.3,
       reviewCount: 95,
     },
@@ -128,7 +128,7 @@ export const products: Product[] = [
     imageUrlId: 'smartwatch',
     category: 'Electronics',
     seller: {
-      name: 'ConnectVibe',
+      name: 'Rafael S.',
       rating: 4.9,
       reviewCount: 540,
     },
@@ -152,7 +152,7 @@ export const products: Product[] = [
     imageUrlId: 'speaker',
     category: 'Electronics',
     seller: {
-      name: 'AudioPhile',
+      name: 'Beatriz L.',
       rating: 4.7,
       reviewCount: 410,
     },
@@ -183,7 +183,7 @@ export const products: Product[] = [
     imageUrlId: 'mug',
     category: 'Home',
     seller: {
-      name: 'Cozy Homes',
+      name: 'Fernanda C.',
       rating: 4.9,
       reviewCount: 880,
     },
@@ -207,7 +207,7 @@ export const products: Product[] = [
     imageUrlId: 'plant',
     category: 'Office',
     seller: {
-      name: 'Green Thumb',
+      name: 'Lucas A.',
       rating: 4.8,
       reviewCount: 250,
     },
@@ -230,7 +230,7 @@ export const products: Product[] = [
     imageUrlId: 'mouse',
     category: 'Electronics',
     seller: {
-      name: 'Pro Gamers Gear',
+      name: 'Guilherme V.',
       rating: 4.6,
       reviewCount: 190,
     },
@@ -253,7 +253,7 @@ export const products: Product[] = [
     imageUrlId: 'candle',
     category: 'Home',
     seller: {
-      name: 'Serenity Scents',
+      name: 'Mariana G.',
       rating: 4.4,
       reviewCount: 120,
     },
@@ -276,7 +276,7 @@ export const products: Product[] = [
     imageUrlId: 'notebooks',
     category: 'Office',
     seller: {
-      name: 'Bright Ideas Co.',
+      name: 'Ana P.',
       rating: 4.5,
       reviewCount: 150,
     },
@@ -299,7 +299,7 @@ export const products: Product[] = [
     imageUrlId: 'tote',
     category: 'Accessories',
     seller: {
-      name: 'Urban Gear',
+      name: 'Thiago M.',
       rating: 4.7,
       reviewCount: 320,
     },
