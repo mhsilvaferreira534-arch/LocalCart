@@ -1,6 +1,7 @@
 import type { AnalyzeProductReviewsOutput } from "@/ai/flows/analyze-product-reviews";
 
 export type Seller = {
+  id: string;
   name: string;
   rating: number; // 1-5
   reviewCount: number;
@@ -13,9 +14,10 @@ export type Product = {
   longDescription: string;
   price: number;
   imageUrlId: string;
-  category: 'Office' | 'Accessories' | 'Electronics' | 'Home';
+  category: 'Office' | 'Accessories' | 'Electronics' | 'Home' | 'Other';
   reviews: Review[];
   seller: Seller;
+  userId?: string;
 };
 
 export type Review = {

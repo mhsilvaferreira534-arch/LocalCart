@@ -231,7 +231,31 @@
             "description": "Manage the products you are selling.",
             "empty_title": "No products for sale",
             "empty_desc": "Add a new product to start selling.",
-            "add_button": "Add Product"
+            "add_button": "Add Product",
+            "add_title": "Add a New Product",
+            "form": {
+                "name": "Product Name",
+                "name_placeholder": "e.g., Vintage Leather Jacket",
+                "description": "Short Description",
+                "description_placeholder": "e.g., A stylish and durable jacket",
+                "longDescription": "Full Description",
+                "longDescription_placeholder": "Describe your product in detail...",
+                "price": "Price",
+                "category": "Category",
+                "select_category": "Select a category",
+                "category_other": "Other",
+                "imageUrlId": "Image URL",
+                "imageUrlId_placeholder": "https://example.com/image.jpg",
+                "save": "Save Product"
+            },
+            "errors": {
+                "name_required": "Product name is required.",
+                "description_required": "Short description is required.",
+                "longDescription_required": "Full description is required.",
+                "price_required": "Price must be greater than 0.",
+                "category_required": "Please select a category.",
+                "imageUrlId_required": "Image URL is required."
+            }
         }
     }
 }

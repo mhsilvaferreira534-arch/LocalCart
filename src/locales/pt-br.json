@@ -231,7 +231,31 @@
             "description": "Gerencie os produtos que você está vendendo.",
             "empty_title": "Nenhum produto à venda",
             "empty_desc": "Adicione um novo produto para começar a vender.",
-            "add_button": "Adicionar Produto"
+            "add_button": "Adicionar Produto",
+            "add_title": "Adicionar um Novo Produto",
+            "form": {
+                "name": "Nome do Produto",
+                "name_placeholder": "ex: Jaqueta de Couro Vintage",
+                "description": "Descrição Curta",
+                "description_placeholder": "ex: Uma jaqueta estilosa e durável",
+                "longDescription": "Descrição Completa",
+                "longDescription_placeholder": "Descreva seu produto em detalhes...",
+                "price": "Preço",
+                "category": "Categoria",
+                "select_category": "Selecione uma categoria",
+                "category_other": "Outro",
+                "imageUrlId": "URL da Imagem",
+                "imageUrlId_placeholder": "https://exemplo.com/imagem.jpg",
+                "save": "Salvar Produto"
+            },
+            "errors": {
+                "name_required": "O nome do produto é obrigatório.",
+                "description_required": "A descrição curta é obrigatória.",
+                "longDescription_required": "A descrição completa é obrigatória.",
+                "price_required": "O preço deve ser maior que 0.",
+                "category_required": "Por favor, selecione uma categoria.",
+                "imageUrlId_required": "A URL da imagem é obrigatória."
+            }
         }
     }
 }
