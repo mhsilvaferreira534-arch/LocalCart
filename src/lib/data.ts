@@ -10,6 +10,11 @@ export const products: Product[] = [
     price: 349.99,
     imageUrlId: 'chair',
     category: 'Office',
+    seller: {
+      name: 'Modern Living Inc.',
+      rating: 4.8,
+      reviewCount: 210,
+    },
     reviews: [
       {
         id: 'r1',
@@ -36,6 +41,11 @@ export const products: Product[] = [
     price: 89.99,
     imageUrlId: 'lamp',
     category: 'Office',
+    seller: {
+      name: 'Bright Ideas Co.',
+      rating: 4.5,
+      reviewCount: 150,
+    },
     reviews: [
       {
         id: 'r3',
@@ -62,6 +72,11 @@ export const products: Product[] = [
     price: 129.99,
     imageUrlId: 'backpack',
     category: 'Accessories',
+    seller: {
+      name: 'Urban Gear',
+      rating: 4.7,
+      reviewCount: 320,
+    },
     reviews: [
       {
         id: 'r5',
@@ -88,6 +103,11 @@ export const products: Product[] = [
     price: 59.99,
     imageUrlId: 'bottle',
     category: 'Accessories',
+    seller: {
+      name: 'Wellness Tech',
+      rating: 4.3,
+      reviewCount: 95,
+    },
     reviews: [
        {
         id: 'r7',
@@ -107,6 +127,11 @@ export const products: Product[] = [
     price: 249.99,
     imageUrlId: 'smartwatch',
     category: 'Electronics',
+    seller: {
+      name: 'ConnectVibe',
+      rating: 4.9,
+      reviewCount: 540,
+    },
     reviews: [
       {
         id: 'r8',
@@ -126,6 +151,11 @@ export const products: Product[] = [
     price: 149.99,
     imageUrlId: 'speaker',
     category: 'Electronics',
+    seller: {
+      name: 'AudioPhile',
+      rating: 4.7,
+      reviewCount: 410,
+    },
     reviews: [
       {
         id: 'r10',
@@ -152,6 +182,11 @@ export const products: Product[] = [
     price: 24.99,
     imageUrlId: 'mug',
     category: 'Home',
+    seller: {
+      name: 'Cozy Homes',
+      rating: 4.9,
+      reviewCount: 880,
+    },
     reviews: [
        {
         id: 'r9',
@@ -171,6 +206,11 @@ export const products: Product[] = [
     price: 34.99,
     imageUrlId: 'plant',
     category: 'Office',
+    seller: {
+      name: 'Green Thumb',
+      rating: 4.8,
+      reviewCount: 250,
+    },
     reviews: [
       {
         id: 'r12',
@@ -189,6 +229,11 @@ export const products: Product[] = [
     price: 79.99,
     imageUrlId: 'mouse',
     category: 'Electronics',
+    seller: {
+      name: 'Pro Gamers Gear',
+      rating: 4.6,
+      reviewCount: 190,
+    },
     reviews: [
        {
         id: 'r13',
@@ -207,6 +252,11 @@ export const products: Product[] = [
     price: 29.99,
     imageUrlId: 'candle',
     category: 'Home',
+    seller: {
+      name: 'Serenity Scents',
+      rating: 4.4,
+      reviewCount: 120,
+    },
     reviews: [
       {
         id: 'r14',
@@ -225,6 +275,11 @@ export const products: Product[] = [
     price: 22.99,
     imageUrlId: 'notebooks',
     category: 'Office',
+    seller: {
+      name: 'Bright Ideas Co.',
+      rating: 4.5,
+      reviewCount: 150,
+    },
     reviews: [
       {
         id: 'r15',
@@ -243,6 +298,11 @@ export const products: Product[] = [
     price: 45.00,
     imageUrlId: 'tote',
     category: 'Accessories',
+    seller: {
+      name: 'Urban Gear',
+      rating: 4.7,
+      reviewCount: 320,
+    },
     reviews: [
       {
         id: 'r16',
