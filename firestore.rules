@@ -2,71 +2,106 @@
  * @fileoverview Firestore Security Rules for LocalCart application.
  *
  * Core Philosophy:
- * This ruleset enforces a strict user-ownership model for user accounts and their associated data (addresses).
- * Only an authenticated user can access their own data.
+ * This ruleset prioritizes user data ownership and restricts access to sensitive information.
+ * Only authenticated users can access their own data, and products are publicly readable but
+ * modifiable only by their owners.
  *
  * Data Structure:
- * - `/users/{userId}`: Stores user account information. Each user has their own document.
- * - `/users/{userId}/addresses/{addressId}`: Subcollection to store the user's addresses.
+ * - /users/{userId}: Stores user account information.
+ * - /users/{userId}/addresses/{addressId}: Stores user addresses.
+ * - /products/{productId}: Stores product information.
  *
  * Key Security Decisions:
- * - Users can only list their own addresses.
- * - Data shape validation is relaxed for rapid prototyping, focusing on authorization and relational integrity only.
+ * - Users can only read and write their own user data.
+ * - Products are publicly readable.
+ * - Only product owners can create, update, or delete their products.
+ * - Data validation is relaxed to allow for rapid prototyping.  Only authorization-critical fields are validated.
+ *
+ * Denormalization for Authorization:
+ * The `Product` entity includes a `userId` field to denormalize ownership. This allows product reads to be public without
+ * requiring additional `get()` calls for authorization on write operations.
+ *
+ * Structural Segregation:
+ *  Using separate collections for public (products) and private (user data) content simplifies list operations and prevents
+ *  accidental exposure of private user information.
  */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
-     * @description Controls access to user account documents.
-     * @path /users/{userId}
-     * @allow (create) - Authenticated user can create their own user document if the userId matches their auth.uid.
-     * @allow (get, update, delete) - Authenticated user can access their own user document.
-     * @deny (create) - User cannot create a user document with a userId that does not match their auth.uid.
-     * @deny (get, update, delete) - User cannot access another user's document.
-     * @principle Enforces document ownership; only the authenticated user can manage their own user document.
+     * @description Checks if the user is signed in.
      */
-    match /users/{userId} {
-      function isSignedIn() {
-        return request.auth != null;
-      }
-
-      function isOwner(userId) {
-        return request.auth.uid == userId;
-      }
-
-      allow get: if isSignedIn() && isOwner(userId);
-      allow list: if false; // Users cannot list all user accounts.
-
-      allow create: if isSignedIn() && isOwner(userId);
-      allow update: if isSignedIn() && isOwner(userId);
-      allow delete: if isSignedIn() && isOwner(userId);
+    function isSignedIn() {
+      return request.auth != null;
     }
 
     /**
-     * @description Controls access to user's address documents.
+     * @description Checks if the authenticated user is the owner of the resource.
+     */
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+
+    /**
+     * @description Checks if the authenticated user is the owner of the resource and it exists.
+     * This function is used for update and delete operations to prevent acting on non-existent documents.
+     */
+    function isExistingOwner(userId) {
+        return isOwner(userId) && resource != null;
+    }
+
+    /***************** User Account Rules *****************/
+
+    /**
+     * @description Controls access to user account documents.
+     * @path /users/{userId}
+     * @allow (create) Authenticated user can create their own account.
+     * @allow (get, update, delete) Authenticated user can access and modify their own account.
+     * @deny (create, get, update, delete) Unauthorized user attempts to access another user's account.
+     * @principle Enforces document ownership for all operations on user accounts.
+     */
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId) && request.resource.data.id == request.auth.uid;
+      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /***************** User Address Rules *****************/
+
+    /**
+     * @description Controls access to user address subcollection.
      * @path /users/{userId}/addresses/{addressId}
-     * @allow (create) - Authenticated user can create an address under their user document.
-     * @allow (get, list, update, delete) - Authenticated user can access/modify their own addresses.
-     * @deny (create) - User cannot create an address under another user's document.
-     * @deny (get, list, update, delete) - User cannot access/modify another user's addresses.
-     * @principle Enforces ownership for address documents, restricting access to the owner user.
+     * @allow (create, get, update, delete) Authenticated user can manage their own addresses.
+     * @deny (create, get, update, delete) Unauthorized user attempts to manage another user's addresses.
+     * @principle Restricts access to a user's own address data tree.
      */
     match /users/{userId}/addresses/{addressId} {
-      function isSignedIn() {
-        return request.auth != null;
-      }
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId);
+      allow update: if isExistingOwner(userId);
+      allow delete: if isExistingOwner(userId);
+    }
 
-      function isOwner(userId) {
-        return request.auth.uid == userId;
-      }
+    /***************** Product Rules *****************/
 
-      allow get: if isSignedIn() && isOwner(userId);
-      allow list: if isSignedIn() && isOwner(userId);
-
-      allow create: if isSignedIn() && isOwner(userId);
-      allow update: if isSignedIn() && isOwner(userId);
-      allow delete: if isSignedIn() && isOwner(userId);
+    /**
+     * @description Controls access to product documents.
+     * @path /products/{productId}
+     * @allow (get, list) Any user can read product information.
+     * @allow (create) Authenticated user can create products with their user ID.
+     * @allow (update, delete) Only the owner of the product can update or delete it.
+     * @deny (create, update, delete) Unauthorized user attempts to create, modify or delete products.
+     * @principle Allows public read access to products but restricts write access to owners.
+     */
+    match /products/{productId} {
+      allow get, list: if true;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update: if isExistingOwner(resource.data.userId);
+      allow delete: if isExistingOwner(resource.data.userId);
     }
   }
 }

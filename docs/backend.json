@@ -106,39 +106,25 @@
     ]
   },
   "firestore": {
-    "structure": [
-      {
-        "path": "/users/{userId}",
-        "definition": {
-          "entityName": "UserAccount",
-          "schema": {
-            "$ref": "#/backend/entities/UserAccount"
-          },
-          "description": "Stores user account information. Uses path-based ownership, simplifying security rules as only the authenticated user can access their own account.",
-          "subcollections": [
-            {
-              "path": "addresses",
-              "definition": {
-                "entityName": "Address",
-                "schema": {
-                  "$ref": "#/backend/entities/Address"
-                },
-                "description": "Stores the user's shipping addresses."
-              }
-            }
-          ]
-        }
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/backend/entities/UserAccount"
       },
-      {
-        "path": "/products",
-        "definition": {
-          "entityName": "Product",
+      "description": "Stores user account information. Uses path-based ownership, simplifying security rules as only the authenticated user can access their own account.",
+      "subcollections": {
+        "/addresses/{addressId}": {
           "schema": {
-            "$ref": "#/backend/entities/Product"
+            "$ref": "#/backend/entities/Address"
           },
-          "description": "Stores all products listed by users. Security rules will enforce that users can only create products under their own user ID and can only modify or delete their own products."
+          "description": "Stores the user's shipping addresses."
         }
       }
-    ]
+    },
+    "/products/{productId}": {
+      "schema": {
+        "$ref": "#/backend/entities/Product"
+      },
+      "description": "Stores all products listed by users. Security rules will enforce that users can only create products under their own user ID and can only modify or delete their own products."
+    }
   }
 }
