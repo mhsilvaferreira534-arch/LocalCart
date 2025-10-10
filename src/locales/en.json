@@ -30,7 +30,7 @@
         "3": {
             "name": "Nomad Backpack",
             "description": "Your everyday adventure companion.",
-            "longDescription": "The Nomad Backpack is designed for the urban explorer. With a padded laptop compartment, multiple pockets, and a water-resistant exterior, it's ready for your daily commute or a weekend getaway. Stylish, durable, and functional."
+            "longDescription": "The Nomad Backpack is your ultimate companion for urban exploration and outdoor adventures. Designed for versatility and resilience, it blends a modern design with exceptional functionality. The roll-top closure with heavy-duty buckles allows you to expand capacity as needed, ensuring your belongings stay safe and secure. Built with water-resistant high-density canvas, this backpack is made to last. Inside, a padded compartment protects laptops up to 15 inches, while multiple organizer pockets keep your essentials in order. The expandable side pocket is perfect for a water bottle or an umbrella. With padded and adjustable shoulder straps and a breathable back panel, the Nomad offers all-day comfort, whether you're on your commute or a weekend trail.\n\nTechnical Specifications:\nCapacity: 25 Liters.\nMain Material: High-density cotton canvas with waterproof treatment.\nDimensions: 45cm (H) x 30cm (W) x 15cm (D).\nWeight: Approx. 850g.\nLaptop Compartment: Padded, fits devices up to 15 inches.\nClosures: Quick-release metal buckles and high-durability YKK® zippers."
         },
         "4": {
             "name": "Hydro Smart Bottle",
@@ -225,6 +225,13 @@
             "description": "Manage your notification preferences.",
             "empty_title": "No notifications yet",
             "empty_desc": "We'll let you know about any important updates."
+        },
+        "sell": {
+            "title": "Sell",
+            "description": "Manage the products you are selling.",
+            "empty_title": "No products for sale",
+            "empty_desc": "Add a new product to start selling.",
+            "add_button": "Add Product"
         }
     }
 }

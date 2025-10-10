@@ -30,7 +30,7 @@
         "3": {
             "name": "Mochila Nomad",
             "description": "Tu compañera de aventuras diaria.",
-            "longDescription": "La Mochila Nomad está diseñada para el explorador urbano. Con un compartimento acolchado para el portátil, múltiples bolsillos y un exterior resistente al agua, está lista para tu trayecto diario o una escapada de fin de semana. Elegante, duradera y funcional."
+            "longDescription": "La Mochila Nomad es tu compañera definitiva para la exploración urbana y aventuras al aire libre. Diseñada para ser versátil y resistente, combina un diseño moderno con funcionalidad excepcional. El cierre superior enrollable (roll-top) con hebillas de alta resistencia permite expandir la capacidad según tu necesidad, asegurando que tus pertenencias permanezcan seguras y protegidas. Construida con lona de alta densidad resistente al agua, esta mochila está hecha para durar. En el interior, un compartimento acolchado protege portátiles de hasta 15 pulgadas, mientras que múltiples bolsillos organizadores mantienen tus artículos esenciales en orden. El bolsillo lateral expandible es perfecto para botellas de agua o un paraguas. Con correas de hombro acolchadas y ajustables y un panel trasero transpirable, la Nomad ofrece comodidad durante todo el día, ya sea en tu trayecto al trabajo o en una ruta de fin de semana.\n\nEspecificaciones Técnicas:\nCapacidad: 25 Litros.\nMaterial Principal: Lona de algodón de alta densidad con tratamiento impermeable.\nDimensiones: 45cm (Alto) x 30cm (Ancho) x 15cm (Profundo).\nPeso: Aprox. 850g.\nCompartimento para Portátil: Acolchado, compatible con dispositivos de hasta 15 pulgadas.\nCierres: Hebillas de liberación rápida de metal y cremalleras YKK® de alta durabilidad."
         },
         "4": {
             "name": "Botella Inteligente Hydro",
@@ -225,6 +225,13 @@
             "description": "Gestiona tus preferencias de notificación.",
             "empty_title": "Aún no hay notificaciones",
             "empty_desc": "Te informaremos sobre cualquier actualización importante."
+        },
+        "sell": {
+            "title": "Vender",
+            "description": "Gestiona los productos que estás vendiendo.",
+            "empty_title": "No hay productos en venta",
+            "empty_desc": "Añade un nuevo producto para empezar a vender.",
+            "add_button": "Añadir Producto"
         }
     }
 }

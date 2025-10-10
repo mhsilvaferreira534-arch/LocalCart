@@ -30,7 +30,7 @@
         "3": {
             "name": "Nomad Rucksack",
             "description": "Ihr täglicher Abenteuerbegleiter.",
-            "longDescription": "Der Nomad Rucksack ist für den urbanen Entdecker konzipiert. Mit einem gepolsterten Laptopfach, mehreren Taschen und einer wasserabweisenden Außenseite ist er für Ihren täglichen Weg zur Arbeit oder einen Wochenendausflug bereit. Stilvoll, langlebig und funktional."
+            "longDescription": "Der Nomad Rucksack ist Ihr ultimativer Begleiter für die städtische Erkundung und Abenteuer im Freien. Auf Vielseitigkeit und Widerstandsfähigkeit ausgelegt, verbindet er ein modernes Design mit außergewöhnlicher Funktionalität. Der Rolltop-Verschluss mit hochbelastbaren Schnallen ermöglicht es Ihnen, die Kapazität nach Bedarf zu erweitern und sicherzustellen, dass Ihre Sachen sicher und geschützt bleiben. Hergestellt aus wasserabweisendem, hochdichtem Canvas, ist dieser Rucksack für die Ewigkeit gemacht. Im Inneren schützt ein gepolstertes Fach Laptops bis zu 15 Zoll, während mehrere Organizer-Taschen Ihre Essentials in Ordnung halten. Die erweiterbare Seitentasche ist perfekt für eine Wasserflasche oder einen Regenschirm. Mit gepolsterten und verstellbaren Schultergurten und einem atmungsaktiven Rückenteil bietet der Nomad den ganzen Tag über Komfort, egal ob Sie auf dem Weg zur Arbeit oder auf einem Wochenendausflug sind.\n\nTechnische Daten:\nKapazität: 25 Liter.\nHauptmaterial: Hochdichter Baumwoll-Canvas mit wasserdichter Behandlung.\nAbmessungen: 45cm (H) x 30cm (B) x 15cm (T).\nGewicht: Ca. 850g.\nLaptopfach: Gepolstert, passend für Geräte bis zu 15 Zoll.\nVerschlüsse: Schnellverschluss-Metallschnallen und hochbelastbare YKK®-Reißverschlüsse."
         },
         "4": {
             "name": "Hydro Smart Flasche",
@@ -225,6 +225,13 @@
             "description": "Verwalten Sie Ihre Benachrichtigungseinstellungen.",
             "empty_title": "Noch keine Benachrichtigungen",
             "empty_desc": "Wir werden Sie über wichtige Updates informieren."
+        },
+        "sell": {
+            "title": "Verkaufen",
+            "description": "Verwalten Sie die Produkte, die Sie verkaufen.",
+            "empty_title": "Keine Produkte zum Verkauf",
+            "empty_desc": "Fügen Sie ein neues Produkt hinzu, um mit dem Verkaufen zu beginnen.",
+            "add_button": "Produkt hinzufügen"
         }
     }
 }
