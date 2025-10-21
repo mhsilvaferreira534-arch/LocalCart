@@ -9,7 +9,10 @@
     },
     "home": {
         "title": "Explora Nuestros Productos",
-        "all_category": "Todos"
+        "all_category": "Todos",
+        "search_placeholder": "Buscar productos o etiquetas...",
+        "filter_by_region": "Filtrar por región",
+        "all_regions": "Todas las Regiones"
     },
     "categories": {
         "office": "Oficina",

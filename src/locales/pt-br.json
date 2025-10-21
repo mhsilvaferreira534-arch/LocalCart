@@ -9,7 +9,10 @@
     },
     "home": {
         "title": "Explore Nossos Produtos",
-        "all_category": "Todos"
+        "all_category": "Todos",
+        "search_placeholder": "Buscar produtos ou tags...",
+        "filter_by_region": "Filtrar por região",
+        "all_regions": "Todas as Regiões"
     },
     "categories": {
         "office": "Escritório",

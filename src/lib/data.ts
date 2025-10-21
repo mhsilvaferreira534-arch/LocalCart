@@ -11,6 +11,8 @@ export const products: Product[] = [
     imageUrlId: 'chair',
     category: 'Office',
     stock: 15,
+    region: 'Recife',
+    tags: ['ergonomic', 'office', 'modern-design'],
     seller: {
       id: 'seller1',
       name: 'Carlos F.',
@@ -47,6 +49,8 @@ export const products: Product[] = [
     imageUrlId: 'lamp',
     category: 'Office',
     stock: 30,
+    region: 'Olinda',
+    tags: ['led', 'modern', 'office-lighting'],
     seller: {
       id: 'seller2',
       name: 'Ana P.',
@@ -80,6 +84,8 @@ export const products: Product[] = [
     imageUrlId: 'backpack',
     category: 'Accessories',
     stock: 25,
+    region: 'Caruaru',
+    tags: ['travel', 'durable', 'water-resistant'],
     seller: {
       id: 'seller3',
       name: 'Thiago M.',
@@ -115,6 +121,8 @@ export const products: Product[] = [
     imageUrlId: 'bottle',
     category: 'Accessories',
     stock: 50,
+    region: 'Garanhuns',
+    tags: ['health', 'tech', 'hydration'],
     seller: {
       id: 'seller4',
       name: 'Juliana R.',
@@ -142,6 +150,8 @@ export const products: Product[] = [
     imageUrlId: 'smartwatch',
     category: 'Electronics',
     stock: 18,
+    region: 'Recife',
+    tags: ['fitness', 'wearable', 'health'],
     seller: {
       id: 'seller5',
       name: 'Rafael S.',
@@ -168,6 +178,8 @@ export const products: Product[] = [
     imageUrlId: 'speaker',
     category: 'Electronics',
     stock: 40,
+    region: 'Petrolina',
+    tags: ['audio', 'portable', 'bluetooth'],
     seller: {
       id: 'seller6',
       name: 'Beatriz L.',
@@ -201,6 +213,8 @@ export const products: Product[] = [
     imageUrlId: 'mug',
     category: 'Home',
     stock: 100,
+    region: 'Olinda',
+    tags: ['ceramic', 'kitchen', 'gift'],
     seller: {
       id: 'seller7',
       name: 'Fernanda C.',
@@ -227,6 +241,8 @@ export const products: Product[] = [
     imageUrlId: 'plant',
     category: 'Office',
     stock: 0,
+    region: 'Recife',
+    tags: ['decor', 'low-maintenance', 'nature'],
     seller: {
       id: 'seller8',
       name: 'Lucas A.',
@@ -252,6 +268,8 @@ export const products: Product[] = [
     imageUrlId: 'mouse',
     category: 'Electronics',
     stock: 60,
+    region: 'Caruaru',
+    tags: ['gaming', 'esports', 'high-performance'],
     seller: {
       id: 'seller9',
       name: 'Guilherme V.',
@@ -277,6 +295,8 @@ export const products: Product[] = [
     imageUrlId: 'candle',
     category: 'Home',
     stock: 80,
+    region: 'Garanhuns',
+    tags: ['home-fragrance', 'aromatherapy', 'relax'],
     seller: {
       id: 'seller10',
       name: 'Mariana G.',
@@ -302,6 +322,8 @@ export const products: Product[] = [
     imageUrlId: 'notebooks',
     category: 'Office',
     stock: 120,
+    region: 'Petrolina',
+    tags: ['stationery', 'writing', 'journaling'],
     seller: {
       id: 'seller2',
       name: 'Ana P.',
@@ -327,6 +349,8 @@ export const products: Product[] = [
     imageUrlId: 'tote',
     category: 'Accessories',
     stock: 90,
+    region: 'Recife',
+    tags: ['eco-friendly', 'fashion', 'reusable'],
     seller: {
       id: 'seller3',
       name: 'Thiago M.',
@@ -352,6 +376,8 @@ export const products: Product[] = [
     imageUrlId: 'bread',
     category: 'Bakery',
     stock: 20,
+    region: 'Olinda',
+    tags: ['fresh', 'local', 'sourdough'],
     seller: {
       id: 'seller7',
       name: 'Fernanda C.',
@@ -377,6 +403,8 @@ export const products: Product[] = [
     imageUrlId: 'cake',
     category: 'Bakery',
     stock: 10,
+    region: 'Recife',
+    tags: ['dessert', 'chocolate', 'celebration'],
     seller: {
       id: 'seller7',
       name: 'Fernanda C.',

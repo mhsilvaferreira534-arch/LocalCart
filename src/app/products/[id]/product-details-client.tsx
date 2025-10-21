@@ -9,8 +9,9 @@ import type { ImagePlaceholder } from '@/lib/placeholder-images';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ProductReviews } from '@/components/product-reviews';
 import { AddToCartButton } from './add-to-cart-button';
-import { Star } from 'lucide-react';
+import { Star, MapPin } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Badge } from '@/components/ui/badge';
 
 interface ProductDetailsClientProps {
     product: Product;
@@ -68,7 +69,16 @@ export function ProductDetailsClient({ product, image }: ProductDetailsClientPro
           </div>
         </div>
         <div className="space-y-6">
-          <h1 className="text-3xl md:text-4xl font-bold tracking-tight font-headline">{localizedProduct.name}</h1>
+          <div className="space-y-2">
+            <div className="flex items-center gap-2 flex-wrap">
+                <Badge variant="secondary" className="capitalize">{localizedProduct.category}</Badge>
+                <div className="flex items-center text-sm text-muted-foreground">
+                    <MapPin className="h-4 w-4 mr-1" />
+                    {localizedProduct.region}
+                </div>
+            </div>
+            <h1 className="text-3xl md:text-4xl font-bold tracking-tight font-headline">{localizedProduct.name}</h1>
+          </div>
           <div className="flex flex-col sm:flex-row sm:items-center sm:gap-4 gap-2">
             <p className="text-3xl font-semibold text-primary">${localizedProduct.price.toFixed(2)}</p>
             <Link href={`/seller/${localizedProduct.seller.id}`} className="group">
@@ -86,6 +96,11 @@ export function ProductDetailsClient({ product, image }: ProductDetailsClientPro
           </div>
           <p className="text-lg text-muted-foreground">{localizedProduct.description}</p>
           <AddToCartButton product={localizedProduct} />
+          <div className="flex flex-wrap gap-2">
+            {localizedProduct.tags.map(tag => (
+                <Badge key={tag} variant="outline" className="capitalize">{tag}</Badge>
+            ))}
+          </div>
         </div>
       </div>
 

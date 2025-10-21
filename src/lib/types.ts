@@ -20,6 +20,8 @@ export type Product = {
   seller: Seller;
   userId?: string;
   stock: number;
+  region: string;
+  tags: string[];
 };
 
 export type Review = {

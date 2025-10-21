@@ -9,7 +9,10 @@
     },
     "home": {
         "title": "Explore Our Products",
-        "all_category": "All"
+        "all_category": "All",
+        "search_placeholder": "Search products or tags...",
+        "filter_by_region": "Filter by region",
+        "all_regions": "All Regions"
     },
     "categories": {
         "office": "Office",
