@@ -57,6 +57,31 @@
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%;
   }
+
+  /* Protanopia Theme */
+  .theme-protanopia, .dark .theme-protanopia {
+    --primary: 210 100% 40%; /* Strong Blue */
+    --accent: 45 100% 50%; /* Bright Yellow */
+    --destructive: 0 0% 90%; /* Light Gray for destructive actions */
+    --destructive-foreground: 0 0% 10%;
+  }
+
+  /* Deuteranopia Theme */
+  .theme-deuteranopia, .dark .theme-deuteranopia {
+    --primary: 240 100% 50%; /* Pure Blue */
+    --accent: 50 100% 50%; /* Gold */
+    --destructive: 0 0% 90%; 
+    --destructive-foreground: 0 0% 10%;
+  }
+
+  /* Tritanopia Theme */
+  .theme-tritanopia, .dark .theme-tritanopia {
+    --primary: 340 90% 50%; /* Magenta/Pink */
+    --accent: 180 100% 35%; /* Teal/Cyan */
+    --destructive: 0 0% 90%;
+    --destructive-foreground: 0 0% 10%;
+  }
+
 }
 
 @layer base {

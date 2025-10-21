@@ -139,7 +139,17 @@
         "select_language": "언어 선택",
         "save_button": "적용",
         "saved_title": "설정 저장됨",
-        "saved_desc": "새 설정이 적용되었습니다."
+        "saved_desc": "새 설정이 적용되었습니다.",
+        "accessibility": {
+            "title": "접근성",
+            "description": "시각적 접근성 설정을 조정합니다.",
+            "colorblind_mode": "색맹 모드",
+            "select_theme": "모드 선택",
+            "default": "기본값",
+            "protanopia": "적색맹",
+            "deuteranopia": "녹색맹",
+            "tritanopia": "청색맹"
+        }
     },
     "login": {
         "title": "계정에 로그인",

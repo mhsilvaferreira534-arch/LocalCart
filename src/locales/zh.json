@@ -139,7 +139,17 @@
         "select_language": "选择语言",
         "save_button": "实施",
         "saved_title": "设置已保存",
-        "saved_desc": "您的新设置已应用。"
+        "saved_desc": "您的新设置已应用。",
+        "accessibility": {
+            "title": "辅助功能",
+            "description": "调整视觉辅助功能设置。",
+            "colorblind_mode": "色盲模式",
+            "select_theme": "选择模式",
+            "default": "默认",
+            "protanopia": "红色盲",
+            "deuteranopia": "绿色盲",
+            "tritanopia": "蓝色盲"
+        }
     },
      "login": {
         "title": "登录您的账户",

@@ -139,7 +139,17 @@
         "select_language": "Sprache auswählen",
         "save_button": "Implementieren",
         "saved_title": "Einstellungen gespeichert",
-        "saved_desc": "Ihre neuen Einstellungen wurden übernommen."
+        "saved_desc": "Ihre neuen Einstellungen wurden übernommen.",
+        "accessibility": {
+            "title": "Barrierefreiheit",
+            "description": "Passen Sie die Einstellungen für die visuelle Barrierefreiheit an.",
+            "colorblind_mode": "Farbfehlsichtigkeitsmodus",
+            "select_theme": "Modus auswählen",
+            "default": "Standard",
+            "protanopia": "Protanopie",
+            "deuteranopia": "Deuteranopie",
+            "tritanopia": "Tritanopie"
+        }
     },
     "login": {
         "title": "In Ihr Konto einloggen",

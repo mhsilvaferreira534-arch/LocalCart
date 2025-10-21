@@ -139,7 +139,17 @@
         "select_language": "Selecione o idioma",
         "save_button": "Implementar",
         "saved_title": "Definições Guardadas",
-        "saved_desc": "As suas novas definições foram aplicadas."
+        "saved_desc": "As suas novas definições foram aplicadas.",
+        "accessibility": {
+            "title": "Acessibilidade",
+            "description": "Ajuste as definições para acessibilidade visual.",
+            "colorblind_mode": "Modo Daltónico",
+            "select_theme": "Selecionar modo",
+            "default": "Padrão",
+            "protanopia": "Protanopia",
+            "deuteranopia": "Deuteranopia",
+            "tritanopia": "Tritanopia"
+        }
     },
      "login": {
         "title": "Inicie sessão na sua conta",

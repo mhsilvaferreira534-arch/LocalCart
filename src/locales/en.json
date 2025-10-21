@@ -139,7 +139,17 @@
         "select_language": "Select language",
         "save_button": "Implement",
         "saved_title": "Settings Saved",
-        "saved_desc": "Your new settings have been applied."
+        "saved_desc": "Your new settings have been applied.",
+        "accessibility": {
+            "title": "Accessibility",
+            "description": "Adjust settings for visual accessibility.",
+            "colorblind_mode": "Colorblind Mode",
+            "select_theme": "Select mode",
+            "default": "Default",
+            "protanopia": "Protanopia",
+            "deuteranopia": "Deuteranopia",
+            "tritanopia": "Tritanopia"
+        }
     },
     "login": {
         "title": "Login to your Account",

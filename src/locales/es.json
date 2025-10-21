@@ -139,7 +139,17 @@
         "select_language": "Seleccionar idioma",
         "save_button": "Implementar",
         "saved_title": "Configuración Guardada",
-        "saved_desc": "Tus nuevas configuraciones han sido aplicadas."
+        "saved_desc": "Tus nuevas configuraciones han sido aplicadas.",
+        "accessibility": {
+            "title": "Accesibilidad",
+            "description": "Ajusta la configuración para la accesibilidad visual.",
+            "colorblind_mode": "Modo daltónico",
+            "select_theme": "Seleccionar modo",
+            "default": "Predeterminado",
+            "protanopia": "Protanopia",
+            "deuteranopia": "Deuteranopia",
+            "tritanopia": "Tritanopia"
+        }
     },
     "login": {
         "title": "Inicia sesión en tu cuenta",

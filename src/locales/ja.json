@@ -139,7 +139,17 @@
         "select_language": "言語を選択",
         "save_button": "実装",
         "saved_title": "設定が保存されました",
-        "saved_desc": "新しい設定が適用されました。"
+        "saved_desc": "新しい設定が適用されました。",
+        "accessibility": {
+            "title": "アクセシビリティ",
+            "description": "視覚的なアクセシビリティ設定を調整します。",
+            "colorblind_mode": "色覚異常モード",
+            "select_theme": "モードを選択",
+            "default": "デフォルト",
+            "protanopia": "第一色覚異常",
+            "deuteranopia": "第二色覚異常",
+            "tritanopia": "第三色覚異常"
+        }
     },
     "login": {
         "title": "アカウントにログイン",

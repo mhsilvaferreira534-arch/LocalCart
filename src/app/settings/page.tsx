@@ -23,21 +23,25 @@ import {
 import { useToast } from "@/hooks/use-toast"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useLanguage } from "@/context/language-context"
+import { useAccessibility } from "@/context/accessibility-context"
 
 export default function SettingsPage() {
   const { setTheme, theme } = useTheme()
   const { language, setLanguage, t } = useLanguage();
+  const { accessibilityTheme, setAccessibilityTheme } = useAccessibility();
   const { toast } = useToast()
 
   const [selectedTheme, setSelectedTheme] = useState(theme)
   const [selectedLanguage, setSelectedLanguage] = useState(language)
+  const [selectedAccessibilityTheme, setSelectedAccessibilityTheme] = useState(accessibilityTheme)
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
     setMounted(true)
     setSelectedTheme(theme)
     setSelectedLanguage(language)
-  }, [theme, language])
+    setSelectedAccessibilityTheme(accessibilityTheme)
+  }, [theme, language, accessibilityTheme])
 
   const handleSaveChanges = () => {
     if (selectedTheme) {
@@ -45,6 +49,9 @@ export default function SettingsPage() {
     }
     if (selectedLanguage) {
       setLanguage(selectedLanguage as "en" | "pt-br" | "pt-pt" | "es" | "de" | "zh" | "ja" | "ko" | "ru" | "th");
+    }
+    if (selectedAccessibilityTheme) {
+      setAccessibilityTheme(selectedAccessibilityTheme)
     }
     toast({
       title: t('settings.saved_title'),
@@ -81,6 +88,20 @@ export default function SettingsPage() {
                     <CardContent>
                          <div className="flex items-center justify-between">
                             <Label htmlFor="language">{t('settings.language')}</Label>
+                            <Skeleton className="h-10 w-[180px]" />
+                        </div>
+                    </CardContent>
+                </Card>
+                <Card>
+                    <CardHeader>
+                        <CardTitle>{t('settings.accessibility.title')}</CardTitle>
+                        <CardDescription>
+                            {t('settings.accessibility.description')}
+                        </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                         <div className="flex items-center justify-between">
+                            <Label htmlFor="language">{t('settings.accessibility.colorblind_mode')}</Label>
                             <Skeleton className="h-10 w-[180px]" />
                         </div>
                     </CardContent>
@@ -152,6 +173,31 @@ export default function SettingsPage() {
           </CardContent>
         </Card>
         
+        <Card>
+          <CardHeader>
+            <CardTitle>{t('settings.accessibility.title')}</CardTitle>
+            <CardDescription>
+              {t('settings.accessibility.description')}
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="flex items-center justify-between">
+              <Label htmlFor="accessibility-theme">{t('settings.accessibility.colorblind_mode')}</Label>
+               <Select onValueChange={setSelectedAccessibilityTheme} value={selectedAccessibilityTheme}>
+                <SelectTrigger className="w-[180px]">
+                  <SelectValue placeholder={t('settings.accessibility.select_theme')} />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="default">{t('settings.accessibility.default')}</SelectItem>
+                  <SelectItem value="protanopia">{t('settings.accessibility.protanopia')}</SelectItem>
+                  <SelectItem value="deuteranopia">{t('settings.accessibility.deuteranopia')}</SelectItem>
+                  <SelectItem value="tritanopia">{t('settings.accessibility.tritanopia')}</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </CardContent>
+        </Card>
+
         <div className="flex justify-end">
             <Button onClick={handleSaveChanges}>{t('settings.save_button')}</Button>
         </div>
