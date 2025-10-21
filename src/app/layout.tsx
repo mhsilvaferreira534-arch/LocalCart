@@ -8,6 +8,7 @@ import { ThemeProvider } from '@/components/theme-provider';
 import { LanguageProvider } from '@/context/language-context';
 import { FirebaseClientProvider } from '@/firebase';
 import { AccessibilityProvider } from '@/context/accessibility-context';
+import { Footer } from '@/components/footer';
 
 export const metadata: Metadata = {
   title: 'LocalCart',
@@ -43,6 +44,7 @@ export default function RootLayout({
                   <div className="flex min-h-screen w-full flex-col">
                     <Header />
                     <main className="flex-grow">{children}</main>
+                    <Footer />
                   </div>
                   <Toaster />
                 </CartProvider>
