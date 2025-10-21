@@ -1,3 +1,4 @@
+
 {
     "header": {
         "products": "产品",
@@ -264,6 +265,12 @@
             "empty_title": "未找到付款方式",
             "empty_desc": "添加新的付款方式以开始。",
             "add_button": "添加付款方式"
+        },
+        "security": {
+            "title": "安全",
+            "description": "管理您的安全设置。",
+            "empty_title": "即将推出",
+            "empty_desc": "高级安全功能将在此处提供。"
         },
         "notifications": {
             "title": "通知",

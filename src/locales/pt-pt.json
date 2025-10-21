@@ -271,6 +271,12 @@
             "empty_desc": "Adicione um novo método de pagamento para começar.",
             "add_button": "Adicionar Método de Pagamento"
         },
+        "security": {
+            "title": "Segurança",
+            "description": "Gira as suas definições de segurança.",
+            "empty_title": "Brevemente",
+            "empty_desc": "Funcionalidades de segurança avançadas estarão disponíveis aqui."
+        },
         "notifications": {
             "title": "Notificações",
             "description": "Faça a gestão das suas preferências de notificação.",

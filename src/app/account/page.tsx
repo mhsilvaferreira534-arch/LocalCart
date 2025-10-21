@@ -7,7 +7,7 @@ import { useLanguage } from '@/context/language-context';
 import { PrivateRoute } from '@/components/private-route';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { CreditCard, Home, Bell, PackageSearch, Tag, ShoppingBasket } from 'lucide-react';
+import { CreditCard, Home, Bell, PackageSearch, Tag, ShoppingBasket, Shield } from 'lucide-react';
 import { useDoc } from '@/firebase/firestore/use-doc';
 import { useMemo } from 'react';
 import { doc, getFirestore } from 'firebase/firestore';
@@ -80,13 +80,14 @@ function AccountPage() {
         </div>
 
       <Tabs defaultValue="profile" className="w-full">
-        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 md:grid-cols-6 mb-8 h-auto">
+        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 md:grid-cols-8 mb-8 h-auto">
           <TabsTrigger value="profile">{t('account.profile.title')}</TabsTrigger>
           <TabsTrigger value="orders">{t('header.orders')}</TabsTrigger>
           <TabsTrigger value="sell">{t('account.sell.title')}</TabsTrigger>
           <TabsTrigger value="received_orders">{t('account.received_orders.title')}</TabsTrigger>
           <TabsTrigger value="addresses">{t('account.addresses.title')}</TabsTrigger>
           <TabsTrigger value="payment">{t('account.payment.title')}</TabsTrigger>
+          <TabsTrigger value="security">{t('account.security.title')}</TabsTrigger>
           <TabsTrigger value="notifications">{t('account.notifications.title')}</TabsTrigger>
         </TabsList>
 
@@ -125,6 +126,22 @@ function AccountPage() {
 
         <TabsContent value="payment">
           <PaymentMethodsTab />
+        </TabsContent>
+
+        <TabsContent value="security">
+          <Card>
+            <CardHeader>
+              <CardTitle>{t('account.security.title')}</CardTitle>
+              <CardDescription>{t('account.security.description')}</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-muted-foreground/30 bg-muted/20 py-24 text-center">
+                <Shield className="h-16 w-16 text-muted-foreground" />
+                <h2 className="mt-4 text-xl font-semibold">{t('account.security.empty_title')}</h2>
+                <p className="mt-2 text-muted-foreground">{t('account.security.empty_desc')}</p>
+              </div>
+            </CardContent>
+          </Card>
         </TabsContent>
 
         <TabsContent value="notifications">

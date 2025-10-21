@@ -1,3 +1,4 @@
+
 {
     "header": {
         "products": "製品",
@@ -264,6 +265,12 @@
             "empty_title": "支払い方法が見つかりません",
             "empty_desc": "開始するには新しい支払い方法を追加してください。",
             "add_button": "支払い方法を追加"
+        },
+        "security": {
+            "title": "セキュリティ",
+            "description": "セキュリティ設定を管理します。",
+            "empty_title": "近日公開",
+            "empty_desc": "高度なセキュリティ機能はここで利用可能になります。"
         },
         "notifications": {
             "title": "通知",

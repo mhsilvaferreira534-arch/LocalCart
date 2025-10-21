@@ -1,3 +1,4 @@
+
 {
     "header": {
         "products": "Produkte",
@@ -264,6 +265,12 @@
             "empty_title": "Keine Zahlungsmethoden gefunden",
             "empty_desc": "Fügen Sie eine neue Zahlungsmethode hinzu, um zu beginnen.",
             "add_button": "Zahlungsmethode hinzufügen"
+        },
+        "security": {
+            "title": "Sicherheit",
+            "description": "Verwalten Sie Ihre Sicherheitseinstellungen.",
+            "empty_title": "Demnächst",
+            "empty_desc": "Erweiterte Sicherheitsfunktionen werden hier verfügbar sein."
         },
         "notifications": {
             "title": "Benachrichtigungen",
