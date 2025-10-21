@@ -148,7 +148,9 @@
             "default": "ค่าเริ่มต้น",
             "protanopia": "ตาบอดสีแดง",
             "deuteranopia": "ตาบอดสีเขียว",
-            "tritanopia": "ตาบอดสีน้ำเงิน"
+            "tritanopia": "ตาบอดสีน้ำเงิน",
+            "font_size": "ขนาดตัวอักษร",
+            "reduce_motion": "ลดการเคลื่อนไหว"
         }
     },
      "login": {

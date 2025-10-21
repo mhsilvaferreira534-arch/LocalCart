@@ -148,7 +148,9 @@
             "default": "默认",
             "protanopia": "红色盲",
             "deuteranopia": "绿色盲",
-            "tritanopia": "蓝色盲"
+            "tritanopia": "蓝色盲",
+            "font_size": "字体大小",
+            "reduce_motion": "减少动画"
         }
     },
      "login": {

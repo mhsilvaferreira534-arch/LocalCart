@@ -148,7 +148,9 @@
             "default": "Standard",
             "protanopia": "Protanopie",
             "deuteranopia": "Deuteranopie",
-            "tritanopia": "Tritanopie"
+            "tritanopia": "Tritanopie",
+            "font_size": "Schriftgröße",
+            "reduce_motion": "Bewegung reduzieren"
         }
     },
     "login": {

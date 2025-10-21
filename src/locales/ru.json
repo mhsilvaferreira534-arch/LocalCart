@@ -148,7 +148,9 @@
             "default": "По умолчанию",
             "protanopia": "Протанопия",
             "deuteranopia": "Дейтеранопия",
-            "tritanopia": "Тританопия"
+            "tritanopia": "Тританопия",
+            "font_size": "Размер шрифта",
+            "reduce_motion": "Уменьшить движение"
         }
     },
     "login": {

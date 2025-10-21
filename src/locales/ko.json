@@ -148,7 +148,9 @@
             "default": "기본값",
             "protanopia": "적색맹",
             "deuteranopia": "녹색맹",
-            "tritanopia": "청색맹"
+            "tritanopia": "청색맹",
+            "font_size": "글자 크기",
+            "reduce_motion": "움직임 줄이기"
         }
     },
     "login": {

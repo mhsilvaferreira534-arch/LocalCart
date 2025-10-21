@@ -148,7 +148,9 @@
             "default": "デフォルト",
             "protanopia": "第一色覚異常",
             "deuteranopia": "第二色覚異常",
-            "tritanopia": "第三色覚異常"
+            "tritanopia": "第三色覚異常",
+            "font_size": "フォントサイズ",
+            "reduce_motion": "動きを減らす"
         }
     },
     "login": {

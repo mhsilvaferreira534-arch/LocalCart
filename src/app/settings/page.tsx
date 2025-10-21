@@ -24,16 +24,20 @@ import { useToast } from "@/hooks/use-toast"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useLanguage } from "@/context/language-context"
 import { useAccessibility } from "@/context/accessibility-context"
+import { Slider } from "@/components/ui/slider"
+import { Switch } from "@/components/ui/switch"
 
 export default function SettingsPage() {
   const { setTheme, theme } = useTheme()
   const { language, setLanguage, t } = useLanguage();
-  const { accessibilityTheme, setAccessibilityTheme } = useAccessibility();
+  const { accessibilityTheme, setAccessibilityTheme, fontSize, setFontSize, reduceMotion, setReduceMotion } = useAccessibility();
   const { toast } = useToast()
 
   const [selectedTheme, setSelectedTheme] = useState(theme)
   const [selectedLanguage, setSelectedLanguage] = useState(language)
   const [selectedAccessibilityTheme, setSelectedAccessibilityTheme] = useState(accessibilityTheme)
+  const [selectedFontSize, setSelectedFontSize] = useState(fontSize);
+  const [selectedReduceMotion, setSelectedReduceMotion] = useState(reduceMotion);
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
@@ -41,7 +45,9 @@ export default function SettingsPage() {
     setSelectedTheme(theme)
     setSelectedLanguage(language)
     setSelectedAccessibilityTheme(accessibilityTheme)
-  }, [theme, language, accessibilityTheme])
+    setSelectedFontSize(fontSize);
+    setSelectedReduceMotion(reduceMotion);
+  }, [theme, language, accessibilityTheme, fontSize, reduceMotion])
 
   const handleSaveChanges = () => {
     if (selectedTheme) {
@@ -52,6 +58,12 @@ export default function SettingsPage() {
     }
     if (selectedAccessibilityTheme) {
       setAccessibilityTheme(selectedAccessibilityTheme)
+    }
+    if (selectedFontSize) {
+      setFontSize(selectedFontSize);
+    }
+    if (selectedReduceMotion !== undefined) {
+      setReduceMotion(selectedReduceMotion);
     }
     toast({
       title: t('settings.saved_title'),
@@ -99,10 +111,18 @@ export default function SettingsPage() {
                             {t('settings.accessibility.description')}
                         </CardDescription>
                     </CardHeader>
-                    <CardContent>
+                    <CardContent className="space-y-6">
                          <div className="flex items-center justify-between">
                             <Label htmlFor="language">{t('settings.accessibility.colorblind_mode')}</Label>
                             <Skeleton className="h-10 w-[180px]" />
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <Label htmlFor="font-size">{t('settings.accessibility.font_size')}</Label>
+                          <Skeleton className="h-10 w-[180px]" />
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <Label htmlFor="reduce-motion">{t('settings.accessibility.reduce_motion')}</Label>
+                          <Skeleton className="h-6 w-11 rounded-full" />
                         </div>
                     </CardContent>
                 </Card>
@@ -180,7 +200,7 @@ export default function SettingsPage() {
               {t('settings.accessibility.description')}
             </CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="space-y-6">
             <div className="flex items-center justify-between">
               <Label htmlFor="accessibility-theme">{t('settings.accessibility.colorblind_mode')}</Label>
                <Select onValueChange={setSelectedAccessibilityTheme} value={selectedAccessibilityTheme}>
@@ -194,6 +214,25 @@ export default function SettingsPage() {
                   <SelectItem value="tritanopia">{t('settings.accessibility.tritanopia')}</SelectItem>
                 </SelectContent>
               </Select>
+            </div>
+            <div className="space-y-3">
+              <Label htmlFor="font-size">{t('settings.accessibility.font_size')} ({selectedFontSize}%)</Label>
+              <Slider
+                id="font-size"
+                min={80}
+                max={120}
+                step={10}
+                value={[selectedFontSize]}
+                onValueChange={(value) => setSelectedFontSize(value[0])}
+              />
+            </div>
+            <div className="flex items-center justify-between">
+              <Label htmlFor="reduce-motion">{t('settings.accessibility.reduce_motion')}</Label>
+              <Switch
+                id="reduce-motion"
+                checked={selectedReduceMotion}
+                onCheckedChange={setSelectedReduceMotion}
+              />
             </div>
           </CardContent>
         </Card>
