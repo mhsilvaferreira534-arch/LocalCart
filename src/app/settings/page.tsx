@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useState, useEffect } from "react"
@@ -26,11 +27,82 @@ import { useLanguage } from "@/context/language-context"
 import { useAccessibility } from "@/context/accessibility-context"
 import { Slider } from "@/components/ui/slider"
 import { Switch } from "@/components/ui/switch"
+import { Input } from "@/components/ui/input"
+
+function hexToHsl(hex: string): string {
+    const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+    if (!result) return '0 0% 0%';
+
+    let r = parseInt(result[1], 16) / 255;
+    let g = parseInt(result[2], 16) / 255;
+    let b = parseInt(result[3], 16) / 255;
+
+    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+    let h = 0, s = 0, l = (max + min) / 2;
+
+    if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        switch (max) {
+            case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+            case g: h = (b - r) / d + 2; break;
+            case b: h = (r - g) / d + 4; break;
+        }
+        h /= 6;
+    }
+
+    h = Math.round(h * 360);
+    s = Math.round(s * 100);
+    l = Math.round(l * 100);
+
+    return `${h} ${s}% ${l}%`;
+}
+
+function hslToHex(hsl: string): string {
+  const [h, s, l] = hsl.split(' ').map(val => parseFloat(val.replace('%', '')));
+  
+  const sDecimal = s / 100;
+  const lDecimal = l / 100;
+
+  let c = (1 - Math.abs(2 * lDecimal - 1)) * sDecimal;
+  let x = c * (1 - Math.abs((h / 60) % 2 - 1));
+  let m = lDecimal - c/2;
+  let r = 0, g = 0, b = 0;
+
+  if (0 <= h && h < 60) {
+    r = c; g = x; b = 0;
+  } else if (60 <= h && h < 120) {
+    r = x; g = c; b = 0;
+  } else if (120 <= h && h < 180) {
+    r = 0; g = c; b = x;
+  } else if (180 <= h && h < 240) {
+    r = 0; g = x; b = c;
+  } else if (240 <= h && h < 300) {
+    r = x; g = 0; b = c;
+  } else if (300 <= h && h < 360) {
+    r = c; g = 0; b = x;
+  }
+  
+  r = Math.round((r + m) * 255);
+  g = Math.round((g + m) * 255);
+  b = Math.round((b + m) * 255);
+
+  const toHex = (c: number) => ('0' + c.toString(16)).slice(-2);
+
+  return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+}
+
 
 export default function SettingsPage() {
   const { setTheme, theme } = useTheme()
   const { language, setLanguage, t } = useLanguage();
-  const { accessibilityTheme, setAccessibilityTheme, fontSize, setFontSize, reduceMotion, setReduceMotion } = useAccessibility();
+  const { 
+    accessibilityTheme, setAccessibilityTheme, 
+    fontSize, setFontSize, 
+    reduceMotion, setReduceMotion,
+    primaryColor, setPrimaryColor,
+    accentColor, setAccentColor
+  } = useAccessibility();
   const { toast } = useToast()
 
   const [selectedTheme, setSelectedTheme] = useState(theme)
@@ -38,6 +110,8 @@ export default function SettingsPage() {
   const [selectedAccessibilityTheme, setSelectedAccessibilityTheme] = useState(accessibilityTheme)
   const [selectedFontSize, setSelectedFontSize] = useState(fontSize);
   const [selectedReduceMotion, setSelectedReduceMotion] = useState(reduceMotion);
+  const [selectedPrimaryColor, setSelectedPrimaryColor] = useState(hslToHex(primaryColor));
+  const [selectedAccentColor, setSelectedAccentColor] = useState(hslToHex(accentColor));
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
@@ -47,24 +121,19 @@ export default function SettingsPage() {
     setSelectedAccessibilityTheme(accessibilityTheme)
     setSelectedFontSize(fontSize);
     setSelectedReduceMotion(reduceMotion);
-  }, [theme, language, accessibilityTheme, fontSize, reduceMotion])
+    setSelectedPrimaryColor(hslToHex(primaryColor));
+    setSelectedAccentColor(hslToHex(accentColor));
+  }, [theme, language, accessibilityTheme, fontSize, reduceMotion, primaryColor, accentColor])
 
   const handleSaveChanges = () => {
-    if (selectedTheme) {
-      setTheme(selectedTheme)
-    }
-    if (selectedLanguage) {
-      setLanguage(selectedLanguage as "en" | "pt-br" | "pt-pt" | "es" | "de" | "zh" | "ja" | "ko" | "ru" | "th");
-    }
-    if (selectedAccessibilityTheme) {
-      setAccessibilityTheme(selectedAccessibilityTheme)
-    }
-    if (selectedFontSize) {
-      setFontSize(selectedFontSize);
-    }
-    if (selectedReduceMotion !== undefined) {
-      setReduceMotion(selectedReduceMotion);
-    }
+    if (selectedTheme) setTheme(selectedTheme)
+    if (selectedLanguage) setLanguage(selectedLanguage as "en" | "pt-br" | "pt-pt" | "es" | "de" | "zh" | "ja" | "ko" | "ru" | "th");
+    if (selectedAccessibilityTheme) setAccessibilityTheme(selectedAccessibilityTheme)
+    if (selectedFontSize) setFontSize(selectedFontSize);
+    if (selectedReduceMotion !== undefined) setReduceMotion(selectedReduceMotion);
+    if (selectedPrimaryColor) setPrimaryColor(hexToHsl(selectedPrimaryColor));
+    if (selectedAccentColor) setAccentColor(hexToHsl(selectedAccentColor));
+    
     toast({
       title: t('settings.saved_title'),
       description: t('settings.saved_desc'),
@@ -87,6 +156,14 @@ export default function SettingsPage() {
                         <div className="flex items-center justify-between">
                             <Label htmlFor="theme">{t('settings.theme')}</Label>
                             <Skeleton className="h-10 w-[180px]" />
+                        </div>
+                         <div className="flex items-center justify-between">
+                            <Label htmlFor="primary-color">{t('settings.primary_color')}</Label>
+                            <Skeleton className="h-10 w-24" />
+                        </div>
+                        <div className="flex items-center justify-between">
+                            <Label htmlFor="accent-color">{t('settings.accent_color')}</Label>
+                            <Skeleton className="h-10 w-24" />
                         </div>
                     </CardContent>
                 </Card>
@@ -158,6 +235,30 @@ export default function SettingsPage() {
                   <SelectItem value="system">{t('settings.system')}</SelectItem>
                 </SelectContent>
               </Select>
+            </div>
+            <div className="flex items-center justify-between">
+                <Label htmlFor="primary-color">{t('settings.primary_color')}</Label>
+                <div className="relative">
+                    <Input 
+                        id="primary-color"
+                        type="color" 
+                        value={selectedPrimaryColor}
+                        onChange={(e) => setSelectedPrimaryColor(e.target.value)}
+                        className="w-24 h-10 p-1"
+                    />
+                </div>
+            </div>
+             <div className="flex items-center justify-between">
+                <Label htmlFor="accent-color">{t('settings.accent_color')}</Label>
+                <div className="relative">
+                    <Input 
+                        id="accent-color"
+                        type="color" 
+                        value={selectedAccentColor}
+                        onChange={(e) => setSelectedAccentColor(e.target.value)}
+                        className="w-24 h-10 p-1"
+                    />
+                </div>
             </div>
           </CardContent>
         </Card>

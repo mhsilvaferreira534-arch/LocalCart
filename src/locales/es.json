@@ -1,3 +1,4 @@
+
 {
     "header": {
         "products": "Productos",
@@ -154,6 +155,8 @@
         "save_button": "Implementar",
         "saved_title": "Configuración Guardada",
         "saved_desc": "Tus nuevas configuraciones han sido aplicadas.",
+        "primary_color": "Color Primario",
+        "accent_color": "Color de Acento",
         "accessibility": {
             "title": "Accesibilidad",
             "description": "Ajusta la configuración para la accesibilidad visual.",

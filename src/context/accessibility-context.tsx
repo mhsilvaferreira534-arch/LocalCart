@@ -13,6 +13,10 @@ interface AccessibilityContextType {
   setFontSize: (size: number) => void;
   reduceMotion: boolean;
   setReduceMotion: (enabled: boolean) => void;
+  primaryColor: string;
+  setPrimaryColor: (color: string) => void;
+  accentColor: string;
+  setAccentColor: (color: string) => void;
 }
 
 const AccessibilityContext = createContext<AccessibilityContextType | undefined>(undefined);
@@ -21,24 +25,25 @@ export const AccessibilityProvider = ({ children }: { children: ReactNode }) => 
   const [storedTheme, setStoredTheme] = useLocalStorage<AccessibilityTheme>('accessibility-theme', 'default');
   const [storedFontSize, setStoredFontSize] = useLocalStorage<number>('font-size', 100);
   const [storedReduceMotion, setStoredReduceMotion] = useLocalStorage<boolean>('reduce-motion', false);
+  const [storedPrimaryColor, setStoredPrimaryColor] = useLocalStorage<string>('primary-color', '217 91% 60%');
+  const [storedAccentColor, setStoredAccentColor] = useLocalStorage<string>('accent-color', '30 95% 60%');
   
   const [theme, setTheme] = useState<AccessibilityTheme>(storedTheme);
   const [fontSize, setFontSizeState] = useState<number>(storedFontSize);
   const [reduceMotion, setReduceMotionState] = useState<boolean>(storedReduceMotion);
+  const [primaryColor, setPrimaryColorState] = useState<string>(storedPrimaryColor);
+  const [accentColor, setAccentColorState] = useState<string>(storedAccentColor);
 
   useEffect(() => {
     setTheme(storedTheme);
-  }, [storedTheme]);
-  
-  useEffect(() => {
     setFontSizeState(storedFontSize);
-  }, [storedFontSize]);
-
-  useEffect(() => {
     setReduceMotionState(storedReduceMotion);
-  }, [storedReduceMotion]);
+    setPrimaryColorState(storedPrimaryColor);
+    setAccentColorState(storedAccentColor);
+  }, [storedTheme, storedFontSize, storedReduceMotion, storedPrimaryColor, storedAccentColor]);
 
   useEffect(() => {
+    const root = document.documentElement;
     // Colorblind themes
     document.body.classList.remove('theme-protanopia', 'theme-deuteranopia', 'theme-tritanopia');
     if (theme !== 'default') {
@@ -46,7 +51,7 @@ export const AccessibilityProvider = ({ children }: { children: ReactNode }) => 
     }
 
     // Font size
-    document.documentElement.style.setProperty('--font-size-multiplier', `${fontSize / 100}`);
+    root.style.setProperty('--font-size-multiplier', `${fontSize / 100}`);
 
     // Reduce motion
     if (reduceMotion) {
@@ -54,7 +59,12 @@ export const AccessibilityProvider = ({ children }: { children: ReactNode }) => 
     } else {
       document.body.classList.remove('reduce-motion-enabled');
     }
-  }, [theme, fontSize, reduceMotion]);
+
+    // Custom Colors
+    root.style.setProperty('--primary', primaryColor);
+    root.style.setProperty('--accent', accentColor);
+
+  }, [theme, fontSize, reduceMotion, primaryColor, accentColor]);
 
   const setAccessibilityTheme = (newTheme: AccessibilityTheme) => {
     setStoredTheme(newTheme);
@@ -71,6 +81,16 @@ export const AccessibilityProvider = ({ children }: { children: ReactNode }) => 
     setReduceMotionState(enabled);
   };
 
+  const setPrimaryColor = (color: string) => {
+    setStoredPrimaryColor(color);
+    setPrimaryColorState(color);
+  };
+
+  const setAccentColor = (color: string) => {
+    setStoredAccentColor(color);
+    setAccentColorState(color);
+  }
+
 
   return (
     <AccessibilityContext.Provider value={{ 
@@ -79,7 +99,11 @@ export const AccessibilityProvider = ({ children }: { children: ReactNode }) => 
       fontSize,
       setFontSize,
       reduceMotion,
-      setReduceMotion
+      setReduceMotion,
+      primaryColor,
+      setPrimaryColor,
+      accentColor,
+      setAccentColor
     }}>
       {children}
     </AccessibilityContext.Provider>
