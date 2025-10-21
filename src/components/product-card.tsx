@@ -59,11 +59,11 @@ export function ProductCard({ product }: ProductCardProps) {
   };
 
   return (
-    <Card className="flex h-full flex-col overflow-hidden rounded-lg shadow-md transition-shadow hover:shadow-xl group">
+    <Card className="flex h-full flex-col overflow-hidden rounded-xl shadow-sm transition-all hover:shadow-lg group border-0">
       <Link href={`/products/${product.id}`} className="flex h-full flex-col">
         <CardHeader className="p-0">
           {image && (
-            <div className="aspect-square relative w-full overflow-hidden">
+            <div className="aspect-square relative w-full overflow-hidden rounded-t-xl">
                 <Image
                 src={image.imageUrl}
                 alt={product.name}
@@ -75,20 +75,20 @@ export function ProductCard({ product }: ProductCardProps) {
             </div>
           )}
         </CardHeader>
-        <CardContent className="flex-grow p-4">
-          <CardTitle className="text-lg font-medium font-headline line-clamp-1">{product.name}</CardTitle>
-          <p className="mt-2 text-sm text-muted-foreground line-clamp-2">{product.description}</p>
+        <CardContent className="flex-grow p-4 bg-card rounded-b-xl">
+          <CardTitle className="text-lg font-bold font-headline line-clamp-1">{product.name}</CardTitle>
+          <p className="mt-1 text-sm text-muted-foreground line-clamp-2">{product.description}</p>
         </CardContent>
-        <CardFooter className="flex flex-col items-start gap-2 p-4 pt-0">
-            <div className="space-y-1">
-                <StarRating rating={averageRating} reviewCount={product.reviews.length} label="Produto" />
+        <CardFooter className="flex flex-col items-start gap-2 p-4 pt-4 bg-card rounded-b-xl">
+            <div className="space-y-1 w-full">
+                <StarRating rating={averageRating} reviewCount={product.reviews.length} />
                 <p className="text-xs text-muted-foreground">Vendido por: <span className="font-semibold text-foreground">{product.seller.name}</span></p>
-                <StarRating rating={product.seller.rating} reviewCount={product.seller.reviewCount} label="Vendedor" />
+                <StarRating rating={product.seller.rating} reviewCount={product.seller.reviewCount} />
             </div>
             <div className="flex w-full items-center justify-between pt-2">
-                <p className="text-lg font-semibold text-primary">${product.price.toFixed(2)}</p>
-                <Button onClick={handleAddToCart} size="icon" variant="outline">
-                    <ShoppingCart className="h-4 w-4" />
+                <p className="text-2xl font-bold text-primary">${product.price.toFixed(2)}</p>
+                <Button onClick={handleAddToCart} size="icon">
+                    <ShoppingCart className="h-5 w-5" />
                 </Button>
             </div>
         </CardFooter>
