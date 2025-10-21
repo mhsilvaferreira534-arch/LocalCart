@@ -10,6 +10,7 @@ export const products: Product[] = [
     price: 349.99,
     imageUrlId: 'chair',
     category: 'Office',
+    stock: 15,
     seller: {
       id: 'seller1',
       name: 'Carlos F.',
@@ -45,6 +46,7 @@ export const products: Product[] = [
     price: 89.99,
     imageUrlId: 'lamp',
     category: 'Office',
+    stock: 30,
     seller: {
       id: 'seller2',
       name: 'Ana P.',
@@ -77,6 +79,7 @@ export const products: Product[] = [
     price: 129.99,
     imageUrlId: 'backpack',
     category: 'Accessories',
+    stock: 25,
     seller: {
       id: 'seller3',
       name: 'Thiago M.',
@@ -111,6 +114,7 @@ export const products: Product[] = [
     price: 59.99,
     imageUrlId: 'bottle',
     category: 'Accessories',
+    stock: 50,
     seller: {
       id: 'seller4',
       name: 'Juliana R.',
@@ -137,6 +141,7 @@ export const products: Product[] = [
     price: 249.99,
     imageUrlId: 'smartwatch',
     category: 'Electronics',
+    stock: 18,
     seller: {
       id: 'seller5',
       name: 'Rafael S.',
@@ -162,6 +167,7 @@ export const products: Product[] = [
     price: 149.99,
     imageUrlId: 'speaker',
     category: 'Electronics',
+    stock: 40,
     seller: {
       id: 'seller6',
       name: 'Beatriz L.',
@@ -194,6 +200,7 @@ export const products: Product[] = [
     price: 24.99,
     imageUrlId: 'mug',
     category: 'Home',
+    stock: 100,
     seller: {
       id: 'seller7',
       name: 'Fernanda C.',
@@ -219,6 +226,7 @@ export const products: Product[] = [
     price: 34.99,
     imageUrlId: 'plant',
     category: 'Office',
+    stock: 0,
     seller: {
       id: 'seller8',
       name: 'Lucas A.',
@@ -243,6 +251,7 @@ export const products: Product[] = [
     price: 79.99,
     imageUrlId: 'mouse',
     category: 'Electronics',
+    stock: 60,
     seller: {
       id: 'seller9',
       name: 'Guilherme V.',
@@ -267,6 +276,7 @@ export const products: Product[] = [
     price: 29.99,
     imageUrlId: 'candle',
     category: 'Home',
+    stock: 80,
     seller: {
       id: 'seller10',
       name: 'Mariana G.',
@@ -291,6 +301,7 @@ export const products: Product[] = [
     price: 22.99,
     imageUrlId: 'notebooks',
     category: 'Office',
+    stock: 120,
     seller: {
       id: 'seller2',
       name: 'Ana P.',
@@ -315,6 +326,7 @@ export const products: Product[] = [
     price: 45.00,
     imageUrlId: 'tote',
     category: 'Accessories',
+    stock: 90,
     seller: {
       id: 'seller3',
       name: 'Thiago M.',

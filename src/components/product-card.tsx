@@ -8,9 +8,10 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { useCart } from '@/context/cart-context';
 import { getPlaceholderImage } from '@/lib/placeholder-images';
-import { ShoppingCart, Star } from 'lucide-react';
+import { ShoppingCart, Star, PackageX } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useLanguage } from '@/context/language-context';
+import { Badge } from '@/components/ui/badge';
 
 interface ProductCardProps {
   product: Product;
@@ -50,7 +51,15 @@ export function ProductCard({ product }: ProductCardProps) {
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
-    addItem({ id: product.id, name: product.name, price: product.price, imageUrlId: product.imageUrlId });
+    if (product.stock === 0) {
+       toast({
+        variant: "destructive",
+        title: t('product.out_of_stock_title'),
+        description: t('product.out_of_stock_desc', { name: product.name }),
+      });
+      return;
+    }
+    addItem({ id: product.id, name: product.name, price: product.price, imageUrlId: product.imageUrlId, sellerId: product.seller.id });
     toast({
       title: t('product.added_to_cart_title'),
       description: t('product.added_to_cart_desc', { name: product.name }),
@@ -61,8 +70,8 @@ export function ProductCard({ product }: ProductCardProps) {
     <Card className="flex h-full flex-col overflow-hidden rounded-xl shadow-sm transition-all hover:shadow-lg group border-0">
       <Link href={`/products/${product.id}`} className="flex h-full flex-col">
         <CardHeader className="p-0">
-          {image && (
-            <div className="aspect-square relative w-full overflow-hidden rounded-t-xl">
+          <div className="aspect-square relative w-full overflow-hidden rounded-t-xl">
+              {image && (
                 <Image
                 src={image.imageUrl}
                 alt={product.name}
@@ -71,8 +80,11 @@ export function ProductCard({ product }: ProductCardProps) {
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 data-ai-hint={image.imageHint}
                 />
-            </div>
-          )}
+              )}
+              {product.stock === 0 && (
+                <Badge variant="destructive" className="absolute top-2 right-2">{t('product.out_of_stock')}</Badge>
+              )}
+          </div>
         </CardHeader>
         <CardContent className="flex-grow p-4 bg-card rounded-b-xl">
           <CardTitle className="text-lg font-bold font-headline line-clamp-1">{product.name}</CardTitle>
@@ -82,8 +94,8 @@ export function ProductCard({ product }: ProductCardProps) {
             <StarRating rating={averageRating} reviewCount={product.reviews.length} />
             <div className="flex w-full items-center justify-between pt-2">
                 <p className="text-2xl font-bold text-primary">${product.price.toFixed(2)}</p>
-                <Button onClick={handleAddToCart} size="icon">
-                    <ShoppingCart className="h-5 w-5" />
+                <Button onClick={handleAddToCart} size="icon" disabled={product.stock === 0}>
+                    {product.stock > 0 ? <ShoppingCart className="h-5 w-5" /> : <PackageX className="h-5 w-5" />}
                 </Button>
             </div>
         </CardFooter>

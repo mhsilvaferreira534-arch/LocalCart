@@ -83,7 +83,10 @@
         "added_to_cart_title": "Added to cart",
         "added_to_cart_desc": "{name} is now in your cart.",
         "description_tab": "Description",
-        "reviews_tab": "Reviews"
+        "reviews_tab": "Reviews",
+        "out_of_stock": "Out of Stock",
+        "out_of_stock_title": "Product Unavailable",
+        "out_of_stock_desc": "{name} is currently out of stock."
     },
     "cart": {
         "title": "Cart",
@@ -191,6 +194,14 @@
         "profile": {
             "title": "Profile"
         },
+        "received_orders": {
+            "title": "Received Orders",
+            "description": "View and manage orders for your products.",
+            "empty_title": "No orders received yet",
+            "empty_desc": "When a customer buys your product, it will appear here.",
+            "order_from": "Order from {name}",
+            "buyer": "Buyer"
+        },
         "addresses": {
             "title": "Addresses",
             "description": "Manage your shipping addresses.",
@@ -258,7 +269,8 @@
                 "category_other": "Other",
                 "imageUrlId": "Image URL",
                 "imageUrlId_placeholder": "https://example.com/image.jpg",
-                "save": "Save Product"
+                "save": "Save Product",
+                "stock": "Stock Quantity"
             },
             "errors": {
                 "name_required": "Product name is required.",
@@ -266,7 +278,8 @@
                 "longDescription_required": "Full description is required.",
                 "price_required": "Price must be greater than 0.",
                 "category_required": "Please select a category.",
-                "imageUrlId_required": "Image URL is required."
+                "imageUrlId_required": "Image URL is required.",
+                "stock_required": "Stock quantity is required and cannot be negative."
             }
         }
     }

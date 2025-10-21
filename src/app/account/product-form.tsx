@@ -29,6 +29,7 @@ export function ProductForm({ onSubmit, onCancel, initialData }: ProductFormProp
       required_error: t('account.sell.errors.category_required'),
     }),
     imageUrlId: z.string().min(1, t('account.sell.errors.imageUrlId_required')),
+    stock: z.coerce.number().min(0, t('account.sell.errors.stock_required')),
   });
 
   const form = useForm<z.infer<typeof productSchema>>({
@@ -40,6 +41,7 @@ export function ProductForm({ onSubmit, onCancel, initialData }: ProductFormProp
       price: 0,
       category: 'Other',
       imageUrlId: '',
+      stock: 0,
     },
   });
 
@@ -101,29 +103,42 @@ export function ProductForm({ onSubmit, onCancel, initialData }: ProductFormProp
           />
           <FormField
             control={form.control}
-            name="category"
+            name="stock"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t('account.sell.form.category')}</FormLabel>
-                <Select onValueChange={field.onChange} defaultValue={field.value}>
-                  <FormControl>
-                    <SelectTrigger>
-                      <SelectValue placeholder={t('account.sell.form.select_category')} />
-                    </SelectTrigger>
-                  </FormControl>
-                  <SelectContent>
-                    <SelectItem value="Office">{t('categories.office')}</SelectItem>
-                    <SelectItem value="Accessories">{t('categories.accessories')}</SelectItem>
-                    <SelectItem value="Electronics">{t('categories.electronics')}</SelectItem>
-                    <SelectItem value="Home">{t('categories.home')}</SelectItem>
-                    <SelectItem value="Other">{t('account.sell.form.category_other')}</SelectItem>
-                  </SelectContent>
-                </Select>
+                <FormLabel>{t('account.sell.form.stock')}</FormLabel>
+                <FormControl>
+                  <Input type="number" step="1" {...field} />
+                </FormControl>
                 <FormMessage />
               </FormItem>
             )}
           />
         </div>
+        <FormField
+            control={form.control}
+            name="category"
+            render={({ field }) => (
+            <FormItem>
+                <FormLabel>{t('account.sell.form.category')}</FormLabel>
+                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <FormControl>
+                    <SelectTrigger>
+                    <SelectValue placeholder={t('account.sell.form.select_category')} />
+                    </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                    <SelectItem value="Office">{t('categories.office')}</SelectItem>
+                    <SelectItem value="Accessories">{t('categories.accessories')}</SelectItem>
+                    <SelectItem value="Electronics">{t('categories.electronics')}</SelectItem>
+                    <SelectItem value="Home">{t('categories.home')}</SelectItem>
+                    <SelectItem value="Other">{t('account.sell.form.category_other')}</SelectItem>
+                </SelectContent>
+                </Select>
+                <FormMessage />
+            </FormItem>
+            )}
+        />
         <FormField
           control={form.control}
           name="imageUrlId"

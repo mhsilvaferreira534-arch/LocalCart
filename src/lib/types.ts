@@ -19,6 +19,7 @@ export type Product = {
   reviews: Review[];
   seller: Seller;
   userId?: string;
+  stock: number;
 };
 
 export type Review = {
@@ -36,6 +37,7 @@ export type CartItem = {
   price: number;
   imageUrlId: string;
   quantity: number;
+  sellerId?: string;
 };
 
 export type Order = {
@@ -43,6 +45,11 @@ export type Order = {
   date: string;
   items: CartItem[];
   total: number;
+  buyer: {
+    id: string;
+    name: string;
+    email: string;
+  }
 };
 
 export type ProductAnalysis = AnalyzeProductReviewsOutput & {

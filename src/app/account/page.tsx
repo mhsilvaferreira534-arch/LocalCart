@@ -7,7 +7,7 @@ import { useLanguage } from '@/context/language-context';
 import { PrivateRoute } from '@/components/private-route';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { CreditCard, Home, Bell, PackageSearch, Tag } from 'lucide-react';
+import { CreditCard, Home, Bell, PackageSearch, Tag, ShoppingBasket } from 'lucide-react';
 import { useDoc } from '@/firebase/firestore/use-doc';
 import { useMemo } from 'react';
 import { doc, getFirestore } from 'firebase/firestore';
@@ -18,6 +18,7 @@ import { AddressesTab } from './addresses-tab';
 import { CardDescription } from '@/components/ui/card';
 import { PaymentMethodsTab } from './payment-methods-tab';
 import { SellTab } from './sell-tab';
+import { ReceivedOrdersTab } from './received-orders-tab';
 
 function AccountPage() {
   const { user, isUserLoading } = useUser();
@@ -83,6 +84,7 @@ function AccountPage() {
           <TabsTrigger value="profile">{t('account.profile.title')}</TabsTrigger>
           <TabsTrigger value="orders">{t('header.orders')}</TabsTrigger>
           <TabsTrigger value="sell">{t('account.sell.title')}</TabsTrigger>
+          <TabsTrigger value="received_orders">{t('account.received_orders.title')}</TabsTrigger>
           <TabsTrigger value="addresses">{t('account.addresses.title')}</TabsTrigger>
           <TabsTrigger value="payment">{t('account.payment.title')}</TabsTrigger>
           <TabsTrigger value="notifications">{t('account.notifications.title')}</TabsTrigger>
@@ -111,6 +113,10 @@ function AccountPage() {
 
         <TabsContent value="sell">
           <SellTab />
+        </TabsContent>
+
+        <TabsContent value="received_orders">
+          <ReceivedOrdersTab />
         </TabsContent>
         
         <TabsContent value="addresses">
