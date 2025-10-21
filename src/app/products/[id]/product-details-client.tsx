@@ -9,6 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ProductReviews } from '@/components/product-reviews';
 import { AddToCartButton } from './add-to-cart-button';
 import { Star } from 'lucide-react';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 interface ProductDetailsClientProps {
     product: Product;
@@ -69,11 +70,16 @@ export function ProductDetailsClient({ product, image }: ProductDetailsClientPro
           <h1 className="text-3xl md:text-4xl font-bold tracking-tight font-headline">{localizedProduct.name}</h1>
           <div className="flex flex-col sm:flex-row sm:items-center sm:gap-4 gap-2">
             <p className="text-3xl font-semibold text-primary">${localizedProduct.price.toFixed(2)}</p>
-            <div className="flex items-center gap-2">
-                <span className="text-sm text-muted-foreground">Vendido por:</span>
-                <span className="font-semibold text-foreground">{localizedProduct.seller.name}</span>
-                <StarRating rating={localizedProduct.seller.rating} reviewCount={localizedProduct.seller.reviewCount} />
-            </div>
+              <div className="flex items-center gap-2">
+                <Avatar className="h-8 w-8">
+                    <AvatarImage src={localizedProduct.seller.avatarUrl} alt={localizedProduct.seller.name} />
+                    <AvatarFallback>{localizedProduct.seller.name.charAt(0)}</AvatarFallback>
+                </Avatar>
+                <div className="flex flex-col">
+                    <span className="text-sm font-semibold text-foreground">{localizedProduct.seller.name}</span>
+                    <StarRating rating={localizedProduct.seller.rating} reviewCount={localizedProduct.seller.reviewCount} />
+                </div>
+              </div>
           </div>
           <p className="text-lg text-muted-foreground">{localizedProduct.description}</p>
           <AddToCartButton product={localizedProduct} />

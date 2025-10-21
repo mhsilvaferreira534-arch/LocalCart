@@ -5,6 +5,7 @@ export type Seller = {
   name: string;
   rating: number; // 1-5
   reviewCount: number;
+  avatarUrl?: string;
 };
 
 export type Product = {
@@ -26,6 +27,7 @@ export type Review = {
   rating: number; // 1-5
   text: string;
   date: string;
+  avatarUrl?: string;
 };
 
 export type CartItem = {

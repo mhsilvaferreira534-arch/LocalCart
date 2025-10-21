@@ -11,9 +11,11 @@ export const products: Product[] = [
     imageUrlId: 'chair',
     category: 'Office',
     seller: {
+      id: 'seller1',
       name: 'Carlos F.',
       rating: 4.8,
       reviewCount: 210,
+      avatarUrl: 'https://i.ibb.co/L1LQtBm/pexels-justin-shaifer-1222271.jpg'
     },
     reviews: [
       {
@@ -22,6 +24,7 @@ export const products: Product[] = [
         rating: 5,
         text: 'Absolutely love this chair! It\'s so comfortable and looks amazing in my office.',
         date: '2023-05-10',
+        avatarUrl: 'https://i.ibb.co/yN05M9k/pexels-anastasia-shuraeva-5704720.jpg'
       },
       {
         id: 'r2',
@@ -29,6 +32,7 @@ export const products: Product[] = [
         rating: 4,
         text: 'Great chair, very supportive. Assembly was a bit tricky, but worth it.',
         date: '2023-06-15',
+        avatarUrl: 'https://i.ibb.co/3fdSn82/pexels-andrea-piacquadio-774909.jpg'
       },
     ],
   },
@@ -42,9 +46,11 @@ export const products: Product[] = [
     imageUrlId: 'lamp',
     category: 'Office',
     seller: {
+      id: 'seller2',
       name: 'Ana P.',
       rating: 4.5,
       reviewCount: 150,
+      avatarUrl: 'https://i.ibb.co/3fdSn82/pexels-andrea-piacquadio-774909.jpg'
     },
     reviews: [
       {
@@ -67,15 +73,16 @@ export const products: Product[] = [
     id: '3',
     name: 'Nomad Backpack',
     description: 'Your everyday adventure companion.',
-    longDescription:
-      'A Mochila Nomad é a sua companheira definitiva para a exploração urbana e aventuras ao ar livre. Projetada para ser versátil e resistente, ela combina um design moderno com funcionalidade excepcional. O fecho superior enrolável (roll-top) com fivelas de alta resistência permite expandir a capacidade conforme a sua necessidade, garantindo que seus pertences fiquem seguros e protegidos. Construída com lona de alta densidade resistente à água, esta mochila foi feita para durar. No interior, um compartimento acolchoado protege laptops de até 15 polegadas, enquanto múltiplos bolsos organizadores mantêm seus itens essenciais em ordem. O bolso lateral expansível é perfeito para garrafas de água ou um guarda-chuva. Com alças de ombro acolchoadas e ajustáveis e um painel traseiro respirável, a Nomad oferece conforto durante todo o dia, seja no seu trajeto para o trabalho ou em uma trilha de fim de semana.\n\nEspecificações Técnicas:\nCapacidade: 25 Litros.\nMaterial Principal: Lona de algodão de alta densidade com tratamento impermeável.\nDimensões: 45cm (A) x 30cm (L) x 15cm (P).\nPeso: Aprox. 850g.\nCompartimento para Laptop: Acolchoado, compatível com dispositivos de até 15 polegadas.\nFechos: Fivelas de liberação rápida em metal e zíperes YKK® de alta durabilidade.',
+    longDescription: 'A Mochila Nomad é a sua companheira definitiva para a exploração urbana e aventuras ao ar livre. Projetada para ser versátil e resistente, ela combina um design moderno com funcionalidade excepcional. O fecho superior enrolável (roll-top) com fivelas de alta resistência permite expandir a capacidade conforme a sua necessidade, garantindo que seus pertences fiquem seguros e protegidos. Construída com lona de alta densidade resistente à água, esta mochila foi feita para durar. No interior, um compartimento acolchoado protege laptops de até 15 polegadas, enquanto múltiplos bolsos organizadores mantêm seus itens essenciais em ordem. O bolso lateral expansível é perfeito para garrafas de água ou um guarda-chuva. Com alças de ombro acolchoadas e ajustáveis e um painel traseiro respirável, a Nomad oferece conforto durante todo o dia, seja no seu trajeto para o trabalho ou em uma trilha de fim de semana.\n\nEspecificações Técnicas:\nCapacidade: 25 Litros.\nMaterial Principal: Lona de algodão de alta densidade com tratamento impermeável.\nDimensões: 45cm (A) x 30cm (L) x 15cm (P).\nPeso: Aprox. 850g.\nCompartimento para Laptop: Acolchoado, compatível com dispositivos de até 15 polegadas.\nFechos: Fivelas de liberação rápida em metal e zíperes YKK® de alta durabilidade.',
     price: 129.99,
     imageUrlId: 'backpack',
     category: 'Accessories',
     seller: {
+      id: 'seller3',
       name: 'Thiago M.',
       rating: 4.7,
       reviewCount: 320,
+      avatarUrl: 'https://i.ibb.co/L1LQtBm/pexels-justin-shaifer-1222271.jpg'
     },
     reviews: [
       {
@@ -84,6 +91,7 @@ export const products: Product[] = [
         rating: 5,
         text: 'This is the best backpack I have ever owned. It fits everything I need and is very comfortable to wear.',
         date: '2023-09-05',
+        avatarUrl: 'https://i.ibb.co/yN05M9k/pexels-anastasia-shuraeva-5704720.jpg'
       },
        {
         id: 'r6',
@@ -104,9 +112,11 @@ export const products: Product[] = [
     imageUrlId: 'bottle',
     category: 'Accessories',
     seller: {
+      id: 'seller4',
       name: 'Juliana R.',
       rating: 4.3,
       reviewCount: 95,
+      avatarUrl: 'https://i.ibb.co/yN05M9k/pexels-anastasia-shuraeva-5704720.jpg'
     },
     reviews: [
        {
@@ -128,6 +138,7 @@ export const products: Product[] = [
     imageUrlId: 'smartwatch',
     category: 'Electronics',
     seller: {
+      id: 'seller5',
       name: 'Rafael S.',
       rating: 4.9,
       reviewCount: 540,
@@ -152,6 +163,7 @@ export const products: Product[] = [
     imageUrlId: 'speaker',
     category: 'Electronics',
     seller: {
+      id: 'seller6',
       name: 'Beatriz L.',
       rating: 4.7,
       reviewCount: 410,
@@ -183,6 +195,7 @@ export const products: Product[] = [
     imageUrlId: 'mug',
     category: 'Home',
     seller: {
+      id: 'seller7',
       name: 'Fernanda C.',
       rating: 4.9,
       reviewCount: 880,
@@ -207,6 +220,7 @@ export const products: Product[] = [
     imageUrlId: 'plant',
     category: 'Office',
     seller: {
+      id: 'seller8',
       name: 'Lucas A.',
       rating: 4.8,
       reviewCount: 250,
@@ -230,6 +244,7 @@ export const products: Product[] = [
     imageUrlId: 'mouse',
     category: 'Electronics',
     seller: {
+      id: 'seller9',
       name: 'Guilherme V.',
       rating: 4.6,
       reviewCount: 190,
@@ -253,6 +268,7 @@ export const products: Product[] = [
     imageUrlId: 'candle',
     category: 'Home',
     seller: {
+      id: 'seller10',
       name: 'Mariana G.',
       rating: 4.4,
       reviewCount: 120,
@@ -276,6 +292,7 @@ export const products: Product[] = [
     imageUrlId: 'notebooks',
     category: 'Office',
     seller: {
+      id: 'seller2',
       name: 'Ana P.',
       rating: 4.5,
       reviewCount: 150,
@@ -299,6 +316,7 @@ export const products: Product[] = [
     imageUrlId: 'tote',
     category: 'Accessories',
     seller: {
+      id: 'seller3',
       name: 'Thiago M.',
       rating: 4.7,
       reviewCount: 320,

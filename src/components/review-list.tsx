@@ -42,6 +42,7 @@ export function ReviewList({ reviews }: ReviewListProps) {
         <div key={review.id}>
           <div className="flex items-start space-x-4">
             <Avatar>
+              <AvatarImage src={review.avatarUrl} alt={review.author} />
               <AvatarFallback>{review.author.charAt(0).toUpperCase()}</AvatarFallback>
             </Avatar>
             <div className="flex-1">
