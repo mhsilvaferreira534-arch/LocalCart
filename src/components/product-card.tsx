@@ -3,7 +3,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import type { Product, Seller } from '@/lib/types';
+import type { Product } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { useCart } from '@/context/cart-context';
@@ -16,9 +16,9 @@ interface ProductCardProps {
   product: Product;
 }
 
-const StarRating = ({ rating, reviewCount, label }: { rating: number; reviewCount: number, label?: string }) => {
+const StarRating = ({ rating, reviewCount }: { rating: number; reviewCount: number }) => {
   if (reviewCount === 0) {
-    return null;
+    return <div className="h-5" />; // Placeholder to keep layout consistent
   }
   
   const fullStars = Math.floor(rating);
@@ -26,7 +26,6 @@ const StarRating = ({ rating, reviewCount, label }: { rating: number; reviewCoun
 
   return (
     <div className="flex items-center gap-1">
-      {label && <span className="text-xs font-medium text-muted-foreground">{label}:</span>}
       {[...Array(fullStars)].map((_, i) => (
         <Star key={`full-${i}`} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
       ))}
@@ -80,11 +79,7 @@ export function ProductCard({ product }: ProductCardProps) {
           <p className="mt-1 text-sm text-muted-foreground line-clamp-2">{product.description}</p>
         </CardContent>
         <CardFooter className="flex flex-col items-start gap-2 p-4 pt-4 bg-card rounded-b-xl">
-            <div className="space-y-1 w-full">
-                <StarRating rating={averageRating} reviewCount={product.reviews.length} />
-                <p className="text-xs text-muted-foreground">Vendido por: <span className="font-semibold text-foreground">{product.seller.name}</span></p>
-                <StarRating rating={product.seller.rating} reviewCount={product.seller.reviewCount} />
-            </div>
+            <StarRating rating={averageRating} reviewCount={product.reviews.length} />
             <div className="flex w-full items-center justify-between pt-2">
                 <p className="text-2xl font-bold text-primary">${product.price.toFixed(2)}</p>
                 <Button onClick={handleAddToCart} size="icon">

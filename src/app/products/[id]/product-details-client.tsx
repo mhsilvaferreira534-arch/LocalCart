@@ -8,11 +8,34 @@ import type { ImagePlaceholder } from '@/lib/placeholder-images';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ProductReviews } from '@/components/product-reviews';
 import { AddToCartButton } from './add-to-cart-button';
+import { Star } from 'lucide-react';
 
 interface ProductDetailsClientProps {
     product: Product;
     image: ImagePlaceholder | undefined;
 }
+
+const StarRating = ({ rating, reviewCount }: { rating: number; reviewCount: number }) => {
+  if (reviewCount === 0) {
+    return null;
+  }
+  
+  const fullStars = Math.floor(rating);
+  const emptyStars = 5 - fullStars;
+
+  return (
+    <div className="flex items-center gap-1">
+      {[...Array(fullStars)].map((_, i) => (
+        <Star key={`full-${i}`} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+      ))}
+      {[...Array(emptyStars)].map((_, i) => (
+        <Star key={`empty-${i}`} className="h-4 w-4 text-gray-300" />
+      ))}
+      <span className="text-xs text-muted-foreground">({reviewCount})</span>
+    </div>
+  );
+};
+
 
 export function ProductDetailsClient({ product, image }: ProductDetailsClientProps) {
   const { t } = useLanguage();
@@ -44,7 +67,14 @@ export function ProductDetailsClient({ product, image }: ProductDetailsClientPro
         </div>
         <div className="space-y-6">
           <h1 className="text-3xl md:text-4xl font-bold tracking-tight font-headline">{localizedProduct.name}</h1>
-          <p className="text-3xl font-semibold text-primary">${localizedProduct.price.toFixed(2)}</p>
+          <div className="flex flex-col sm:flex-row sm:items-center sm:gap-4 gap-2">
+            <p className="text-3xl font-semibold text-primary">${localizedProduct.price.toFixed(2)}</p>
+            <div className="flex items-center gap-2">
+                <span className="text-sm text-muted-foreground">Vendido por:</span>
+                <span className="font-semibold text-foreground">{localizedProduct.seller.name}</span>
+                <StarRating rating={localizedProduct.seller.rating} reviewCount={localizedProduct.seller.reviewCount} />
+            </div>
+          </div>
           <p className="text-lg text-muted-foreground">{localizedProduct.description}</p>
           <AddToCartButton product={localizedProduct} />
         </div>
