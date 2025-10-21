@@ -56,7 +56,7 @@ export function SellTab() {
       </CardHeader>
       <CardContent>
         {isLoading && (
-           <div className="grid gap-4 md:grid-cols-2">
+           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Skeleton className="h-96 w-full" />
             <Skeleton className="h-96 w-full" />
            </div>
@@ -76,7 +76,7 @@ export function SellTab() {
                 <ProductForm onSubmit={handleAddProduct} onCancel={() => setIsDialogOpen(false)} />
               </DialogContent>
             </Dialog>
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {products.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}

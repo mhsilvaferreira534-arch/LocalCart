@@ -65,12 +65,12 @@ function AccountPage() {
 
   return (
     <div className="container mx-auto max-w-4xl px-4 py-8">
-       <div className="flex items-center space-x-4 mb-8">
+       <div className="flex flex-col md:flex-row items-start md:items-center space-y-4 md:space-y-0 md:space-x-4 mb-8">
           <Avatar className="h-24 w-24">
             <AvatarImage src="https://i.ibb.co/fz7hr1KN/Foto-Perfil.jpg" alt="User profile picture" />
             <AvatarFallback>{getInitials(userAccount?.firstName, userAccount?.lastName)}</AvatarFallback>
           </Avatar>
-          <div>
+          <div className="w-full">
             <h1 className="text-3xl font-bold tracking-tight md:text-4xl font-headline">
               {userAccount ? `${userAccount.firstName} ${userAccount.lastName}`: t('account.title')}
             </h1>
@@ -78,8 +78,8 @@ function AccountPage() {
           </div>
         </div>
 
-      <Tabs defaultValue="profile">
-        <TabsList className="grid w-full grid-cols-3 md:grid-cols-6 mb-8">
+      <Tabs defaultValue="profile" className="w-full">
+        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 md:grid-cols-6 mb-8 h-auto">
           <TabsTrigger value="profile">{t('account.profile.title')}</TabsTrigger>
           <TabsTrigger value="orders">{t('header.orders')}</TabsTrigger>
           <TabsTrigger value="sell">{t('account.sell.title')}</TabsTrigger>

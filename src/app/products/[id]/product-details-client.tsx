@@ -25,8 +25,8 @@ export function ProductDetailsClient({ product, image }: ProductDetailsClientPro
   };
 
   return (
-    <div className="container mx-auto px-4 py-12">
-      <div className="grid md:grid-cols-2 gap-12 items-start">
+    <div className="container mx-auto px-4 py-8 md:py-12">
+      <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-start">
         <div className="flex flex-col gap-4">
           <div className="aspect-square relative w-full overflow-hidden rounded-xl shadow-lg">
             {image && (
@@ -43,21 +43,21 @@ export function ProductDetailsClient({ product, image }: ProductDetailsClientPro
           </div>
         </div>
         <div className="space-y-6">
-          <h1 className="text-4xl font-bold tracking-tight font-headline">{localizedProduct.name}</h1>
+          <h1 className="text-3xl md:text-4xl font-bold tracking-tight font-headline">{localizedProduct.name}</h1>
           <p className="text-3xl font-semibold text-primary">${localizedProduct.price.toFixed(2)}</p>
           <p className="text-lg text-muted-foreground">{localizedProduct.description}</p>
           <AddToCartButton product={localizedProduct} />
         </div>
       </div>
 
-      <div className="mt-16">
-        <Tabs defaultValue="description">
+      <div className="mt-12 md:mt-16">
+        <Tabs defaultValue="description" className="w-full">
           <TabsList className="grid w-full max-w-md grid-cols-2">
             <TabsTrigger value="description">{t('product.description_tab')}</TabsTrigger>
             <TabsTrigger value="reviews">{t('product.reviews_tab')}</TabsTrigger>
           </TabsList>
           <TabsContent value="description" className="mt-6">
-            <div className="prose max-w-none text-foreground/90">
+            <div className="prose max-w-none text-foreground/90 dark:prose-invert">
               <p>{localizedProduct.longDescription}</p>
             </div>
           </TabsContent>

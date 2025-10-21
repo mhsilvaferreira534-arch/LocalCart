@@ -80,7 +80,7 @@ export function AddressForm({ onSubmit, onCancel, initialData }: AddressFormProp
             </FormItem>
           )}
         />
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <FormField
             control={form.control}
             name="city"
@@ -108,7 +108,7 @@ export function AddressForm({ onSubmit, onCancel, initialData }: AddressFormProp
             )}
           />
         </div>
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <FormField
             control={form.control}
             name="zipCode"

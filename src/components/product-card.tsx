@@ -59,7 +59,7 @@ export function ProductCard({ product }: ProductCardProps) {
   };
 
   return (
-    <Card className="flex h-full flex-col overflow-hidden rounded-lg shadow-md transition-shadow hover:shadow-xl">
+    <Card className="flex h-full flex-col overflow-hidden rounded-lg shadow-md transition-shadow hover:shadow-xl group">
       <Link href={`/products/${product.id}`} className="flex h-full flex-col">
         <CardHeader className="p-0">
           {image && (
@@ -69,15 +69,15 @@ export function ProductCard({ product }: ProductCardProps) {
                 alt={product.name}
                 fill
                 className="object-cover transition-transform duration-300 group-hover:scale-105"
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 data-ai-hint={image.imageHint}
                 />
             </div>
           )}
         </CardHeader>
         <CardContent className="flex-grow p-4">
-          <CardTitle className="text-lg font-medium font-headline">{product.name}</CardTitle>
-          <p className="mt-2 text-sm text-muted-foreground">{product.description}</p>
+          <CardTitle className="text-lg font-medium font-headline line-clamp-1">{product.name}</CardTitle>
+          <p className="mt-2 text-sm text-muted-foreground line-clamp-2">{product.description}</p>
         </CardContent>
         <CardFooter className="flex flex-col items-start gap-2 p-4 pt-0">
             <div className="space-y-1">
