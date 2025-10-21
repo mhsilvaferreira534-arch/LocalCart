@@ -105,12 +105,12 @@ export function Header() {
               <Button variant="outline">{t('header.login')}</Button>
             </Link>
           )}
-          {mounted && !isUserLoading && user && userAccount && (
+          {mounted && !isUserLoading && user && (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" className="relative h-8 w-8 rounded-full">
                   <Avatar className="h-8 w-8">
-                     <AvatarImage src="https://i.ibb.co/fz7hr1KN/Foto-Perfil.jpg" alt="User profile picture" />
+                     <AvatarImage src={user.photoURL || "https://i.ibb.co/fz7hr1KN/Foto-Perfil.jpg"} alt="User profile picture" />
                     <AvatarFallback>{getInitials(userAccount?.firstName, userAccount?.lastName)}</AvatarFallback>
                   </Avatar>
                 </Button>
@@ -118,7 +118,7 @@ export function Header() {
               <DropdownMenuContent className="w-56" align="end" forceMount>
                 <DropdownMenuLabel className="font-normal">
                   <div className="flex flex-col space-y-1">
-                    <p className="text-sm font-medium leading-none">{userAccount.firstName} {userAccount.lastName}</p>
+                    <p className="text-sm font-medium leading-none">{userAccount?.firstName} {userAccount?.lastName}</p>
                     <p className="text-xs leading-none text-muted-foreground">
                       {user.email}
                     </p>

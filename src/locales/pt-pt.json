@@ -155,7 +155,7 @@
         "language_desc": "Escolha o seu idioma de preferência para a aplicação.",
         "language": "Idioma",
         "select_language": "Selecione o idioma",
-        "save_button": "Implementar",
+        "save_button": "Guardar",
         "saved_title": "Definições Guardadas",
         "saved_desc": "As suas novas definições foram aplicadas.",
         "primary_color": "Cor Primária",
@@ -207,7 +207,9 @@
             "title": "Falha no Registo",
             "email_in_use": "Este e-mail já está a ser utilizado por outra conta.",
             "weak_password": "A palavra-passe é demasiado fraca. Por favor, utilize pelo menos 6 caracteres.",
-            "default": "Falha no registo. Por favor, tente novamente."
+            "default": "Falha no registo. Por favor, tente novamente.",
+            "firstName_required": "O nome próprio é obrigatório.",
+            "lastName_required": "O apelido é obrigatório."
         }
     },
     "account": {
@@ -220,7 +222,13 @@
         "registrationDate": "Data de Registo",
         "logout": "Terminar Sessão",
         "profile": {
-            "title": "Perfil"
+            "title": "Perfil",
+            "change_avatar_url": "Mudar URL da Foto de Perfil",
+            "avatar_url_placeholder": "https://exemplo.com/nova-imagem.jpg",
+            "avatar_update_success_title": "Avatar Atualizado",
+            "avatar_update_success_desc": "A sua foto de perfil foi atualizada com sucesso.",
+            "avatar_update_error_title": "Falha na Atualização do Avatar",
+            "avatar_update_error_desc": "Ocorreu um erro ao atualizar a sua foto de perfil."
         },
         "received_orders": {
             "title": "Encomendas Recebidas",
@@ -275,7 +283,25 @@
             "title": "Segurança",
             "description": "Gira as suas definições de segurança.",
             "empty_title": "Brevemente",
-            "empty_desc": "Funcionalidades de segurança avançadas estarão disponíveis aqui."
+            "empty_desc": "Funcionalidades de segurança avançadas estarão disponíveis aqui.",
+            "update_name_title": "Atualizar Nome",
+            "update_name_desc": "Altere o seu nome e apelido.",
+            "name_update_success": "Nome atualizado com sucesso.",
+            "update_email_title": "Atualizar E-mail",
+            "update_email_desc": "Altere o endereço de e-mail associado à sua conta.",
+            "new_email_label": "Novo E-mail",
+            "email_update_success": "E-mail atualizado com sucesso.",
+            "update_password_title": "Atualizar Palavra-passe",
+            "update_password_desc": "Altere a palavra-passe da sua conta.",
+            "current_password_label": "Palavra-passe Atual",
+            "new_password_label": "Nova Palavra-passe",
+            "password_update_success": "Palavra-passe atualizada com sucesso.",
+            "errors": {
+                "update_failed": "Falha na Atualização",
+                "invalid_email": "Por favor, introduza um e-mail válido.",
+                "password_required": "A palavra-passe é necessária para confirmar as alterações.",
+                "new_password_length": "A nova palavra-passe deve ter pelo menos 6 caracteres."
+            }
         },
         "notifications": {
             "title": "Notificações",

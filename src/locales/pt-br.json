@@ -155,7 +155,7 @@
         "language_desc": "Escolha o seu idioma de preferência para a aplicação.",
         "language": "Idioma",
         "select_language": "Selecione o idioma",
-        "save_button": "Implementar",
+        "save_button": "Salvar",
         "saved_title": "Configurações Salvas",
         "saved_desc": "Suas novas configurações foram aplicadas.",
         "primary_color": "Cor Primária",
@@ -207,7 +207,9 @@
             "title": "Falha no Cadastro",
             "email_in_use": "Este e-mail já está em uso por outra conta.",
             "weak_password": "A senha é muito fraca. Por favor, use pelo menos 6 caracteres.",
-            "default": "Falha no cadastro. Por favor, tente novamente."
+            "default": "Falha no cadastro. Por favor, tente novamente.",
+            "firstName_required": "O nome é obrigatório.",
+            "lastName_required": "O sobrenome é obrigatório."
         }
     },
     "account": {
@@ -220,7 +222,13 @@
         "registrationDate": "Data de Cadastro",
         "logout": "Sair",
         "profile": {
-            "title": "Perfil"
+            "title": "Perfil",
+            "change_avatar_url": "Mudar URL da Foto de Perfil",
+            "avatar_url_placeholder": "https://exemplo.com/nova-imagem.jpg",
+            "avatar_update_success_title": "Avatar Atualizado",
+            "avatar_update_success_desc": "Sua foto de perfil foi atualizada com sucesso.",
+            "avatar_update_error_title": "Falha na Atualização do Avatar",
+            "avatar_update_error_desc": "Ocorreu um erro ao atualizar sua foto de perfil."
         },
         "received_orders": {
             "title": "Pedidos Recebidos",
@@ -275,7 +283,25 @@
             "title": "Segurança",
             "description": "Gerencie suas configurações de segurança.",
             "empty_title": "Em Breve",
-            "empty_desc": "Recursos avançados de segurança estarão disponíveis aqui."
+            "empty_desc": "Recursos avançados de segurança estarão disponíveis aqui.",
+            "update_name_title": "Atualizar Nome",
+            "update_name_desc": "Altere seu nome e sobrenome.",
+            "name_update_success": "Nome atualizado com sucesso.",
+            "update_email_title": "Atualizar E-mail",
+            "update_email_desc": "Altere o endereço de e-mail associado à sua conta.",
+            "new_email_label": "Novo E-mail",
+            "email_update_success": "E-mail atualizado com sucesso.",
+            "update_password_title": "Atualizar Senha",
+            "update_password_desc": "Altere a senha da sua conta.",
+            "current_password_label": "Senha Atual",
+            "new_password_label": "Nova Senha",
+            "password_update_success": "Senha atualizada com sucesso.",
+            "errors": {
+                "update_failed": "Falha na Atualização",
+                "invalid_email": "Por favor, insira um e-mail válido.",
+                "password_required": "A senha é necessária para confirmar as alterações.",
+                "new_password_length": "A nova senha deve ter pelo menos 6 caracteres."
+            }
         },
         "notifications": {
             "title": "Notificações",

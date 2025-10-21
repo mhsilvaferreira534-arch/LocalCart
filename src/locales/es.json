@@ -155,7 +155,7 @@
         "language_desc": "Elige tu idioma preferido para la aplicación.",
         "language": "Idioma",
         "select_language": "Seleccionar idioma",
-        "save_button": "Implementar",
+        "save_button": "Guardar",
         "saved_title": "Configuración Guardada",
         "saved_desc": "Tus nuevas configuraciones han sido aplicadas.",
         "primary_color": "Color Primario",
@@ -207,7 +207,9 @@
             "title": "Fallo en el registro",
             "email_in_use": "Este correo electrónico ya está en uso por otra cuenta.",
             "weak_password": "La contraseña es demasiado débil. Por favor, utiliza al menos 6 caracteres.",
-            "default": "Fallo en el registro. Por favor, inténtalo de nuevo."
+            "default": "Fallo en el registro. Por favor, inténtalo de nuevo.",
+            "firstName_required": "El nombre es obligatorio.",
+            "lastName_required": "El apellido es obligatorio."
         }
     },
     "account": {
@@ -220,7 +222,13 @@
         "registrationDate": "Fecha de registro",
         "logout": "Cerrar sesión",
         "profile": {
-            "title": "Perfil"
+            "title": "Perfil",
+            "change_avatar_url": "Cambiar URL de la foto de perfil",
+            "avatar_url_placeholder": "https://ejemplo.com/nueva-imagen.jpg",
+            "avatar_update_success_title": "Avatar actualizado",
+            "avatar_update_success_desc": "Tu foto de perfil se ha actualizado correctamente.",
+            "avatar_update_error_title": "Error al actualizar el avatar",
+            "avatar_update_error_desc": "Hubo un error al actualizar tu foto de perfil."
         },
         "received_orders": {
             "title": "Pedidos Recibidos",
@@ -275,7 +283,25 @@
             "title": "Seguridad",
             "description": "Gestiona tu configuración de seguridad.",
             "empty_title": "Próximamente",
-            "empty_desc": "Las funciones de seguridad avanzadas estarán disponibles aquí."
+            "empty_desc": "Las funciones de seguridad avanzadas estarán disponibles aquí.",
+            "update_name_title": "Actualizar nombre",
+            "update_name_desc": "Cambia tu nombre y apellido.",
+            "name_update_success": "Nombre actualizado correctamente.",
+            "update_email_title": "Actualizar correo electrónico",
+            "update_email_desc": "Cambia la dirección de correo electrónico asociada a tu cuenta.",
+            "new_email_label": "Nuevo correo electrónico",
+            "email_update_success": "Correo electrónico actualizado correctamente.",
+            "update_password_title": "Actualizar contraseña",
+            "update_password_desc": "Cambia la contraseña de tu cuenta.",
+            "current_password_label": "Contraseña actual",
+            "new_password_label": "Nueva contraseña",
+            "password_update_success": "Contraseña actualizada correctamente.",
+            "errors": {
+                "update_failed": "Error al actualizar",
+                "invalid_email": "Por favor, introduce un correo electrónico válido.",
+                "password_required": "Se requiere la contraseña para confirmar los cambios.",
+                "new_password_length": "La nueva contraseña debe tener al menos 6 caracteres."
+            }
         },
         "notifications": {
             "title": "Notificaciones",

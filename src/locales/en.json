@@ -155,7 +155,7 @@
         "language_desc": "Choose your preferred language for the application.",
         "language": "Language",
         "select_language": "Select language",
-        "save_button": "Implement",
+        "save_button": "Save",
         "saved_title": "Settings Saved",
         "saved_desc": "Your new settings have been applied.",
         "primary_color": "Primary Color",
@@ -207,7 +207,9 @@
             "title": "Sign Up Failed",
             "email_in_use": "This email is already in use by another account.",
             "weak_password": "The password is too weak. Please use at least 6 characters.",
-            "default": "Sign up failed. Please try again."
+            "default": "Sign up failed. Please try again.",
+            "firstName_required": "First name is required.",
+            "lastName_required": "Last name is required."
         }
     },
     "account": {
@@ -220,7 +222,13 @@
         "registrationDate": "Registration Date",
         "logout": "Logout",
         "profile": {
-            "title": "Profile"
+            "title": "Profile",
+            "change_avatar_url": "Change Profile Picture URL",
+            "avatar_url_placeholder": "https://example.com/new-image.jpg",
+            "avatar_update_success_title": "Avatar Updated",
+            "avatar_update_success_desc": "Your profile picture has been successfully updated.",
+            "avatar_update_error_title": "Avatar Update Failed",
+            "avatar_update_error_desc": "There was an error updating your profile picture."
         },
         "received_orders": {
             "title": "Received Orders",
@@ -275,7 +283,25 @@
             "title": "Security",
             "description": "Manage your security settings.",
             "empty_title": "Coming Soon",
-            "empty_desc": "Advanced security features will be available here."
+            "empty_desc": "Advanced security features will be available here.",
+            "update_name_title": "Update Name",
+            "update_name_desc": "Change your first and last name.",
+            "name_update_success": "Name updated successfully.",
+            "update_email_title": "Update Email",
+            "update_email_desc": "Change the email address associated with your account.",
+            "new_email_label": "New Email",
+            "email_update_success": "Email updated successfully.",
+            "update_password_title": "Update Password",
+            "update_password_desc": "Change your account password.",
+            "current_password_label": "Current Password",
+            "new_password_label": "New Password",
+            "password_update_success": "Password updated successfully.",
+            "errors": {
+                "update_failed": "Update Failed",
+                "invalid_email": "Please enter a valid email.",
+                "password_required": "Password is required to confirm changes.",
+                "new_password_length": "New password must be at least 6 characters."
+            }
         },
         "notifications": {
             "title": "Notifications",
