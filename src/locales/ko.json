@@ -83,7 +83,10 @@
         "added_to_cart_title": "장바구니에 추가됨",
         "added_to_cart_desc": "{name}이(가) 장바구니에 담겼습니다.",
         "description_tab": "설명",
-        "reviews_tab": "리뷰"
+        "reviews_tab": "리뷰",
+        "out_of_stock": "품절",
+        "out_of_stock_title": "상품 없음",
+        "out_of_stock_desc": "{name}은(는) 현재 품절입니다."
     },
     "cart": {
         "title": "장바구니",
@@ -162,7 +165,12 @@
         "no_account": "계정이 없으신가요?",
         "signup_link": "가입하기",
         "toast_title": "로그인 시도 중",
-        "toast_description": "로그인하는 동안 잠시 기다려 주세요."
+        "toast_description": "로그인하는 동안 잠시 기다려 주세요.",
+        "errors": {
+            "title": "로그인 실패",
+            "invalid_credentials": "잘못된 자격 증명입니다. 이메일과 비밀번호를 확인하십시오.",
+            "default": "예상치 못한 오류가 발생했습니다. 다시 시도하십시오."
+        }
     },
     "signup": {
         "title": "계정 만들기",
@@ -177,7 +185,13 @@
         "has_account": "이미 계정이 있으신가요?",
         "login_link": "로그인",
         "toast_title": "계정 생성 중",
-        "toast_description": "계정을 만드는 동안 잠시 기다려 주세요."
+        "toast_description": "계정을 만드는 동안 잠시 기다려 주세요.",
+        "errors": {
+            "title": "가입 실패",
+            "email_in_use": "이 이메일은 다른 계정에서 이미 사용 중입니다.",
+            "weak_password": "비밀번호가 너무 약합니다. 최소 6자 이상 사용하십시오.",
+            "default": "가입에 실패했습니다. 다시 시도하십시오."
+        }
     },
     "account": {
         "title": "내 계정",
@@ -190,6 +204,14 @@
         "logout": "로그아웃",
         "profile": {
             "title": "프로필"
+        },
+        "received_orders": {
+            "title": "받은 주문",
+            "description": "제품에 대한 주문 보기 및 관리.",
+            "empty_title": "아직 받은 주문 없음",
+            "empty_desc": "고객이 제품을 구매하면 여기에 표시됩니다.",
+            "order_from": "{name}의 주문",
+            "buyer": "구매자"
         },
         "addresses": {
             "title": "주소",
@@ -243,7 +265,33 @@
             "description": "판매 중인 제품을 관리합니다.",
             "empty_title": "판매할 제품 없음",
             "empty_desc": "판매를 시작하려면 새 제품을 추가하세요.",
-            "add_button": "제품 추가"
+            "add_button": "제품 추가",
+            "add_title": "새 제품 추가",
+            "form": {
+                "name": "제품명",
+                "name_placeholder": "예: 빈티지 가죽 재킷",
+                "description": "간단한 설명",
+                "description_placeholder": "예: 세련되고 내구성 있는 재킷",
+                "longDescription": "전체 설명",
+                "longDescription_placeholder": "제품에 대해 자세히 설명하세요...",
+                "price": "가격",
+                "category": "카테고리",
+                "select_category": "카테고리 선택",
+                "category_other": "기타",
+                "imageUrlId": "이미지 URL",
+                "imageUrlId_placeholder": "https://example.com/image.jpg",
+                "save": "제품 저장",
+                "stock": "재고 수량"
+            },
+            "errors": {
+                "name_required": "제품명은 필수입니다.",
+                "description_required": "간단한 설명은 필수입니다.",
+                "longDescription_required": "전체 설명은 필수입니다.",
+                "price_required": "가격은 0보다 커야 합니다.",
+                "category_required": "카테고리를 선택하세요.",
+                "imageUrlId_required": "이미지 URL은 필수입니다.",
+                "stock_required": "재고 수량은 필수이며 음수일 수 없습니다."
+            }
         }
     }
 }

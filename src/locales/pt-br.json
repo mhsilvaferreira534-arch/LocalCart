@@ -83,7 +83,10 @@
         "added_to_cart_title": "Adicionado ao carrinho",
         "added_to_cart_desc": "{name} está agora no seu carrinho.",
         "description_tab": "Descrição",
-        "reviews_tab": "Avaliações"
+        "reviews_tab": "Avaliações",
+        "out_of_stock": "Esgotado",
+        "out_of_stock_title": "Produto Indisponível",
+        "out_of_stock_desc": "{name} está esgotado no momento."
     },
     "cart": {
         "title": "Carrinho",
@@ -162,7 +165,12 @@
         "no_account": "Não tem uma conta?",
         "signup_link": "Cadastre-se",
         "toast_title": "Tentando fazer login",
-        "toast_description": "Por favor, aguarde enquanto fazemos seu login."
+        "toast_description": "Por favor, aguarde enquanto fazemos seu login.",
+        "errors": {
+            "title": "Falha no Login",
+            "invalid_credentials": "Credenciais inválidas. Por favor, verifique seu e-mail e senha.",
+            "default": "Ocorreu um erro inesperado. Por favor, tente novamente."
+        }
     },
     "signup": {
         "title": "Crie uma Conta",
@@ -177,7 +185,13 @@
         "has_account": "Já tem uma conta?",
         "login_link": "Login",
         "toast_title": "Criando Conta",
-        "toast_description": "Por favor, aguarde enquanto criamos sua conta."
+        "toast_description": "Por favor, aguarde enquanto criamos sua conta.",
+        "errors": {
+            "title": "Falha no Cadastro",
+            "email_in_use": "Este e-mail já está em uso por outra conta.",
+            "weak_password": "A senha é muito fraca. Por favor, use pelo menos 6 caracteres.",
+            "default": "Falha no cadastro. Por favor, tente novamente."
+        }
     },
     "account": {
         "title": "Minha Conta",
@@ -190,6 +204,14 @@
         "logout": "Sair",
         "profile": {
             "title": "Perfil"
+        },
+        "received_orders": {
+            "title": "Pedidos Recebidos",
+            "description": "Veja e gerencie os pedidos dos seus produtos.",
+            "empty_title": "Nenhum pedido recebido ainda",
+            "empty_desc": "Quando um cliente comprar seu produto, ele aparecerá aqui.",
+            "order_from": "Pedido de {name}",
+            "buyer": "Comprador"
         },
         "addresses": {
             "title": "Endereços",
@@ -258,7 +280,8 @@
                 "category_other": "Outro",
                 "imageUrlId": "URL da Imagem",
                 "imageUrlId_placeholder": "https://exemplo.com/imagem.jpg",
-                "save": "Salvar Produto"
+                "save": "Salvar Produto",
+                "stock": "Quantidade em Estoque"
             },
             "errors": {
                 "name_required": "O nome do produto é obrigatório.",
@@ -266,7 +289,8 @@
                 "longDescription_required": "A descrição completa é obrigatória.",
                 "price_required": "O preço deve ser maior que 0.",
                 "category_required": "Por favor, selecione uma categoria.",
-                "imageUrlId_required": "A URL da imagem é obrigatória."
+                "imageUrlId_required": "A URL da imagem é obrigatória.",
+                "stock_required": "A quantidade em estoque é obrigatória e não pode ser negativa."
             }
         }
     }

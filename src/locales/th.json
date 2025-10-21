@@ -83,7 +83,10 @@
         "added_to_cart_title": "เพิ่มลงในรถเข็นแล้ว",
         "added_to_cart_desc": "{name} อยู่ในรถเข็นของคุณแล้ว",
         "description_tab": "รายละเอียด",
-        "reviews_tab": "รีวิว"
+        "reviews_tab": "รีวิว",
+        "out_of_stock": "สินค้าหมด",
+        "out_of_stock_title": "สินค้าหมด",
+        "out_of_stock_desc": "{name} สินค้าหมดชั่วคราว"
     },
     "cart": {
         "title": "รถเข็น",
@@ -162,7 +165,12 @@
         "no_account": "ยังไม่มีบัญชี?",
         "signup_link": "สมัครสมาชิก",
         "toast_title": "กำลังพยายามเข้าสู่ระบบ",
-        "toast_description": "โปรดรอในขณะที่เรากำลังเข้าสู่ระบบให้คุณ"
+        "toast_description": "โปรดรอในขณะที่เรากำลังเข้าสู่ระบบให้คุณ",
+        "errors": {
+            "title": "การเข้าสู่ระบบล้มเหลว",
+            "invalid_credentials": "ข้อมูลประจำตัวไม่ถูกต้อง โปรดตรวจสอบอีเมลและรหัสผ่านของคุณ",
+            "default": "เกิดข้อผิดพลาดที่ไม่คาดคิด โปรดลองอีกครั้ง"
+        }
     },
     "signup": {
         "title": "สร้างบัญชี",
@@ -177,7 +185,13 @@
         "has_account": "มีบัญชีอยู่แล้ว?",
         "login_link": "เข้าสู่ระบบ",
         "toast_title": "กำลังสร้างบัญชี",
-        "toast_description": "โปรดรอในขณะที่เรากำลังสร้างบัญชีของคุณ"
+        "toast_description": "โปรดรอในขณะที่เรากำลังสร้างบัญชีของคุณ",
+        "errors": {
+            "title": "การสมัครสมาชิกล้มเหลว",
+            "email_in_use": "อีเมลนี้ถูกใช้โดยบัญชีอื่นแล้ว",
+            "weak_password": "รหัสผ่านอ่อนแอเกินไป โปรดใช้อย่างน้อย 6 ตัวอักษร",
+            "default": "การสมัครสมาชิกล้มเหลว โปรดลองอีกครั้ง"
+        }
     },
     "account": {
         "title": "บัญชีของฉัน",
@@ -190,6 +204,14 @@
         "logout": "ออกจากระบบ",
         "profile": {
             "title": "โปรไฟล์"
+        },
+        "received_orders": {
+            "title": "คำสั่งซื้อที่ได้รับ",
+            "description": "ดูและจัดการคำสั่งซื้อสำหรับสินค้าของคุณ",
+            "empty_title": "ยังไม่ได้รับคำสั่งซื้อ",
+            "empty_desc": "เมื่อลูกค้าซื้อสินค้าของคุณ สินค้าจะปรากฏที่นี่",
+            "order_from": "คำสั่งซื้อจาก {name}",
+            "buyer": "ผู้ซื้อ"
         },
         "addresses": {
             "title": "ที่อยู่",
@@ -243,7 +265,33 @@
             "description": "จัดการสินค้าที่คุณกำลังขาย",
             "empty_title": "ไม่มีสินค้าสำหรับขาย",
             "empty_desc": "เพิ่มสินค้าใหม่เพื่อเริ่มขาย",
-            "add_button": "เพิ่มสินค้า"
+            "add_button": "เพิ่มสินค้า",
+            "add_title": "เพิ่มสินค้าใหม่",
+            "form": {
+                "name": "ชื่อสินค้า",
+                "name_placeholder": "เช่น แจ็คเก็ตหนังวินเทจ",
+                "description": "คำอธิบายสั้นๆ",
+                "description_placeholder": "เช่น แจ็คเก็ตที่ทันสมัยและทนทาน",
+                "longDescription": "คำอธิบายเต็ม",
+                "longDescription_placeholder": "อธิบายสินค้าของคุณโดยละเอียด...",
+                "price": "ราคา",
+                "category": "หมวดหมู่",
+                "select_category": "เลือกหมวดหมู่",
+                "category_other": "อื่นๆ",
+                "imageUrlId": "URL รูปภาพ",
+                "imageUrlId_placeholder": "https://example.com/image.jpg",
+                "save": "บันทึกสินค้า",
+                "stock": "จำนวนสต็อก"
+            },
+            "errors": {
+                "name_required": "ชื่อสินค้าเป็นสิ่งจำเป็น",
+                "description_required": "คำอธิบายสั้นๆ เป็นสิ่งจำเป็น",
+                "longDescription_required": "คำอธิบายเต็มเป็นสิ่งจำเป็น",
+                "price_required": "ราคาต้องมากกว่า 0",
+                "category_required": "กรุณาเลือกหมวดหมู่",
+                "imageUrlId_required": "URL รูปภาพเป็นสิ่งจำเป็น",
+                "stock_required": "จำนวนสต็อกเป็นสิ่งจำเป็นและไม่สามารถเป็นค่าลบได้"
+            }
         }
     }
 }

@@ -58,23 +58,22 @@ export default function LoginPage() {
       });
     } catch (error) {
       console.error("Login failed:", error);
-      let errorMessage = 'An unexpected error occurred.';
+      let errorMessage = t('login.errors.default');
       if (error instanceof FirebaseError) {
         switch (error.code) {
           case 'auth/invalid-credential':
-            errorMessage = 'Invalid credentials. Please check your email and password.';
-            break;
           case 'auth/user-not-found':
-            errorMessage = 'No account found with this email.';
+          case 'auth/wrong-password':
+            errorMessage = t('login.errors.invalid_credentials');
             break;
           default:
-            errorMessage = 'Login failed. Please try again.';
+            errorMessage = t('login.errors.default');
             break;
         }
       }
       toast({
         variant: 'destructive',
-        title: 'Login Failed',
+        title: t('login.errors.title'),
         description: errorMessage,
       });
     }

@@ -83,7 +83,10 @@
         "added_to_cart_title": "カートに追加しました",
         "added_to_cart_desc": "{name}がカートに入りました。",
         "description_tab": "説明",
-        "reviews_tab": "レビュー"
+        "reviews_tab": "レビュー",
+        "out_of_stock": "在庫切れ",
+        "out_of_stock_title": "商品がありません",
+        "out_of_stock_desc": "{name}は現在在庫切れです。"
     },
     "cart": {
         "title": "カート",
@@ -162,7 +165,12 @@
         "no_account": "アカウントをお持ちではありませんか？",
         "signup_link": "サインアップ",
         "toast_title": "ログイン試行中",
-        "toast_description": "ログイン中です。しばらくお待ちください。"
+        "toast_description": "ログイン中です。しばらくお待ちください。",
+        "errors": {
+            "title": "ログインに失敗しました",
+            "invalid_credentials": "資格情報が無効です。メールアドレスとパスワードを確認してください。",
+            "default": "予期しないエラーが発生しました。もう一度お試しください。"
+        }
     },
     "signup": {
         "title": "アカウントを作成",
@@ -177,7 +185,13 @@
         "has_account": "すでにアカウントをお持ちですか？",
         "login_link": "ログイン",
         "toast_title": "アカウント作成中",
-        "toast_description": "アカウントを作成中です。しばらくお待ちください。"
+        "toast_description": "アカウントを作成中です。しばらくお待ちください。",
+        "errors": {
+            "title": "サインアップに失敗しました",
+            "email_in_use": "このメールアドレスは別のアカウントですでに使用されています。",
+            "weak_password": "パスワードが弱すぎます。6文字以上使用してください。",
+            "default": "サインアップに失敗しました。もう一度お試しください。"
+        }
     },
     "account": {
         "title": "マイアカウント",
@@ -190,6 +204,14 @@
         "logout": "ログアウト",
         "profile": {
             "title": "プロフィール"
+        },
+        "received_orders": {
+            "title": "受け取った注文",
+            "description": "商品の注文を表示および管理します。",
+            "empty_title": "まだ受け取った注文はありません",
+            "empty_desc": "顧客が商品を購入すると、ここに表示されます。",
+            "order_from": "{name}からの注文",
+            "buyer": "購入者"
         },
         "addresses": {
             "title": "住所",
@@ -243,7 +265,33 @@
             "description": "販売中の商品を管理します。",
             "empty_title": "販売中の商品はありません",
             "empty_desc": "新しい商品を追加して販売を開始します。",
-            "add_button": "商品を追加"
+            "add_button": "商品を追加",
+            "add_title": "新商品を追加",
+            "form": {
+                "name": "商品名",
+                "name_placeholder": "例：ヴィンテージレザージャケット",
+                "description": "簡単な説明",
+                "description_placeholder": "例：スタイリッシュで耐久性のあるジャケット",
+                "longDescription": "完全な説明",
+                "longDescription_placeholder": "商品を詳しく説明してください...",
+                "price": "価格",
+                "category": "カテゴリー",
+                "select_category": "カテゴリーを選択",
+                "category_other": "その他",
+                "imageUrlId": "画像URL",
+                "imageUrlId_placeholder": "https://example.com/image.jpg",
+                "save": "商品を保存",
+                "stock": "在庫数量"
+            },
+            "errors": {
+                "name_required": "商品名は必須です。",
+                "description_required": "簡単な説明は必須です。",
+                "longDescription_required": "完全な説明は必須です。",
+                "price_required": "価格は0より大きくなければなりません。",
+                "category_required": "カテゴリーを選択してください。",
+                "imageUrlId_required": "画像URLは必須です。",
+                "stock_required": "在庫数量は必須であり、負の値にすることはできません。"
+            }
         }
     }
 }

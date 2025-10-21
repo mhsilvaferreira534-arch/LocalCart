@@ -82,23 +82,23 @@ export default function SignUpPage() {
       });
     } catch (error) {
       console.error("Sign up failed:", error);
-      let errorMessage = 'An unexpected error occurred.';
+      let errorMessage = t('signup.errors.default');
       if (error instanceof FirebaseError) {
         switch (error.code) {
           case 'auth/email-already-in-use':
-            errorMessage = 'This email is already in use by another account.';
+            errorMessage = t('signup.errors.email_in_use');
             break;
           case 'auth/weak-password':
-            errorMessage = 'The password is too weak. Please use at least 6 characters.';
+            errorMessage = t('signup.errors.weak_password');
             break;
           default:
-            errorMessage = 'Sign up failed. Please try again.';
+            errorMessage = t('signup.errors.default');
             break;
         }
       }
       toast({
         variant: 'destructive',
-        title: 'Sign Up Failed',
+        title: t('signup.errors.title'),
         description: errorMessage,
       });
     }

@@ -83,7 +83,10 @@
         "added_to_cart_title": "Zum Warenkorb hinzugefügt",
         "added_to_cart_desc": "{name} ist jetzt in Ihrem Warenkorb.",
         "description_tab": "Beschreibung",
-        "reviews_tab": "Bewertungen"
+        "reviews_tab": "Bewertungen",
+        "out_of_stock": "Ausverkauft",
+        "out_of_stock_title": "Produkt nicht verfügbar",
+        "out_of_stock_desc": "{name} ist derzeit ausverkauft."
     },
     "cart": {
         "title": "Warenkorb",
@@ -162,7 +165,12 @@
         "no_account": "Sie haben noch kein Konto?",
         "signup_link": "Registrieren",
         "toast_title": "Anmeldeversuch",
-        "toast_description": "Bitte warten Sie, während wir Sie anmelden."
+        "toast_description": "Bitte warten Sie, während wir Sie anmelden.",
+        "errors": {
+            "title": "Anmeldung fehlgeschlagen",
+            "invalid_credentials": "Ungültige Anmeldeinformationen. Bitte überprüfen Sie Ihre E-Mail-Adresse und Ihr Passwort.",
+            "default": "Ein unerwarteter Fehler ist aufgetreten. Bitte versuchen Sie es erneut."
+        }
     },
     "signup": {
         "title": "Ein Konto erstellen",
@@ -177,7 +185,13 @@
         "has_account": "Sie haben bereits ein Konto?",
         "login_link": "Anmelden",
         "toast_title": "Konto wird erstellt",
-        "toast_description": "Bitte warten Sie, während wir Ihr Konto erstellen."
+        "toast_description": "Bitte warten Sie, während wir Ihr Konto erstellen.",
+        "errors": {
+            "title": "Registrierung fehlgeschlagen",
+            "email_in_use": "Diese E-Mail wird bereits von einem anderen Konto verwendet.",
+            "weak_password": "Das Passwort ist zu schwach. Bitte verwenden Sie mindestens 6 Zeichen.",
+            "default": "Registrierung fehlgeschlagen. Bitte versuchen Sie es erneut."
+        }
     },
     "account": {
         "title": "Mein Konto",
@@ -190,6 +204,14 @@
         "logout": "Abmelden",
         "profile": {
             "title": "Profil"
+        },
+        "received_orders": {
+            "title": "Erhaltene Bestellungen",
+            "description": "Anzeigen und Verwalten von Bestellungen für Ihre Produkte.",
+            "empty_title": "Noch keine Bestellungen erhalten",
+            "empty_desc": "Wenn ein Kunde Ihr Produkt kauft, wird es hier angezeigt.",
+            "order_from": "Bestellung von {name}",
+            "buyer": "Käufer"
         },
         "addresses": {
             "title": "Adressen",
@@ -243,7 +265,33 @@
             "description": "Verwalten Sie die Produkte, die Sie verkaufen.",
             "empty_title": "Keine Produkte zum Verkauf",
             "empty_desc": "Fügen Sie ein neues Produkt hinzu, um mit dem Verkaufen zu beginnen.",
-            "add_button": "Produkt hinzufügen"
+            "add_button": "Produkt hinzufügen",
+            "add_title": "Ein neues Produkt hinzufügen",
+            "form": {
+                "name": "Produktname",
+                "name_placeholder": "z.B. Vintage Lederjacke",
+                "description": "Kurzbeschreibung",
+                "description_placeholder": "z.B. Eine stilvolle und langlebige Jacke",
+                "longDescription": "Vollständige Beschreibung",
+                "longDescription_placeholder": "Beschreiben Sie Ihr Produkt im Detail...",
+                "price": "Preis",
+                "category": "Kategorie",
+                "select_category": "Wählen Sie eine Kategorie",
+                "category_other": "Andere",
+                "imageUrlId": "Bild-URL",
+                "imageUrlId_placeholder": "https://beispiel.com/bild.jpg",
+                "save": "Produkt speichern",
+                "stock": "Lagermenge"
+            },
+            "errors": {
+                "name_required": "Produktname ist erforderlich.",
+                "description_required": "Kurzbeschreibung ist erforderlich.",
+                "longDescription_required": "Vollständige Beschreibung ist erforderlich.",
+                "price_required": "Preis muss größer als 0 sein.",
+                "category_required": "Bitte wählen Sie eine Kategorie.",
+                "imageUrlId_required": "Bild-URL ist erforderlich.",
+                "stock_required": "Lagermenge ist erforderlich und darf nicht negativ sein."
+            }
         }
     }
 }

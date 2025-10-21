@@ -165,7 +165,12 @@
         "no_account": "Don't have an account?",
         "signup_link": "Sign up",
         "toast_title": "Attempting Login",
-        "toast_description": "Please wait while we log you in."
+        "toast_description": "Please wait while we log you in.",
+        "errors": {
+            "title": "Login Failed",
+            "invalid_credentials": "Invalid credentials. Please check your email and password.",
+            "default": "An unexpected error occurred. Please try again."
+        }
     },
     "signup": {
         "title": "Create an Account",
@@ -180,7 +185,13 @@
         "has_account": "Already have an account?",
         "login_link": "Login",
         "toast_title": "Creating Account",
-        "toast_description": "Please wait while we create your account."
+        "toast_description": "Please wait while we create your account.",
+        "errors": {
+            "title": "Sign Up Failed",
+            "email_in_use": "This email is already in use by another account.",
+            "weak_password": "The password is too weak. Please use at least 6 characters.",
+            "default": "Sign up failed. Please try again."
+        }
     },
     "account": {
         "title": "My Account",

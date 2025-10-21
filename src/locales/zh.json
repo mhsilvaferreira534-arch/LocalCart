@@ -83,7 +83,10 @@
         "added_to_cart_title": "已添加到购物车",
         "added_to_cart_desc": "{name} 已添加到您的购物车。",
         "description_tab": "描述",
-        "reviews_tab": "评论"
+        "reviews_tab": "评论",
+        "out_of_stock": "缺货",
+        "out_of_stock_title": "商品缺货",
+        "out_of_stock_desc": "{name} 目前缺货。"
     },
     "cart": {
         "title": "购物车",
@@ -162,7 +165,12 @@
         "no_account": "没有账户？",
         "signup_link": "注册",
         "toast_title": "正在尝试登录",
-        "toast_description": "请稍候，我们正在为您登录。"
+        "toast_description": "请稍候，我们正在为您登录。",
+        "errors": {
+            "title": "登录失败",
+            "invalid_credentials": "凭证无效。请检查您的电子邮件和密码。",
+            "default": "发生意外错误。请重试。"
+        }
     },
     "signup": {
         "title": "创建账户",
@@ -177,7 +185,13 @@
         "has_account": "已有账户？",
         "login_link": "登录",
         "toast_title": "正在创建账户",
-        "toast_description": "请稍候，我们正在为您创建账户。"
+        "toast_description": "请稍候，我们正在为您创建账户。",
+        "errors": {
+            "title": "注册失败",
+            "email_in_use": "此电子邮件已被另一个帐户使用。",
+            "weak_password": "密码太弱。请至少使用6个字符。",
+            "default": "注册失败。请重试。"
+        }
     },
     "account": {
         "title": "我的账户",
@@ -190,6 +204,14 @@
         "logout": "注销",
         "profile": {
             "title": "个人资料"
+        },
+        "received_orders": {
+            "title": "收到的订单",
+            "description": "查看和管理您产品的订单。",
+            "empty_title": "尚未收到任何订单",
+            "empty_desc": "当客户购买您的产品时，它将显示在此处。",
+            "order_from": "来自{name}的订单",
+            "buyer": "买家"
         },
         "addresses": {
             "title": "地址",
@@ -243,7 +265,33 @@
             "description": "管理您正在出售的产品。",
             "empty_title": "没有待售产品",
             "empty_desc": "添加新产品以开始销售。",
-            "add_button": "添加产品"
+            "add_button": "添加产品",
+            "add_title": "添加新产品",
+            "form": {
+                "name": "产品名称",
+                "name_placeholder": "例如，复古皮夹克",
+                "description": "简短描述",
+                "description_placeholder": "例如，时尚耐用的夹克",
+                "longDescription": "完整描述",
+                "longDescription_placeholder": "详细描述您的产品...",
+                "price": "价格",
+                "category": "类别",
+                "select_category": "选择一个类别",
+                "category_other": "其他",
+                "imageUrlId": "图片网址",
+                "imageUrlId_placeholder": "https://example.com/image.jpg",
+                "save": "保存产品",
+                "stock": "库存数量"
+            },
+            "errors": {
+                "name_required": "产品名称是必需的。",
+                "description_required": "简短描述是必需的。",
+                "longDescription_required": "完整描述是必需的。",
+                "price_required": "价格必须大于0。",
+                "category_required": "请选择一个类别。",
+                "imageUrlId_required": "图片网址是必需的。",
+                "stock_required": "库存数量是必需的，不能为负数。"
+            }
         }
     }
 }
