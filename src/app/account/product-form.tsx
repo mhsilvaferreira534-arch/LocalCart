@@ -25,7 +25,7 @@ export function ProductForm({ onSubmit, onCancel, initialData }: ProductFormProp
     description: z.string().min(1, t('account.sell.errors.description_required')),
     longDescription: z.string().min(1, t('account.sell.errors.longDescription_required')),
     price: z.coerce.number().min(0.01, t('account.sell.errors.price_required')),
-    category: z.enum(['Office', 'Accessories', 'Electronics', 'Home', 'Other'], {
+    category: z.enum(['Office', 'Accessories', 'Electronics', 'Home', 'Bakery', 'Other'], {
       required_error: t('account.sell.errors.category_required'),
     }),
     imageUrlId: z.string().min(1, t('account.sell.errors.imageUrlId_required')),
@@ -132,6 +132,7 @@ export function ProductForm({ onSubmit, onCancel, initialData }: ProductFormProp
                     <SelectItem value="Accessories">{t('categories.accessories')}</SelectItem>
                     <SelectItem value="Electronics">{t('categories.electronics')}</SelectItem>
                     <SelectItem value="Home">{t('categories.home')}</SelectItem>
+                    <SelectItem value="Bakery">{t('categories.bakery')}</SelectItem>
                     <SelectItem value="Other">{t('account.sell.form.category_other')}</SelectItem>
                 </SelectContent>
                 </Select>

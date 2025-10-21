@@ -14,7 +14,8 @@
         "office": "Office",
         "accessories": "Accessories",
         "electronics": "Electronics",
-        "home": "Home"
+        "home": "Home",
+        "bakery": "Bakery"
     },
     "products": {
         "1": {
@@ -76,6 +77,16 @@
             "name": "Canvas Tote Bag",
             "description": "Stylish, durable, and versatile.",
             "longDescription": "Our Canvas Tote Bag is the perfect blend of style and function. Made from heavy-duty canvas, it's spacious enough for your daily essentials, from groceries to a laptop. An eco-friendly choice for everyday use."
+        },
+        "13": {
+            "name": "Artisanal Bread",
+            "description": "Freshly baked sourdough bread.",
+            "longDescription": "Enjoy the crusty exterior and soft, chewy interior of our artisanal sourdough bread. Made daily with natural yeast and locally sourced flour. Perfect for sandwiches, toast, or enjoying on its own."
+        },
+        "14": {
+            "name": "Chocolate Cake",
+            "description": "Rich and decadent chocolate cake.",
+            "longDescription": "Indulge in our rich chocolate cake, made with the finest cocoa and a silky smooth ganache. Each slice is a perfect balance of moist cake and creamy frosting. Ideal for celebrations or a special treat."
         }
     },
     "product": {

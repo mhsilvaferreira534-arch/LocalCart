@@ -14,7 +14,8 @@
         "office": "Oficina",
         "accessories": "Accesorios",
         "electronics": "Electrónica",
-        "home": "Hogar"
+        "home": "Hogar",
+        "bakery": "Panadería"
     },
     "products": {
         "1": {
@@ -76,6 +77,16 @@
             "name": "Bolsa de Lona",
             "description": "Elegante, duradera y versátil.",
             "longDescription": "Nuestra Bolsa de Lona es la combinación perfecta de estilo y funcionalidad. Hecha de lona resistente, es lo suficientemente espaciosa para tus esenciales diarios, desde la compra hasta un portátil. Una opción ecológica para el uso diario."
+        },
+        "13": {
+            "name": "Pan Artesanal",
+            "description": "Pan de masa madre recién horneado.",
+            "longDescription": "Disfruta de la corteza crujiente y el interior suave y masticable de nuestro pan artesanal de masa madre. Hecho diariamente con levadura natural y harina de origen local. Perfecto para sándwiches, tostadas o para disfrutar solo."
+        },
+        "14": {
+            "name": "Pastel de Chocolate",
+            "description": "Pastel de chocolate rico y decadente.",
+            "longDescription": "Deléitate con nuestro rico pastel de chocolate, hecho con el mejor cacao y un ganache suave y sedoso. Cada rebanada es un equilibrio perfecto entre un bizcocho húmedo y un glaseado cremoso. Ideal para celebraciones o un capricho especial."
         }
     },
     "product": {

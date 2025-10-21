@@ -14,7 +14,8 @@
         "office": "Escritório",
         "accessories": "Acessórios",
         "electronics": "Eletrónica",
-        "home": "Casa"
+        "home": "Casa",
+        "bakery": "Padaria"
     },
     "products": {
         "1": {
@@ -76,6 +77,16 @@
             "name": "Saco de Lona",
             "description": "Elegante, durável e versátil.",
             "longDescription": "O nosso Saco de Lona é a combinação perfeita de estilo e funcionalidade. Feito de lona resistente, é espaçoso o suficiente para os seus itens essenciais do dia a dia, desde compras a um portátil. Uma escolha ecológica para o uso diário."
+        },
+        "13": {
+            "name": "Pão Artesanal",
+            "description": "Pão de massa lêveda acabado de cozer.",
+            "longDescription": "Desfrute da crosta estaladiça e do interior macio e elástico do nosso pão de massa lêveda artesanal. Feito diariamente com fermento natural e farinha de origem local. Perfeito para sanduíches, torradas ou para saborear puro."
+        },
+        "14": {
+            "name": "Bolo de Chocolate",
+            "description": "Bolo de chocolate rico e decadente.",
+            "longDescription": "Delicie-se com o nosso rico bolo de chocolate, feito com o melhor cacau e um ganache suave e sedoso. Cada fatia é um equilíbrio perfeito entre bolo húmido e cobertura cremosa. Ideal para celebrações ou um mimo especial."
         }
     },
     "product": {

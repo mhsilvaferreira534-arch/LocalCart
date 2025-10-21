@@ -15,7 +15,7 @@ export type Product = {
   longDescription: string;
   price: number;
   imageUrlId: string;
-  category: 'Office' | 'Accessories' | 'Electronics' | 'Home' | 'Other';
+  category: 'Office' | 'Accessories' | 'Electronics' | 'Home' | 'Bakery' | 'Other';
   reviews: Review[];
   seller: Seller;
   userId?: string;

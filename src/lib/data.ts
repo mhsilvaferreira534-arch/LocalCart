@@ -342,5 +342,55 @@ export const products: Product[] = [
         date: '2023-07-28',
       },
     ],
+  },
+  {
+    id: '13',
+    name: 'Artisanal Bread',
+    description: 'Freshly baked sourdough bread.',
+    longDescription: 'Enjoy the crusty exterior and soft, chewy interior of our artisanal sourdough bread. Made daily with natural yeast and locally sourced flour. Perfect for sandwiches, toast, or enjoying on its own.',
+    price: 8.50,
+    imageUrlId: 'bread',
+    category: 'Bakery',
+    stock: 20,
+    seller: {
+      id: 'seller7',
+      name: 'Fernanda C.',
+      rating: 4.9,
+      reviewCount: 880,
+    },
+    reviews: [
+      {
+        id: 'r17',
+        author: 'Roberto F.',
+        rating: 5,
+        text: 'The best bread in town, hands down. Always fresh and delicious.',
+        date: '2024-01-10',
+      },
+    ],
+  },
+  {
+    id: '14',
+    name: 'Chocolate Cake',
+    description: 'Rich and decadent chocolate cake.',
+    longDescription: 'Indulge in our rich chocolate cake, made with the finest cocoa and a silky smooth ganache. Each slice is a perfect balance of moist cake and creamy frosting. Ideal for celebrations or a special treat.',
+    price: 35.00,
+    imageUrlId: 'cake',
+    category: 'Bakery',
+    stock: 10,
+    seller: {
+      id: 'seller7',
+      name: 'Fernanda C.',
+      rating: 4.9,
+      reviewCount: 880,
+    },
+    reviews: [
+       {
+        id: 'r18',
+        author: 'Laura M.',
+        rating: 5,
+        text: 'This cake is heavenly! So rich and not too sweet. My family loved it.',
+        date: '2024-01-12',
+      },
+    ],
   }
 ];

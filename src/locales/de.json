@@ -14,7 +14,8 @@
         "office": "Büro",
         "accessories": "Zubehör",
         "electronics": "Elektronik",
-        "home": "Zuhause"
+        "home": "Zuhause",
+        "bakery": "Bäckerei"
     },
     "products": {
         "1": {
@@ -76,6 +77,16 @@
             "name": "Canvas Tragetasche",
             "description": "Stilvoll, langlebig und vielseitig.",
             "longDescription": "Unsere Canvas Tragetasche ist die perfekte Mischung aus Stil und Funktion. Hergestellt aus strapazierfähigem Canvas, ist sie geräumig genug für Ihre täglichen Essentials, von Lebensmitteln bis hin zu einem Laptop. Eine umweltfreundliche Wahl für den täglichen Gebrauch."
+        },
+        "13": {
+            "name": "Handwerkerbrot",
+            "description": "Frisch gebackenes Sauerteigbrot.",
+            "longDescription": "Genießen Sie die knusprige Kruste und das weiche, zähe Innere unseres handwerklichen Sauerteigbrotes. Täglich mit natürlicher Hefe und lokal bezogenem Mehl hergestellt. Perfekt für Sandwiches, Toast oder einfach so."
+        },
+        "14": {
+            "name": "Schokoladenkuchen",
+            "description": "Reichhaltiger und dekadenter Schokoladenkuchen.",
+            "longDescription": "Gönnen Sie sich unseren reichhaltigen Schokoladenkuchen, der mit feinstem Kakao und einer seidig glatten Ganache hergestellt wird. Jedes Stück ist eine perfekte Balance aus saftigem Kuchen und cremiger Glasur. Ideal für Feiern oder einen besonderen Genuss."
         }
     },
     "product": {

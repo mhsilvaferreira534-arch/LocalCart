@@ -3,13 +3,13 @@
     {
       "id": "chair",
       "description": "A modern ergonomic chair",
-      "imageUrl": "https://picsum.photos/seed/office-chair/600/600",
+      "imageUrl": "https://images.unsplash.com/photo-1688578735972-b61ec274df7b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxlcmdvbm9taWMlMjBjaGFpcnxlbnwwfHx8fDE3NjA5NzUxMjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "ergonomic chair"
     },
     {
       "id": "lamp",
       "description": "A sleek and modern desk lamp",
-      "imageUrl": "https://picsum.photos/seed/desk-lamp/600/600",
+      "imageUrl": "https://images.unsplash.com/photo-1667312939978-64cf31718a6e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBsYW1wfGVufDB8fHx8MTc2MDkyNDU4OXww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "modern lamp"
     },
     {
@@ -21,31 +21,31 @@
     {
       "id": "bottle",
       "description": "A smart water bottle that tracks your intake",
-      "imageUrl": "https://picsum.photos/seed/water-bottle/600/600",
+      "imageUrl": "https://images.unsplash.com/photo-1557344229-dd030deb6731?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxyZXVzYWJsZSUyMGJvdHRsZXxlbnwwfHx8fDE3NjEwMTA4MTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "reusable bottle"
     },
     {
       "id": "smartwatch",
       "description": "A sleek smartwatch with fitness tracking",
-      "imageUrl": "https://picsum.photos/seed/smart-watch/600/600",
+      "imageUrl": "https://images.unsplash.com/photo-1654208398202-1edef1cf23b5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxzbGVlayUyMHNtYXJ0d2F0Y2h8ZW58MHx8fHwxNzYxMDEwODE4fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "sleek smartwatch"
     },
     {
       "id": "speaker",
       "description": "A portable wireless bluetooth speaker",
-      "imageUrl": "https://picsum.photos/seed/portable-speaker/600/600",
+      "imageUrl": "https://images.unsplash.com/photo-1591452706295-06d0d6abc3aa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx3aXJlbGVzcyUyMHNwZWFrZXJ8ZW58MHx8fHwxNzYxMDEwODE4fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "wireless speaker"
     },
     {
       "id": "mug",
       "description": "A ceramic coffee mug",
-      "imageUrl": "https://picsum.photos/seed/coffee-mug/600/600",
+      "imageUrl": "https://images.unsplash.com/photo-1616241673347-67fb5dfa3167?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjZXJhbWljJTIwbXVnfGVufDB8fHx8MTc2MTAwMTA4M3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "ceramic mug"
     },
     {
       "id": "plant",
       "description": "A small potted plant for a desk",
-      "imageUrl": "https://picsum.photos/seed/succulent-plant/600/600",
+      "imageUrl": "https://images.unsplash.com/photo-1519336056116-bc0f1771dec8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwb3R0ZWQlMjBwbGFudHxlbnwwfHx8fDE3NjA5ODYxNjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "potted plant"
     },
     {
@@ -57,20 +57,32 @@
     {
       "id": "candle",
       "description": "A scented candle in a glass jar",
-      "imageUrl": "https://picsum.photos/seed/scented-candle/600/600",
+      "imageUrl": "https://images.unsplash.com/photo-1660853142034-3fc45895499a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxzb3klMjBjYW5kbGV8ZW58MHx8fHwxNzYxMDEwODE4fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "soy candle"
     },
     {
       "id": "notebooks",
       "description": "A set of three stylish notebooks",
-      "imageUrl": "https://picsum.photos/seed/notebook-set/600/600",
+      "imageUrl": "https://images.unsplash.com/photo-1700864781908-5e7fe069ae1e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxqb3VybmFsJTIwbm90ZWJvb2t8ZW58MHx8fHwxNzYwOTY5NzE4fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "journal notebook"
     },
     {
       "id": "tote",
       "description": "A durable canvas tote bag",
-      "imageUrl": "https://picsum.photos/seed/canvas-tote/600/600",
+      "imageUrl": "https://images.unsplash.com/photo-1661347365630-8df7327cdd71?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8dG90ZSUyMGJhZ3xlbnwwfHx8fDE3NjEwMDY1Mjl8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "tote bag"
+    },
+    {
+      "id": "bread",
+      "description": "A loaf of artisanal bread",
+      "imageUrl": "https://images.unsplash.com/photo-1594403758808-58d9e13cff40?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxzb3VyZG91Z2glMjBicmVhZHxlbnwwfHx8fDE3NjA5Nzg0NDh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sourdough bread"
+    },
+    {
+      "id": "cake",
+      "description": "A slice of chocolate cake",
+      "imageUrl": "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjaG9jb2xhdGUlMjBjYWtlfGVufDB8fHx8MTc2MTAxMDgxOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "chocolate cake"
     }
   ]
 }

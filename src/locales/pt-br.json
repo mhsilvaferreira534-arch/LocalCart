@@ -14,7 +14,8 @@
         "office": "Escritório",
         "accessories": "Acessórios",
         "electronics": "Eletrônicos",
-        "home": "Casa"
+        "home": "Casa",
+        "bakery": "Padaria"
     },
     "products": {
         "1": {
@@ -76,6 +77,16 @@
             "name": "Sacola de Lona",
             "description": "Estilosa, durável e versátil.",
             "longDescription": "Nossa Sacola de Lona é a mistura perfeita de estilo e funcionalidade. Feita de lona resistente, é espaçosa o suficiente para seus itens essenciais do dia a dia, de compras a um laptop. Uma escolha ecológica para o uso diário."
+        },
+        "13": {
+            "name": "Pão Artesanal",
+            "description": "Pão de fermentação natural recém-assado.",
+            "longDescription": "Desfrute da casca crocante e do interior macio e elástico do nosso pão de fermentação natural artesanal. Feito diariamente com fermento natural e farinha de origem local. Perfeito para sanduíches, torradas ou para saborear puro."
+        },
+        "14": {
+            "name": "Bolo de Chocolate",
+            "description": "Bolo de chocolate rico e decadente.",
+            "longDescription": "Delicie-se com nosso rico bolo de chocolate, feito com o melhor cacau e uma ganache suave e sedosa. Cada fatia é um equilíbrio perfeito entre bolo úmido e cobertura cremosa. Ideal para comemorações ou um mimo especial."
         }
     },
     "product": {
