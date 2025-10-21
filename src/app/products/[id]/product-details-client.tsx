@@ -2,6 +2,7 @@
 "use client";
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useLanguage } from '@/context/language-context';
 import type { Product } from '@/lib/types';
 import type { ImagePlaceholder } from '@/lib/placeholder-images';
@@ -70,16 +71,18 @@ export function ProductDetailsClient({ product, image }: ProductDetailsClientPro
           <h1 className="text-3xl md:text-4xl font-bold tracking-tight font-headline">{localizedProduct.name}</h1>
           <div className="flex flex-col sm:flex-row sm:items-center sm:gap-4 gap-2">
             <p className="text-3xl font-semibold text-primary">${localizedProduct.price.toFixed(2)}</p>
-              <div className="flex items-center gap-2">
+            <Link href={`/seller/${localizedProduct.seller.id}`} className="group">
+              <div className="flex items-center gap-2 transition-colors duration-200 group-hover:text-primary">
                 <Avatar className="h-8 w-8">
                     <AvatarImage src={localizedProduct.seller.avatarUrl} alt={localizedProduct.seller.name} />
                     <AvatarFallback>{localizedProduct.seller.name.charAt(0)}</AvatarFallback>
                 </Avatar>
                 <div className="flex flex-col">
-                    <span className="text-sm font-semibold text-foreground">{localizedProduct.seller.name}</span>
+                    <span className="text-sm font-semibold text-foreground group-hover:text-primary">{localizedProduct.seller.name}</span>
                     <StarRating rating={localizedProduct.seller.rating} reviewCount={localizedProduct.seller.reviewCount} />
                 </div>
               </div>
+            </Link>
           </div>
           <p className="text-lg text-muted-foreground">{localizedProduct.description}</p>
           <AddToCartButton product={localizedProduct} />
