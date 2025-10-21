@@ -57,7 +57,6 @@ export default function LoginPage() {
         description: t('login.toast_description'),
       });
     } catch (error) {
-      console.error("Login failed:", error);
       let errorMessage = t('login.errors.default');
       if (error instanceof FirebaseError) {
         switch (error.code) {
