@@ -16,8 +16,8 @@ export function Footer() {
               <ul className="mt-2 space-y-2 text-sm">
                 <li className="flex items-center gap-2">
                   <Mail className="h-4 w-4 text-primary" />
-                  <a href="mailto:mhsilvaferreira534@gmail.com" className="hover:text-primary transition-colors">
-                    mhsilvaferreira534@gmail.com
+                  <a href="mailto:localcartincs@gmail.com" className="hover:text-primary transition-colors">
+                    localcartincs@gmail.com
                   </a>
                 </li>
                 <li className="flex items-center gap-2">
