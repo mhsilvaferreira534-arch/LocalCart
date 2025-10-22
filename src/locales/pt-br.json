@@ -19,7 +19,9 @@
         "accessories": "Acessórios",
         "electronics": "Eletrônicos",
         "home": "Casa",
-        "bakery": "Padaria"
+        "bakery": "Padaria",
+        "food": "Alimentos",
+        "apparel": "Vestuário"
     },
     "products": {
         "1": {
@@ -91,6 +93,26 @@
             "name": "Bolo de Chocolate",
             "description": "Bolo de chocolate rico e decadente.",
             "longDescription": "Delicie-se com nosso rico bolo de chocolate, feito com o melhor cacau e uma ganache suave e sedosa. Cada fatia é um equilíbrio perfeito entre bolo úmido e cobertura cremosa. Ideal para comemorações ou um mimo especial."
+        },
+        "15": {
+            "name": "Grãos de Café Gourmet",
+            "description": "Grãos de café de origem única, recém-torrados.",
+            "longDescription": "Experimente os sabores ricos e complexos dos nossos grãos de café gourmet de origem única. Provenientes das melhores regiões cafeeiras de Pernambuco, esses grãos são torrados à perfeição para realçar suas notas únicas de chocolate e cítricos. Ideal para qualquer método de preparo."
+        },
+        "16": {
+            "name": "Sabonete Artesanal",
+            "description": "Sabonete natural com óleos essenciais.",
+            "longDescription": "Cuide da sua pele com nosso sabonete artesanal totalmente natural. Feito com uma mistura de óleos nutritivos e perfumado com óleos essenciais puros, este sabonete limpa suavemente sem remover a umidade. Cada barra é única e feita à mão com carinho."
+        },
+        "17": {
+            "name": "Camisa de Linho Natural",
+            "description": "Camisa de linho leve e respirável.",
+            "longDescription": "Fique fresco e estiloso com nossa Camisa de Linho Natural. Feita de 100% linho puro, esta camisa é incrivelmente leve e respirável, tornando-a perfeita para o clima quente de Pernambuco. Seu design clássico a torna uma peça versátil para qualquer guarda-roupa."
+        },
+        "18": {
+            "name": "Mel Local Orgânico",
+            "description": "Mel puro e cru de abelhas locais.",
+            "longDescription": "Prove a doçura da natureza com nosso Mel Local Orgânico. Colhido de flores silvestres no interior de Pernambuco, este mel cru não é filtrado e é rico em benefícios naturais. Perfeito para adoçar o chá, regar o iogurte ou como remédio natural."
         }
     },
     "product": {

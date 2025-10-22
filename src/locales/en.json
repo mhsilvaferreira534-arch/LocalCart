@@ -19,7 +19,9 @@
         "accessories": "Accessories",
         "electronics": "Electronics",
         "home": "Home",
-        "bakery": "Bakery"
+        "bakery": "Bakery",
+        "food": "Food",
+        "apparel": "Apparel"
     },
     "products": {
         "1": {
@@ -91,6 +93,26 @@
             "name": "Chocolate Cake",
             "description": "Rich and decadent chocolate cake.",
             "longDescription": "Indulge in our rich chocolate cake, made with the finest cocoa and a silky smooth ganache. Each slice is a perfect balance of moist cake and creamy frosting. Ideal for celebrations or a special treat."
+        },
+        "15": {
+            "name": "Gourmet Coffee Beans",
+            "description": "Single-origin, freshly roasted coffee beans.",
+            "longDescription": "Experience the rich and complex flavors of our single-origin gourmet coffee beans. Sourced from the best coffee-growing regions of Pernambuco, these beans are roasted to perfection to bring out their unique notes of chocolate and citrus. Ideal for any brewing method."
+        },
+        "16": {
+            "name": "Handmade Soap Bar",
+            "description": "Natural soap with essential oils.",
+            "longDescription": "Treat your skin with our all-natural handmade soap. Made with a blend of nourishing oils and scented with pure essential oils, this soap cleanses gently without stripping moisture. Each bar is unique and handcrafted with care."
+        },
+        "17": {
+            "name": "Natural Linen Shirt",
+            "description": "Lightweight and breathable linen shirt.",
+            "longDescription": "Stay cool and stylish with our Natural Linen Shirt. Made from 100% pure linen, this shirt is incredibly lightweight and breathable, making it perfect for the warm climate of Pernambuco. Its classic design makes it a versatile piece for any wardrobe."
+        },
+        "18": {
+            "name": "Organic Local Honey",
+            "description": "Pure and raw honey from local bees.",
+            "longDescription": "Taste the sweetness of nature with our Organic Local Honey. Harvested from wildflowers in the Pernambuco countryside, this raw honey is unfiltered and packed with natural goodness. Perfect for sweetening tea, drizzling over yogurt, or as a natural remedy."
         }
     },
     "product": {

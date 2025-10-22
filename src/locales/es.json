@@ -19,7 +19,9 @@
         "accessories": "Accesorios",
         "electronics": "Electrónica",
         "home": "Hogar",
-        "bakery": "Panadería"
+        "bakery": "Panadería",
+        "food": "Alimentos",
+        "apparel": "Ropa"
     },
     "products": {
         "1": {
@@ -91,6 +93,26 @@
             "name": "Pastel de Chocolate",
             "description": "Pastel de chocolate rico y decadente.",
             "longDescription": "Deléitate con nuestro rico pastel de chocolate, hecho con el mejor cacao y un ganache suave y sedoso. Cada rebanada es un equilibrio perfecto entre un bizcocho húmedo y un glaseado cremoso. Ideal para celebraciones o un capricho especial."
+        },
+        "15": {
+            "name": "Granos de Café Gourmet",
+            "description": "Granos de café de origen único, recién tostados.",
+            "longDescription": "Experimenta los sabores ricos y complejos de nuestros granos de café gourmet de origen único. Procedentes de las mejores regiones cafeteras de Pernambuco, estos granos se tuestan a la perfección para resaltar sus notas únicas de chocolate y cítricos. Ideal para cualquier método de preparación."
+        },
+        "16": {
+            "name": "Barra de Jabón Hecha a Mano",
+            "description": "Jabón natural con aceites esenciales.",
+            "longDescription": "Cuida tu piel con nuestro jabón natural hecho a mano. Elaborado con una mezcla de aceites nutritivos y perfumado con aceites esenciales puros, este jabón limpia suavemente sin eliminar la humedad. Cada barra es única y está hecha a mano con esmero."
+        },
+        "17": {
+            "name": "Camisa de Lino Natural",
+            "description": "Camisa de lino ligera y transpirable.",
+            "longDescription": "Mantente fresco y elegante con nuestra Camisa de Lino Natural. Hecha de lino 100% puro, esta camisa es increíblemente ligera y transpirable, lo que la hace perfecta para el clima cálido de Pernambuco. Su diseño clásico la convierte en una pieza versátil para cualquier guardarropa."
+        },
+        "18": {
+            "name": "Miel Local Orgánica",
+            "description": "Miel pura y cruda de abejas locales.",
+            "longDescription": "Prueba la dulzura de la naturaleza con nuestra Miel Local Orgánica. Cosechada de flores silvestres en el campo de Pernambuco, esta miel cruda no está filtrada y está llena de bondades naturales. Perfecta para endulzar el té, rociar sobre el yogur o como remedio natural."
         }
     },
     "product": {
