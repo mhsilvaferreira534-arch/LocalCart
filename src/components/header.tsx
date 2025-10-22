@@ -110,7 +110,7 @@ export function Header() {
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" className="relative h-8 w-8 rounded-full">
                   <Avatar className="h-8 w-8">
-                     <AvatarImage src={user.photoURL || "https://i.ibb.co/fz7hr1KN/Foto-Perfil.jpg"} alt="User profile picture" />
+                     <AvatarImage src={user.photoURL || "https://i.ibb.co/L1LQtBm/pexels-justin-shaifer-1222271.jpg"} alt="User profile picture" />
                     <AvatarFallback>{getInitials(userAccount?.firstName, userAccount?.lastName)}</AvatarFallback>
                   </Avatar>
                 </Button>

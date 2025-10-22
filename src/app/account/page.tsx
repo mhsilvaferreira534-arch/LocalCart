@@ -93,7 +93,7 @@ function AccountPage() {
        <div className="flex flex-col md:flex-row items-start md:items-center space-y-4 md:space-y-0 md:space-x-4 mb-8">
           <div className="relative group">
             <Avatar className="h-24 w-24">
-              <AvatarImage src={user.photoURL || "https://i.ibb.co/fz7hr1KN/Foto-Perfil.jpg"} alt="User profile picture" />
+              <AvatarImage src={user.photoURL || "https://i.ibb.co/L1LQtBm/pexels-justin-shaifer-1222271.jpg"} alt="User profile picture" />
               <AvatarFallback>{getInitials(userAccount?.firstName, userAccount?.lastName)}</AvatarFallback>
             </Avatar>
           </div>
