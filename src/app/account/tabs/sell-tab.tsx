@@ -131,7 +131,7 @@ export function SellTab() {
                   {form.formState.errors.longDescription && <p className="text-sm text-destructive mt-1">{t(`account.sell.${form.formState.errors.longDescription.message}`)}</p>}
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-2">
                         <Label htmlFor="price">{t('account.sell.form.price')}</Label>
                         <Input id="price" type="number" step="0.01" {...form.register('price')} />
@@ -144,7 +144,7 @@ export function SellTab() {
                     </div>
                 </div>
 
-                 <div className="grid grid-cols-2 gap-4">
+                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-2">
                         <Label htmlFor="category">{t('account.sell.form.category')}</Label>
                         <Controller

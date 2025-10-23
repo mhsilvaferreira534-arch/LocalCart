@@ -165,7 +165,7 @@ export function AddressesTab() {
                     <Input id="street" {...form.register('street')} placeholder={t('account.addresses.form.street_placeholder')} />
                     {form.formState.errors.street && <p className="text-sm text-destructive mt-1">{t(`account.addresses.${form.formState.errors.street.message}`)}</p>}
                  </div>
-                 <div className="grid grid-cols-2 gap-4">
+                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-2">
                         <Label htmlFor="city">{t('account.addresses.form.city')}</Label>
                         <Input id="city" {...form.register('city')} />
@@ -177,7 +177,7 @@ export function AddressesTab() {
                          {form.formState.errors.state && <p className="text-sm text-destructive mt-1">{t(`account.addresses.${form.formState.errors.state.message}`)}</p>}
                     </div>
                  </div>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                      <div className="space-y-2">
                         <Label htmlFor="zipCode">{t('account.addresses.form.zipCode')}</Label>
                         <Input id="zipCode" {...form.register('zipCode')} />

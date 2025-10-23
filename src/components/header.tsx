@@ -38,7 +38,7 @@ export function Header() {
       <div className="container flex h-16 items-center">
         <Link href="/" className="mr-6 flex items-center space-x-2">
           <Package className="h-6 w-6 text-primary" />
-          <span className="font-bold sm:inline-block font-headline">
+          <span className="font-bold hidden sm:inline-block font-headline">
             LocalCart
           </span>
         </Link>

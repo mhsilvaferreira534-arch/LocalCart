@@ -104,7 +104,7 @@ export function SecurityTab() {
         </CardHeader>
         <form onSubmit={nameForm.handleSubmit(onNameSubmit)}>
           <CardContent className="space-y-4">
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="firstName">{t('account.firstName')}</Label>
                 <Input id="firstName" {...nameForm.register('firstName')} />
