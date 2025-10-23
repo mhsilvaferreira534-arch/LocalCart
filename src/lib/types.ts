@@ -75,3 +75,12 @@ export type Address = {
   zipCode: string;
   country: string;
 };
+
+export type Subscription = {
+  id: string;
+  plan: 'basic' | 'premium';
+  status: 'active' | 'expired' | 'canceled';
+  startDate: string;
+  renewalDate: string;
+  paymentMethod?: 'pix' | 'card';
+};

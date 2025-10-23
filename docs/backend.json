@@ -98,6 +98,34 @@
         }
       },
       "required": ["name", "description", "longDescription", "price", "category", "imageUrlId", "userId"]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "type": "object",
+      "description": "Represents a merchant's subscription plan.",
+      "properties": {
+        "plan": {
+          "type": "string",
+          "enum": ["basic", "premium"]
+        },
+        "startDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "renewalDate": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "expired", "canceled"]
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["pix", "card"]
+        }
+      },
+      "required": ["plan", "startDate", "renewalDate", "status"]
     }
   },
   "auth": {
@@ -117,6 +145,12 @@
             "$ref": "#/backend/entities/Address"
           },
           "description": "Stores the user's shipping addresses."
+        },
+        "/subscription/{subscriptionId}": {
+          "schema": {
+            "$ref": "#/backend/entities/Subscription"
+          },
+          "description": "Stores the user's subscription details. There should typically only be one active subscription document."
         }
       }
     },
