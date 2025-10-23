@@ -299,7 +299,9 @@
             "description": "Gerencie seus métodos de pagamento.",
             "empty_title": "Nenhum método de pagamento encontrado",
             "empty_desc": "Adicione um novo método de pagamento para começar.",
-            "add_button": "Adicionar Método de Pagamento"
+            "add_card_button": "Adicionar Cartão de Crédito",
+            "add_pix_button": "Cadastrar Chave Pix",
+            "coming_soon": "Esta funcionalidade estará disponível em breve."
         },
         "security": {
             "title": "Segurança",

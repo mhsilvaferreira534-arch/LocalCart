@@ -299,7 +299,9 @@
             "description": "Manage your payment methods.",
             "empty_title": "No payment methods found",
             "empty_desc": "Add a new payment method to get started.",
-            "add_button": "Add Payment Method"
+            "add_card_button": "Add Credit Card",
+            "add_pix_button": "Register Pix Key",
+            "coming_soon": "This feature is coming soon."
         },
         "security": {
             "title": "Security",
