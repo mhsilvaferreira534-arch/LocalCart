@@ -87,7 +87,7 @@ export default function SignupPage() {
           <p className="mt-2 text-muted-foreground">{t('signup.description')}</p>
         </div>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label htmlFor="firstName">{t('signup.firstName_label')}</Label>
               <Input id="firstName" {...form.register('firstName')} placeholder={t('signup.firstName_placeholder')} />

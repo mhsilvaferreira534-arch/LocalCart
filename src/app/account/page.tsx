@@ -47,8 +47,8 @@ export default function AccountPage() {
       <h1 className="mb-8 text-3xl font-bold tracking-tight md:text-4xl font-headline">
         {t('account.title')}
       </h1>
-      <Tabs defaultValue="profile" className="grid gap-6 md:grid-cols-4">
-        <TabsList className="flex h-auto flex-col items-start justify-start rounded-lg bg-secondary p-2 md:col-span-1">
+      <Tabs defaultValue="profile" className="grid gap-6 lg:grid-cols-4">
+        <TabsList className="flex-col h-auto items-start justify-start rounded-lg bg-secondary p-2 lg:flex hidden">
           <TabsTrigger value="profile" className="w-full justify-start">
             <User className="mr-2 h-4 w-4" />
             {t('account.profile.title')}
@@ -86,7 +86,47 @@ export default function AccountPage() {
             {t('settings.title')}
           </TabsTrigger>
         </TabsList>
-        <div className="md:col-span-3">
+         <div className="overflow-x-auto lg:hidden">
+            <TabsList className="inline-flex h-auto items-start justify-start rounded-lg bg-secondary p-2">
+                <TabsTrigger value="profile" className="justify-start">
+                    <User className="mr-2 h-4 w-4" />
+                    {t('account.profile.title')}
+                </TabsTrigger>
+                <TabsTrigger value="wishlist" className="justify-start">
+                    <Heart className="mr-2 h-4 w-4" />
+                    {t('account.wishlist.title')}
+                </TabsTrigger>
+                <TabsTrigger value="subscription" className="justify-start">
+                    <Star className="mr-2 h-4 w-4" />
+                    {t('account.subscription.title')}
+                </TabsTrigger>
+                <TabsTrigger value="addresses" className="justify-start">
+                    <MapPin className="mr-2 h-4 w-4" />
+                    {t('account.addresses.title')}
+                </TabsTrigger>
+                <TabsTrigger value="sell" className="justify-start">
+                    <ShoppingBag className="mr-2 h-4 w-4" />
+                    {t('account.sell.title')}
+                </TabsTrigger>
+                <TabsTrigger value="orders" className="justify-start">
+                    <Package className="mr-2 h-4 w-4" />
+                    {t('account.received_orders.title')}
+                </TabsTrigger>
+                <TabsTrigger value="payment" className="justify-start">
+                    <CreditCard className="mr-2 h-4 w-4" />
+                    {t('account.payment.title')}
+                </TabsTrigger>
+                <TabsTrigger value="security" className="justify-start">
+                    <Shield className="mr-2 h-4 w-4" />
+                    {t('account.security.title')}
+                </TabsTrigger>
+                <TabsTrigger value="settings" className="justify-start">
+                    <Palette className="mr-2 h-4 w-4" />
+                    {t('settings.title')}
+                </TabsTrigger>
+            </TabsList>
+        </div>
+        <div className="lg:col-span-3">
           <TabsContent value="profile">
             <ProfileTab />
           </TabsContent>

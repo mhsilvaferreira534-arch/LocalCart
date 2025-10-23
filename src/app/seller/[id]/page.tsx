@@ -43,17 +43,17 @@ export default function SellerPage({ params }: { params: { id: string } }) {
   return (
     <LanguageProvider>
       <div className="container mx-auto px-4 py-8">
-        <div className="flex flex-col md:flex-row items-center gap-6 mb-12">
+        <div className="flex flex-col items-center gap-6 mb-12 text-center md:flex-row md:text-left">
           <Avatar className="h-28 w-28 border-4 border-primary/20">
             <AvatarImage src={seller.avatarUrl} alt={seller.name} />
             <AvatarFallback>{seller.name.charAt(0)}</AvatarFallback>
           </Avatar>
           <div>
             <h1 className="text-3xl md:text-4xl font-bold font-headline">{seller.name}</h1>
-            <div className="mt-2 flex items-center gap-2">
+            <div className="mt-2 flex items-center justify-center gap-2 md:justify-start">
                 <StarRating rating={seller.rating} reviewCount={seller.reviewCount} />
             </div>
-            <p className="mt-2 text-muted-foreground max-w-lg">
+            <p className="mt-2 text-muted-foreground max-w-lg mx-auto md:mx-0">
                 Member since 2023. Dedicated to bringing you the best local products with a smile.
             </p>
           </div>

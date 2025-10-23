@@ -116,7 +116,7 @@ export function ProductDetailsClient({ product }: ProductDetailsClientProps) {
 
   return (
     <div className="container mx-auto px-4 py-8 md:py-12">
-      <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-start">
+      <div className="grid md:grid-cols-2 gap-8 lg:gap-12 items-start">
         <div className="flex flex-col gap-4">
           <div className="aspect-square relative w-full overflow-hidden rounded-xl shadow-lg">
             {imageUrl && (
