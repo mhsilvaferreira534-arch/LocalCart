@@ -22,10 +22,11 @@ export function ProfileTab() {
   const [registrationDate, setRegistrationDate] = useState<string | null>(null);
 
   useEffect(() => {
+    // This ensures the date is only generated on the client side, avoiding hydration errors.
     setRegistrationDate(new Date().toLocaleDateString());
   }, []);
 
-  // Static user data
+  // Static user data as a fallback since Firebase is removed.
   const user = {
     firstName: "Local",
     lastName: "User",
@@ -36,6 +37,7 @@ export function ProfileTab() {
   const [avatarUrl, setAvatarUrl] = useState(user.avatarUrl);
 
   const handleAvatarChange = () => {
+    // This is a mock function. In a real scenario, you'd handle the update logic here.
     toast({
       title: t('account.profile.avatar_update_success_title'),
       description: t('account.profile.avatar_update_success_desc'),
@@ -81,6 +83,7 @@ export function ProfileTab() {
         </div>
         <div className="space-y-2">
           <p className="text-sm font-medium">{t('account.registrationDate')}</p>
+          {/* Display a placeholder while waiting for the client-side date to be set */}
           <p className="text-muted-foreground">{registrationDate || '...'}</p>
         </div>
         <Button variant="outline">{t('account.logout')}</Button>
