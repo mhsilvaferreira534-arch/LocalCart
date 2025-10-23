@@ -12,20 +12,24 @@ import { useLanguage } from '@/context/language-context';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { Label } from '@/components/ui/label';
 
 export function ProfileTab() {
   const { t } = useLanguage();
   const { toast } = useToast();
+  const [registrationDate, setRegistrationDate] = useState<string | null>(null);
+
+  useEffect(() => {
+    setRegistrationDate(new Date().toLocaleDateString());
+  }, []);
 
   // Static user data
   const user = {
     firstName: "Local",
     lastName: "User",
     email: "user@example.com",
-    registrationDate: new Date().toLocaleDateString(),
     avatarUrl: "https://i.ibb.co/L1LQtBm/pexels-justin-shaifer-1222271.jpg"
   };
 
@@ -77,7 +81,7 @@ export function ProfileTab() {
         </div>
         <div className="space-y-2">
           <p className="text-sm font-medium">{t('account.registrationDate')}</p>
-          <p className="text-muted-foreground">{user.registrationDate}</p>
+          <p className="text-muted-foreground">{registrationDate || '...'}</p>
         </div>
         <Button variant="outline">{t('account.logout')}</Button>
       </CardContent>
