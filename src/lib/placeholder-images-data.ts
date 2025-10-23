@@ -1,4 +1,4 @@
-{
+export const placeholderImagesData = {
   "placeholderImages": [
     {
       "id": "chair",
@@ -87,13 +87,13 @@
     {
       "id": "gourmet-coffee",
       "description": "A bag of gourmet coffee beans",
-      "imageUrl": "https://images.unsplash.com/photo-1599160539120-0381643442b5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxOHx8Y29mZmVlJTIwYmVhbnN8ZW58MHx8fHwxNzYxMjg3MTQ4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://plus.unsplash.com/premium_photo-1675435645225-793f8ef9f707?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTN8fGdyJUMzJUEzbyUyMGRlJTIwY2FmZXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=500",
       "imageHint": "coffee beans"
     },
     {
       "id": "handmade-soap",
       "description": "A bar of handmade artisan soap",
-      "imageUrl": "https://images.unsplash.com/photo-1614728263953-2484c6237831?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxoYW5kbWFkZSUyMHNvYXB8ZW58MHx8fHwxNzYxMjg3MTkxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8c2FiJUMzJUEzb3xlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=500",
       "imageHint": "handmade soap"
     },
     {

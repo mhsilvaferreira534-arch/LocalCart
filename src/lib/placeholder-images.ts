@@ -1,4 +1,4 @@
-import placeholderData from './placeholder-images.json';
+import { placeholderImagesData } from './placeholder-images-data';
 
 export type ImagePlaceholder = {
   id: string;
@@ -8,7 +8,7 @@ export type ImagePlaceholder = {
 };
 
 // Explicitly type the imported data to match the structure of your JSON file
-const data: { placeholderImages: ImagePlaceholder[] } = placeholderData;
+const data: { placeholderImages: ImagePlaceholder[] } = placeholderImagesData;
 
 export const placeholderImages: ImagePlaceholder[] = data.placeholderImages;
 
