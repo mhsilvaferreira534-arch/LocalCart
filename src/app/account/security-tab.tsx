@@ -4,9 +4,9 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { useAuth, useUser, setDocumentNonBlocking, useMemoFirebase } from '@/firebase';
+import { useAuth, useUser, setDocumentNonBlocking, useMemoFirebase, useFirestore } from '@/firebase';
 import { updateEmail, updatePassword, EmailAuthProvider, reauthenticateWithCredential } from 'firebase/auth';
-import { doc, getFirestore } from 'firebase/firestore';
+import { doc } from 'firebase/firestore';
 import { useLanguage } from '@/context/language-context';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -22,7 +22,7 @@ export function SecurityTab() {
   const auth = useAuth();
   const { t } = useLanguage();
   const { toast } = useToast();
-  const firestore = getFirestore();
+  const firestore = useFirestore();
 
   const userDocRef = useMemoFirebase(() => {
     if (!user) return null;

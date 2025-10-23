@@ -1,6 +1,6 @@
 'use client';
 
-import { useUser, useAuth } from '@/firebase';
+import { useUser, useAuth, useFirestore } from '@/firebase';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { useLanguage } from '@/context/language-context';
@@ -10,7 +10,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { CreditCard, Home, Bell, PackageSearch, Tag, ShoppingBasket, Shield } from 'lucide-react';
 import { useDoc } from '@/firebase/firestore/use-doc';
 import { useMemo, useState } from 'react';
-import { doc, getFirestore } from 'firebase/firestore';
+import { doc } from 'firebase/firestore';
 import type { UserAccount } from '@/lib/types';
 import { Skeleton } from '@/components/ui/skeleton';
 import OrdersPage from '../orders/page';
@@ -27,7 +27,7 @@ function AccountPage() {
   const { user, isUserLoading } = useUser();
   const auth = useAuth();
   const { t } = useLanguage();
-  const firestore = getFirestore();
+  const firestore = useFirestore();
   const { toast } = useToast();
 
   const userDocRef = useMemo(() => {

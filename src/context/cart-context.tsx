@@ -4,8 +4,8 @@
 import React, { createContext, useContext, useReducer, ReactNode, useEffect } from 'react';
 import type { CartItem, Order, UserAccount } from '@/lib/types';
 import useLocalStorage from '@/hooks/use-local-storage';
-import { useUser, useDoc, useMemoFirebase } from '@/firebase';
-import { doc, getFirestore } from 'firebase/firestore';
+import { useUser, useDoc, useMemoFirebase, useFirestore } from '@/firebase';
+import { doc } from 'firebase/firestore';
 
 
 type CartState = {
@@ -87,7 +87,7 @@ const getInitialCartState = (): CartItem[] => {
 
 export const CartProvider = ({ children }: { children: ReactNode }) => {
   const { user } = useUser();
-  const firestore = getFirestore();
+  const firestore = useFirestore();
   const [state, dispatch] = useReducer(cartReducer, { items: getInitialCartState() });
   const [orders, setOrders] = useLocalStorage<Order[]>('orders', []);
 

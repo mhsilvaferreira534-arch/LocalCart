@@ -11,13 +11,13 @@ import { useCart } from '@/context/cart-context';
 import { Cart } from '@/components/cart';
 import { Sheet, SheetTrigger } from "@/components/ui/sheet";
 import { useLanguage } from '@/context/language-context';
-import { useUser as useFirebaseUser, useAuth } from '@/firebase';
+import { useUser as useFirebaseUser, useAuth, useFirestore } from '@/firebase';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Skeleton } from './ui/skeleton';
 import { cn } from '@/lib/utils';
 import { useDoc } from '@/firebase/firestore/use-doc';
-import { doc, getFirestore } from 'firebase/firestore';
+import { doc } from 'firebase/firestore';
 import type { UserAccount } from '@/lib/types';
 
 
@@ -28,7 +28,7 @@ export function Header() {
   const auth = useAuth();
   const router = useRouter();
   const pathname = usePathname();
-  const firestore = getFirestore();
+  const firestore = useFirestore();
   
   const userDocRef = useMemo(() => {
     if (!user) return null;

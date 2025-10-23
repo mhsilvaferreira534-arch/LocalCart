@@ -15,14 +15,14 @@ import {
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { useLanguage } from '@/context/language-context';
-import { useAuth, useUser, setDocumentNonBlocking } from '@/firebase';
+import { useAuth, useUser, setDocumentNonBlocking, useFirestore } from '@/firebase';
 import { initiateEmailSignUp } from '@/firebase/non-blocking-login';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useEffect } from 'react';
 import { FirebaseError } from 'firebase/app';
-import { getFirestore, doc } from 'firebase/firestore';
+import { doc } from 'firebase/firestore';
 import type { UserCredential } from 'firebase/auth';
 
 const formSchema = z.object({
@@ -38,7 +38,7 @@ export default function SignUpPage() {
   const { user } = useUser();
   const { toast } = useToast();
   const router = useRouter();
-  const firestore = getFirestore();
+  const firestore = useFirestore();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
