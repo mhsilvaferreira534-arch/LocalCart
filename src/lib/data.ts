@@ -437,7 +437,7 @@ export const products: Product[] = [
       name: 'Juliana R.',
       rating: 4.3,
       reviewCount: 95,
-      avatarUrl: 'https://i.pinimg.com/1200x/95/58/96/9558965f90196df6d9590438c851b2c7.jpg'
+      avatarUrl: 'https://i.ibb.co/yN05M9k/pexels-anastasia-shuraeva-5704720.jpg'
     },
     reviews: [
       {
