@@ -100,7 +100,7 @@ export default function OrdersPage() {
                        <div className="space-y-2">
                           <div className="flex justify-between">
                               <span>{t('cart.subtotal')}</span>
-                              <span>${order.subtotal.toFixed(2)}</span>
+                              <span>${(order.subtotal ?? 0).toFixed(2)}</span>
                           </div>
                            <div className="flex justify-between">
                               <span>{t('shipping.label')}</span>
