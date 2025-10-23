@@ -4,7 +4,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ShoppingCart, Package, LayoutGrid } from 'lucide-react';
+import { ShoppingCart, Package, LayoutGrid, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { useCart } from '@/context/cart-context';
@@ -29,6 +29,7 @@ export function Header() {
   const navLinks = [
     { href: '/', label: t('header.products'), icon: LayoutGrid },
     { href: '/orders', label: t('header.orders'), icon: Package },
+    { href: '/account', label: t('header.account'), icon: User },
   ];
 
   return (
@@ -46,10 +47,11 @@ export function Header() {
               key={link.href}
               href={link.href}
               className={cn(
-                "transition-colors hover:text-foreground",
+                "transition-colors hover:text-foreground flex items-center gap-2",
                 pathname === link.href ? "text-foreground" : "text-foreground/60"
               )}
             >
+              <link.icon className="h-4 w-4" />
               {link.label}
             </Link>
           ))}
