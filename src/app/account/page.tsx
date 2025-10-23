@@ -10,7 +10,8 @@ import { ReceivedOrdersTab } from './tabs/received-orders-tab';
 import { PaymentTab } from './tabs/payment-tab';
 import { SecurityTab } from './tabs/security-tab';
 import { WishlistTab } from './tabs/wishlist-tab';
-import { Heart, Package, Palette, User, CreditCard, Shield, ShoppingBag } from 'lucide-react';
+import { SubscriptionTab } from './tabs/subscription-tab';
+import { Heart, Package, Palette, User, CreditCard, Shield, ShoppingBag, Star } from 'lucide-react';
 import { useUser } from '@/firebase';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
@@ -55,6 +56,10 @@ export default function AccountPage() {
             <Heart className="mr-2 h-4 w-4" />
             {t('account.wishlist.title')}
           </TabsTrigger>
+           <TabsTrigger value="subscription" className="w-full justify-start">
+            <Star className="mr-2 h-4 w-4" />
+            {t('account.subscription.title')}
+          </TabsTrigger>
           <TabsTrigger value="sell" className="w-full justify-start">
              <ShoppingBag className="mr-2 h-4 w-4" />
             {t('account.sell.title')}
@@ -82,6 +87,9 @@ export default function AccountPage() {
           </TabsContent>
            <TabsContent value="wishlist">
             <WishlistTab />
+          </TabsContent>
+           <TabsContent value="subscription">
+            <SubscriptionTab />
           </TabsContent>
           <TabsContent value="sell">
             <SellTab />

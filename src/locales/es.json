@@ -208,7 +208,9 @@
         "errors": {
             "title": "Fallo de inicio de sesión",
             "invalid_credentials": "Credenciales inválidas. Por favor, comprueba tu correo electrónico y contraseña.",
-            "default": "Ocurrió un error inesperado. Por favor, inténtalo de nuevo."
+            "default": "Ocurrió un error inesperado. Por favor, inténtalo de nuevo.",
+            "invalid_email": "Por favor, introduce un correo electrónico válido.",
+            "password_required": "Se requiere la contraseña."
         }
     },
     "signup": {
@@ -231,7 +233,9 @@
             "weak_password": "La contraseña es demasiado débil. Por favor, utiliza al menos 6 caracteres.",
             "default": "Fallo en el registro. Por favor, inténtalo de nuevo.",
             "firstName_required": "El nombre es obligatorio.",
-            "lastName_required": "El apellido es obligatorio."
+            "lastName_required": "El apellido es obligatorio.",
+            "invalid_email": "Por favor, introduce un correo electrónico válido.",
+            "region_required": "La región es obligatoria."
         }
     },
     "account": {
@@ -242,6 +246,7 @@
         "firstName": "Nombre",
         "lastName": "Apellido",
         "registrationDate": "Fecha de registro",
+        "region": "Región",
         "logout": "Cerrar sesión",
         "profile": {
             "title": "Perfil",
@@ -306,8 +311,6 @@
         "security": {
             "title": "Seguridad",
             "description": "Gestiona tu configuración de seguridad.",
-            "empty_title": "Próximamente",
-            "empty_desc": "Las funciones de seguridad avanzadas estarán disponibles aquí.",
             "update_name_title": "Actualizar nombre",
             "update_name_desc": "Cambia tu nombre y apellido.",
             "name_update_success": "Nombre actualizado correctamente.",
@@ -320,6 +323,10 @@
             "current_password_label": "Contraseña actual",
             "new_password_label": "Nueva contraseña",
             "password_update_success": "Contraseña actualizada correctamente.",
+            "two_factor_title": "Autenticación de dos factores",
+            "two_factor_desc": "Añade una capa extra de seguridad a tu cuenta.",
+            "two_factor_enable": "Activar autenticación de dos factores",
+            "two_factor_coming_soon": "Esta función estará disponible próximamente.",
             "errors": {
                 "update_failed": "Error al actualizar",
                 "invalid_email": "Por favor, introduce un correo electrónico válido.",
@@ -340,31 +347,61 @@
             "empty_desc": "Añade un nuevo producto para empezar a vender.",
             "add_button": "Añadir Producto",
             "add_title": "Añadir un Nuevo Producto",
+            "product_added_title": "Producto Añadido",
+            "product_added_desc": "{name} ha sido añadido a tus productos en venta.",
             "form": {
                 "name": "Nombre del Producto",
-                "name_placeholder": "ej., Chaqueta de cuero vintage",
                 "description": "Descripción Corta",
-                "description_placeholder": "ej., Una chaqueta elegante y duradera",
                 "longDescription": "Descripción Completa",
-                "longDescription_placeholder": "Describe tu producto en detalle...",
                 "price": "Precio",
                 "category": "Categoría",
                 "select_category": "Selecciona una categoría",
-                "category_other": "Otro",
-                "imageUrlId": "URL de la Imagen",
-                "imageUrlId_placeholder": "https://ejemplo.com/imagen.jpg",
+                "stock": "Cantidad en Stock",
+                "region": "Región",
+                "select_region": "Selecciona una región",
                 "save": "Guardar Producto",
-                "stock": "Cantidad en Stock"
+                "cancel": "Cancelar"
             },
             "errors": {
                 "name_required": "El nombre del producto es obligatorio.",
                 "description_required": "La descripción corta es obligatoria.",
                 "longDescription_required": "La descripción completa es obligatoria.",
-                "price_required": "El precio debe ser mayor que 0.",
+                "price_required": "El precio debe ser un número positivo.",
                 "category_required": "Por favor, selecciona una categoría.",
-                "imageUrlId_required": "La URL de la imagen es obligatoria.",
-                "stock_required": "La cantidad en stock es obligatoria y no puede ser negativa."
+                "stock_required": "La cantidad en stock es obligatoria y no puede ser negativa.",
+                "region_required": "La región es obligatoria."
             }
+        },
+        "wishlist": {
+            "title": "Lista de deseos",
+            "description": "Tus productos favoritos.",
+            "empty_title": "Tu lista de deseos está vacía",
+            "empty_desc": "Añade productos a tu lista de deseos haciendo clic en el icono del corazón.",
+            "added_title": "Añadido a la Lista de Deseos",
+            "added_desc": "ha sido añadido a tu lista de deseos.",
+            "removed_title": "Eliminado de la Lista de Deseos",
+            "removed_desc": "ha sido eliminado de tu lista de deseos."
+        },
+        "subscription": {
+            "title": "Suscripción",
+            "description": "Gestiona tu suscripción a LocalCart Plus.",
+            "active_title": "¡Eres miembro de LocalCart Plus!",
+            "active_desc": "Disfruta de tus beneficios exclusivos.",
+            "current_plan": "Plan Actual",
+            "status": "Estado",
+            "renewal_date": "Se renueva el",
+            "manage_button": "Gestionar Suscripción",
+            "not_subscribed_title": "Desbloquea Beneficios Exclusivos",
+            "not_subscribed_desc": "Únete a LocalCart Plus para obtener envío gratis, cupones exclusivos y más.",
+            "plus_title": "LocalCart Plus",
+            "price": "R$17,99/mes",
+            "benefit1": "Envío gratis en tiendas seleccionadas",
+            "benefit2": "Cupones exclusivos",
+            "benefit3": "Cashback local",
+            "benefit4": "Entregas prioritarias",
+            "subscribe_button": "Suscríbete Ahora",
+            "subscribed_toast_title": "¡Bienvenido a LocalCart Plus!",
+            "subscribed_toast_desc": "Tu suscripción ya está activa."
         }
     }
 }

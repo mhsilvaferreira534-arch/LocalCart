@@ -1,42 +1,9 @@
 {
   "entities": {
-    "User": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "User",
-      "type": "object",
-      "description": "Represents a user of the LocalCart application.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the user entity."
-        },
-        "username": {
-          "type": "string",
-          "description": "The username of the user."
-        },
-        "email": {
-          "type": "string",
-          "description": "The email address of the user.",
-          "format": "email"
-        },
-        "registrationDate": {
-          "type": "string",
-          "description": "The date and time the user registered.",
-          "format": "date-time"
-        }
-      },
-      "required": [
-        "id",
-        "username",
-        "email",
-        "registrationDate"
-      ]
-    },
     "UserProfile": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "User Profile",
+      "description": "Represents a user's profile information.",
       "type": "object",
-      "description": "Represents a user's profile in the LocalCart application.",
       "properties": {
         "firstName": {
           "type": "string",
@@ -51,203 +18,72 @@
           "description": "The user's email address.",
           "format": "email"
         },
-        "region": {
-          "type": "string",
-          "description": "The user's region."
-        },
         "registrationDate": {
           "type": "string",
           "description": "The date the user registered.",
           "format": "date-time"
+        },
+        "region": {
+          "type": "string",
+          "description": "The user's region."
+        },
+        "avatarUrl": {
+            "type": "string",
+            "description": "URL for the user's avatar image.",
+            "format": "uri"
         }
       },
-      "required": [
-        "firstName",
-        "lastName",
-        "email",
-        "registrationDate"
-      ]
+      "required": ["firstName", "lastName", "email", "registrationDate"]
     },
-    "Product": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Product",
+    "Subscription": {
+      "title": "Subscription",
+      "description": "Represents a user's subscription plan.",
       "type": "object",
-      "description": "Represents a product in the LocalCart application.",
       "properties": {
-        "id": {
+        "plan": {
           "type": "string",
-          "description": "Unique identifier for the product entity."
+          "enum": ["basic", "premium"],
+          "description": "The subscription plan type."
         },
-        "name": {
+        "status": {
           "type": "string",
-          "description": "The name of the product."
+          "enum": ["active", "expired", "canceled"],
+          "description": "The status of the subscription."
         },
-        "description": {
+        "startDate": {
           "type": "string",
-          "description": "A description of the product."
+          "format": "date-time",
+          "description": "The date the subscription started."
         },
-        "price": {
-          "type": "number",
-          "description": "The price of the product."
-        },
-        "imageUrl": {
+        "renewalDate": {
           "type": "string",
-          "description": "URL of the product image.",
-          "format": "uri"
+          "format": "date-time",
+          "description": "The date the subscription is set to renew."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["pix", "card"],
+          "description": "The payment method used for the subscription."
         }
       },
-      "required": [
-        "id",
-        "name",
-        "description",
-        "price",
-        "imageUrl"
-      ]
-    },
-    "Order": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Order",
-      "type": "object",
-      "description": "Represents an order placed by a user.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the order."
-        },
-        "userId": {
-          "type": "string",
-          "description": "Reference to User. (Relationship: User 1:N Order)"
-        },
-        "orderDate": {
-          "type": "string",
-          "description": "The date and time the order was placed.",
-          "format": "date-time"
-        },
-        "totalAmount": {
-          "type": "number",
-          "description": "The total amount of the order."
-        }
-      },
-      "required": [
-        "id",
-        "userId",
-        "orderDate",
-        "totalAmount"
-      ]
-    },
-    "OrderItem": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "OrderItem",
-      "type": "object",
-      "description": "Represents an item within an order.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the order item."
-        },
-        "orderId": {
-          "type": "string",
-          "description": "Reference to Order. (Relationship: Order 1:N OrderItem)"
-        },
-        "productId": {
-          "type": "string",
-          "description": "Reference to Product. (Relationship: Product 1:N OrderItem)"
-        },
-        "quantity": {
-          "type": "number",
-          "description": "The quantity of the product in the order item."
-        },
-        "itemPrice": {
-          "type": "number",
-          "description": "The price of the item."
-        }
-      },
-      "required": [
-        "id",
-        "orderId",
-        "productId",
-        "quantity",
-        "itemPrice"
-      ]
-    },
-    "ProductReview": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "ProductReview",
-      "type": "object",
-      "description": "Represents a review for a product.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the product review."
-        },
-        "productId": {
-          "type": "string",
-          "description": "Reference to Product. (Relationship: Product 1:N ProductReview)"
-        },
-        "userId": {
-          "type": "string",
-          "description": "Reference to User. (Relationship: User 1:N ProductReview)"
-        },
-        "reviewText": {
-          "type": "string",
-          "description": "The text content of the product review."
-        },
-        "rating": {
-          "type": "number",
-          "description": "The rating given to the product (e.g., 1-5)."
-        },
-        "submissionDate": {
-          "type": "string",
-          "description": "The date and time the review was submitted.",
-          "format": "date-time"
-        }
-      },
-      "required": [
-        "id",
-        "productId",
-        "userId",
-        "reviewText",
-        "rating",
-        "submissionDate"
-      ]
+      "required": ["plan", "status", "startDate", "renewalDate"]
     }
   },
   "auth": {
-    "providers": [
-      "password",
-      "anonymous"
-    ]
+    "providers": ["password", "anonymous"]
   },
   "firestore": {
     "/users/{userId}": {
       "schema": {
         "$ref": "#/entities/UserProfile"
       },
-      "description": "Stores user profiles. Path-based ownership: only the user can read/write their profile data."
+      "description": "Stores user profiles."
     },
-    "/products/{productId}": {
+    "/users/{userId}/subscriptions/{subscriptionId}": {
       "schema": {
-        "$ref": "#/entities/Product"
+        "$ref": "#/entities/Subscription"
       },
-      "description": "Stores product information. Publicly readable."
-    },
-    "/users/{userId}/orders/{orderId}": {
-      "schema": {
-        "$ref": "#/entities/Order"
-      },
-      "description": "Stores orders placed by users. Path-based ownership: only the user can access their orders."
-    },
-    "/users/{userId}/orders/{orderId}/orderItems/{orderItemId}": {
-      "schema": {
-        "$ref": "#/entities/OrderItem"
-      },
-      "description": "Stores items within an order. Path-based ownership: only the user can access items in their orders."
-    },
-    "/products/{productId}/productReviews/{productReviewId}": {
-      "schema": {
-        "$ref": "#/entities/ProductReview"
-      },
-      "description": "Stores reviews for products. Includes denormalized `userId` for independent access control."
+      "description": "Stores a user's subscription information. Only the user can read/write their subscription."
     }
   }
 }

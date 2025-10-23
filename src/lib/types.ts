@@ -9,7 +9,7 @@ export type Seller = {
 };
 
 export type Product = {
-  id: string;
+  id:string;
   name: string;
   description: string;
   longDescription: string;

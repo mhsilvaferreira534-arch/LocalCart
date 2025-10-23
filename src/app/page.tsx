@@ -9,6 +9,7 @@ import { useLanguage } from '@/context/language-context';
 import { Input } from '@/components/ui/input';
 import { Search } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { SubscriptionCard } from '@/components/subscription-card';
 
 const categories = ['All', ...Array.from(new Set(products.map((p) => p.category)))];
 const regions = ['All', ...Array.from(new Set(products.map((p) => p.region)))];
@@ -84,6 +85,11 @@ export default function Home() {
           </SelectContent>
         </Select>
       </div>
+
+       <div className="mb-12">
+        <SubscriptionCard />
+      </div>
+
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {filteredProducts.map((product) => (
           <ProductCard key={product.id} product={product} />

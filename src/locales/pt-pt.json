@@ -19,7 +19,9 @@
         "accessories": "Acessórios",
         "electronics": "Eletrónica",
         "home": "Casa",
-        "bakery": "Padaria"
+        "bakery": "Padaria",
+        "food": "Alimentos",
+        "apparel": "Vestuário"
     },
     "products": {
         "1": {
@@ -91,6 +93,26 @@
             "name": "Bolo de Chocolate",
             "description": "Bolo de chocolate rico e decadente.",
             "longDescription": "Delicie-se com o nosso rico bolo de chocolate, feito com o melhor cacau e um ganache suave e sedoso. Cada fatia é um equilíbrio perfeito entre bolo húmido e cobertura cremosa. Ideal para celebrações ou um mimo especial."
+        },
+        "15": {
+            "name": "Grãos de Café Gourmet",
+            "description": "Grãos de café de origem única, recém-torrados.",
+            "longDescription": "Experimente os sabores ricos e complexos dos nossos grãos de café gourmet de origem única. Provenientes das melhores regiões cafeeiras de Pernambuco, estes grãos são torrados à perfeição para realçar as suas notas únicas de chocolate e citrinos. Ideal para qualquer método de preparação."
+        },
+        "16": {
+            "name": "Sabonete Artesanal",
+            "description": "Sabonete natural com óleos essenciais.",
+            "longDescription": "Cuide da sua pele com o nosso sabonete artesanal totalmente natural. Feito com uma mistura de óleos nutritivos e perfumado com óleos essenciais puros, este sabonete limpa suavemente sem remover a humidade. Cada barra é única e feita à mão com carinho."
+        },
+        "17": {
+            "name": "Camisa de Linho Natural",
+            "description": "Camisa de linho leve e respirável.",
+            "longDescription": "Fique fresco e elegante com a nossa Camisa de Linho Natural. Feita de 100% linho puro, esta camisa é incrivelmente leve e respirável, tornando-a perfeita para o clima quente de Pernambuco. O seu design clássico torna-a uma peça versátil para qualquer guarda-roupa."
+        },
+        "18": {
+            "name": "Mel Local Orgânico",
+            "description": "Mel puro e cru de abelhas locais.",
+            "longDescription": "Prove a doçura da natureza com o nosso Mel Local Orgânico. Colhido de flores silvestres no campo de Pernambuco, este mel cru não é filtrado e é rico em benefícios naturais. Perfeito para adoçar o chá, regar o iogurte ou como remédio natural."
         }
     },
     "product": {
@@ -186,7 +208,9 @@
         "errors": {
             "title": "Falha no Início de Sessão",
             "invalid_credentials": "Credenciais inválidas. Por favor, verifique o seu e-mail e palavra-passe.",
-            "default": "Ocorreu um erro inesperado. Por favor, tente novamente."
+            "default": "Ocorreu um erro inesperado. Por favor, tente novamente.",
+            "invalid_email": "Por favor, introduza um e-mail válido.",
+            "password_required": "A palavra-passe é obrigatória."
         }
     },
     "signup": {
@@ -209,7 +233,9 @@
             "weak_password": "A palavra-passe é demasiado fraca. Por favor, utilize pelo menos 6 caracteres.",
             "default": "Falha no registo. Por favor, tente novamente.",
             "firstName_required": "O nome próprio é obrigatório.",
-            "lastName_required": "O apelido é obrigatório."
+            "lastName_required": "O apelido é obrigatório.",
+            "invalid_email": "Por favor, introduza um e-mail válido.",
+            "region_required": "A região é obrigatória."
         }
     },
     "account": {
@@ -220,6 +246,7 @@
         "firstName": "Nome Próprio",
         "lastName": "Apelido",
         "registrationDate": "Data de Registo",
+        "region": "Região",
         "logout": "Terminar Sessão",
         "profile": {
             "title": "Perfil",
@@ -284,8 +311,6 @@
         "security": {
             "title": "Segurança",
             "description": "Gira as suas definições de segurança.",
-            "empty_title": "Brevemente",
-            "empty_desc": "Funcionalidades de segurança avançadas estarão disponíveis aqui.",
             "update_name_title": "Atualizar Nome",
             "update_name_desc": "Altere o seu nome e apelido.",
             "name_update_success": "Nome atualizado com sucesso.",
@@ -298,6 +323,10 @@
             "current_password_label": "Palavra-passe Atual",
             "new_password_label": "Nova Palavra-passe",
             "password_update_success": "Palavra-passe atualizada com sucesso.",
+            "two_factor_title": "Autenticação de Dois Fatores",
+            "two_factor_desc": "Adicione uma camada extra de segurança à sua conta.",
+            "two_factor_enable": "Ativar Autenticação de Dois Fatores",
+            "two_factor_coming_soon": "Este recurso estará disponível em breve.",
             "errors": {
                 "update_failed": "Falha na Atualização",
                 "invalid_email": "Por favor, introduza um e-mail válido.",
@@ -318,21 +347,20 @@
             "empty_desc": "Adicione um novo produto para começar a vender.",
             "add_button": "Adicionar Produto",
             "add_title": "Adicionar um Novo Produto",
+            "product_added_title": "Produto Adicionado",
+            "product_added_desc": "{name} foi adicionado aos seus produtos à venda.",
             "form": {
                 "name": "Nome do Produto",
-                "name_placeholder": "ex: Casaco de Couro Vintage",
                 "description": "Descrição Curta",
-                "description_placeholder": "ex: Um casaco elegante e durável",
                 "longDescription": "Descrição Completa",
-                "longDescription_placeholder": "Descreva o seu produto em detalhe...",
                 "price": "Preço",
                 "category": "Categoria",
                 "select_category": "Selecione uma categoria",
-                "category_other": "Outra",
-                "imageUrlId": "URL da Imagem",
-                "imageUrlId_placeholder": "https://exemplo.com/imagem.jpg",
+                "stock": "Quantidade em Stock",
+                "region": "Região",
+                "select_region": "Selecione uma região",
                 "save": "Guardar Produto",
-                "stock": "Quantidade em Stock"
+                "cancel": "Cancelar"
             },
             "errors": {
                 "name_required": "O nome do produto é obrigatório.",
@@ -340,9 +368,40 @@
                 "longDescription_required": "A descrição completa é obrigatória.",
                 "price_required": "O preço deve ser superior a 0.",
                 "category_required": "Por favor, selecione uma categoria.",
-                "imageUrlId_required": "O URL da imagem é obrigatório.",
-                "stock_required": "A quantidade em stock é obrigatória e não pode ser negativa."
+                "stock_required": "A quantidade em stock é obrigatória e não pode ser negativa.",
+                "region_required": "A região é obrigatória."
             }
+        },
+        "wishlist": {
+            "title": "Lista de Desejos",
+            "description": "Os seus produtos favoritos.",
+            "empty_title": "A sua lista de desejos está vazia",
+            "empty_desc": "Adicione produtos à sua lista de desejos clicando no ícone de coração.",
+            "added_title": "Adicionado à Lista de Desejos",
+            "added_desc": "foi adicionado à sua lista de desejos.",
+            "removed_title": "Removido da Lista de Desejos",
+            "removed_desc": "foi removido da sua lista de desejos."
+        },
+        "subscription": {
+            "title": "Subscrição",
+            "description": "Gira a sua subscrição LocalCart Plus.",
+            "active_title": "Você é um membro LocalCart Plus!",
+            "active_desc": "Desfrute dos seus benefícios exclusivos.",
+            "current_plan": "Plano Atual",
+            "status": "Estado",
+            "renewal_date": "Renova em",
+            "manage_button": "Gerir Subscrição",
+            "not_subscribed_title": "Desbloqueie Benefícios Exclusivos",
+            "not_subscribed_desc": "Adira ao LocalCart Plus para obter portes grátis, cupões exclusivos e mais.",
+            "plus_title": "LocalCart Plus",
+            "price": "R$17,99/mês",
+            "benefit1": "Portes grátis em lojas selecionadas",
+            "benefit2": "Cupões exclusivos",
+            "benefit3": "Cashback local",
+            "benefit4": "Entregas prioritárias",
+            "subscribe_button": "Subscreva Agora",
+            "subscribed_toast_title": "Bem-vindo ao LocalCart Plus!",
+            "subscribed_toast_desc": "A sua subscrição está agora ativa."
         }
     }
 }

@@ -47,7 +47,7 @@
         "5": {
             "name": "Smartwatch Zenith",
             "description": "Monitore sua atividade física, fique conectado.",
-            "longDescription": "O Smartwatch Zenith é o wearable definitivo para uma vida conectada. Monitore seus treinos, sua frequência cardíaca, receba notificações e muito more, tudo a partir do seu pulso. Com uma tela vibrante e uma bateria que dura uma semana, ele acompanha seu estilo de vida agitado."
+            "longDescription": "O Smartwatch Zenith é o wearable definitivo para uma vida conectada. Monitore seus treinos, sua frequência cardíaca, receba notificações e muito mais, tudo a partir do seu pulso. Com uma tela vibrante e uma bateria que dura uma semana, ele acompanha seu estilo de vida agitado."
         },
         "6": {
             "name": "Caixa de Som Sem Fio Echo",
@@ -208,7 +208,9 @@
         "errors": {
             "title": "Falha no Login",
             "invalid_credentials": "Credenciais inválidas. Por favor, verifique seu e-mail e senha.",
-            "default": "Ocorreu um erro inesperado. Por favor, tente novamente."
+            "default": "Ocorreu um erro inesperado. Por favor, tente novamente.",
+             "invalid_email": "Por favor, insira um e-mail válido.",
+            "password_required": "A senha é obrigatória."
         }
     },
     "signup": {
@@ -231,7 +233,9 @@
             "weak_password": "A senha é muito fraca. Por favor, use pelo menos 6 caracteres.",
             "default": "Falha no cadastro. Por favor, tente novamente.",
             "firstName_required": "O nome é obrigatório.",
-            "lastName_required": "O sobrenome é obrigatório."
+            "lastName_required": "O sobrenome é obrigatório.",
+            "invalid_email": "Por favor, insira um e-mail válido.",
+            "region_required": "A região é obrigatória."
         }
     },
     "account": {
@@ -242,6 +246,7 @@
         "firstName": "Nome",
         "lastName": "Sobrenome",
         "registrationDate": "Data de Cadastro",
+        "region": "Região",
         "logout": "Sair",
         "profile": {
             "title": "Perfil",
@@ -373,8 +378,27 @@
             "added_desc": "foi adicionado à sua lista de desejos.",
             "removed_title": "Removido da Lista de Desejos",
             "removed_desc": "foi removido da sua lista de desejos."
+        },
+        "subscription": {
+            "title": "Assinatura",
+            "description": "Gerencie sua assinatura LocalCart Plus.",
+            "active_title": "Você é um membro LocalCart Plus!",
+            "active_desc": "Aproveite seus benefícios exclusivos.",
+            "current_plan": "Plano Atual",
+            "status": "Status",
+            "renewal_date": "Renova em",
+            "manage_button": "Gerenciar Assinatura",
+            "not_subscribed_title": "Desbloqueie Benefícios Exclusivos",
+            "not_subscribed_desc": "Assine o LocalCart Plus para ter frete grátis, cupons exclusivos e mais.",
+            "plus_title": "LocalCart Plus",
+            "price": "R$17,99/mês",
+            "benefit1": "Frete grátis em lojas selecionadas",
+            "benefit2": "Cupons exclusivos",
+            "benefit3": "Cashback local",
+            "benefit4": "Entregas prioritárias",
+            "subscribe_button": "Assine Agora",
+            "subscribed_toast_title": "Bem-vindo ao LocalCart Plus!",
+            "subscribed_toast_desc": "Sua assinatura está ativa."
         }
     }
 }
-
-    
