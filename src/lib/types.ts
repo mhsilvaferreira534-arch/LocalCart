@@ -1,3 +1,4 @@
+
 import type { AnalyzeProductReviewsOutput } from "@/ai/flows/analyze-product-reviews";
 
 export type Seller = {
@@ -46,6 +47,8 @@ export type Order = {
   id: string;
   date: string;
   items: CartItem[];
+  subtotal: number;
+  shippingCost: number;
   total: number;
   buyer: {
     id: 'local-user',
@@ -86,3 +89,5 @@ export type Subscription = {
   renewalDate: string;
   paymentMethod?: 'pix' | 'card';
 };
+
+    

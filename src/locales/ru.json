@@ -104,6 +104,7 @@
         "title": "Корзина",
         "empty": "Ваша корзина пуста",
         "total": "Итого",
+        "subtotal": "Промежуточный итог",
         "checkout": "Оформить заказ",
         "checkout_success_title": "Заказ успешно оформлен!",
         "checkout_success_desc": "Ваш заказ был размещен."
@@ -311,5 +312,22 @@
                 "stock_required": "Количество на складе обязательно и не может быть отрицательным."
             }
         }
+    },
+    "shipping": {
+        "title": "Рассчитать доставку",
+        "select_address": "Выберите адрес для расчета",
+        "login_to_calculate": "Войдите, чтобы рассчитать доставку",
+        "no_address_found": "Адреса не найдены",
+        "add_address_link": "Добавьте адрес в своем аккаунте",
+        "cost_label": "Стоимость доставки",
+        "free": "Бесплатно",
+        "label": "Доставка",
+        "free_shipping_subscriber_title": "Бесплатная доставка!",
+        "free_shipping_subscriber_desc": "Как участник LocalCart Plus, ваша доставка бесплатна.",
+        "calculated_title": "Доставка рассчитана",
+        "calculated_desc": "Стоимость доставки по выбранному адресу составляет ${cost}.",
+        "calculate_to_checkout": "Рассчитать доставку для оформления заказа"
     }
 }
+
+    

@@ -22,7 +22,7 @@ type CartContextType = {
   removeItem: (id: string) => void;
   updateQuantity: (id: string, quantity: number) => void;
   clearCart: () => void;
-  checkout: () => void;
+  checkout: (shippingCost: number) => void;
   getCartTotal: () => number;
   getCartItemCount: () => number;
 };
@@ -118,13 +118,16 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     return state.items.reduce((count, item) => count + item.quantity, 0);
   };
 
-  const checkout = () => {
+  const checkout = (shippingCost: number = 0) => {
     if(state.items.length === 0) return;
+    const subtotal = getCartTotal();
     const newOrder: Order = {
       id: new Date().toISOString(),
       date: new Date().toLocaleDateString(),
       items: state.items,
-      total: getCartTotal(),
+      subtotal: subtotal,
+      shippingCost: shippingCost,
+      total: subtotal + shippingCost,
       buyer: {
         id: 'local-user',
         name: `User`,
@@ -149,3 +152,5 @@ export const useCart = () => {
   }
   return context;
 };
+
+    

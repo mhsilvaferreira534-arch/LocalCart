@@ -4,18 +4,24 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useLanguage } from '@/context/language-context';
-import type { Product } from '@/lib/types';
+import type { Product, Subscription, Address } from '@/lib/types';
 import type { ImagePlaceholder } from '@/lib/placeholder-images';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ProductReviews } from '@/components/product-reviews';
 import { AddToCartButton } from './add-to-cart-button';
-import { Star, MapPin, Heart } from 'lucide-react';
+import { Star, MapPin, Heart, Truck, Home, Briefcase, MapPin as MapPinIcon } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { useWishlist } from '@/context/wishlist-context';
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
+import { useState } from 'react';
+import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
+import { collection } from 'firebase/firestore';
+import useLocalStorage from '@/hooks/use-local-storage';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 
 interface ProductDetailsClientProps {
@@ -44,12 +50,48 @@ const StarRating = ({ rating, reviewCount }: { rating: number; reviewCount: numb
   );
 };
 
+const AddressIcon = ({ type }: { type: Address['type'] }) => {
+  switch (type) {
+    case 'Home':
+      return <Home className="h-4 w-4 mr-2" />;
+    case 'Work':
+      return <Briefcase className="h-4 w-4 mr-2" />;
+    default:
+      return <MapPinIcon className="h-4 w-4 mr-2" />;
+  }
+};
 
 export function ProductDetailsClient({ product, image }: ProductDetailsClientProps) {
   const { t } = useLanguage();
   const { wishlist, toggleWishlist } = useWishlist();
   const { toast } = useToast();
   const isInWishlist = wishlist.some(item => item.id === product.id);
+
+  const { user } = useUser();
+  const firestore = useFirestore();
+  const [addresses] = useLocalStorage<Address[]>('user-addresses', []);
+  const [shippingCost, setShippingCost] = useState<number | null>(null);
+
+  const subscriptionsQuery = useMemoFirebase(() => {
+    if (!user) return null;
+    return collection(firestore, 'users', user.uid, 'subscriptions');
+  }, [firestore, user]);
+
+  const { data: subscriptions } = useCollection<Subscription>(subscriptionsQuery);
+  const isSubscriber = subscriptions?.some(sub => sub.status === 'active') ?? false;
+
+  const calculateShipping = (addressId: string) => {
+    if(isSubscriber) {
+      setShippingCost(0);
+      toast({ title: t('shipping.free_shipping_subscriber_title'), description: t('shipping.free_shipping_subscriber_desc') });
+    } else if (addressId) {
+      // Mock calculation
+      setShippingCost(15.00);
+      toast({ title: t('shipping.calculated_title'), description: t('shipping.calculated_desc', { cost: (15.00).toFixed(2) }) });
+    } else {
+      setShippingCost(null);
+    }
+  }
 
   const localizedProduct = {
     ...product,
@@ -120,6 +162,49 @@ export function ProductDetailsClient({ product, image }: ProductDetailsClientPro
           </div>
           <p className="text-lg text-muted-foreground">{localizedProduct.description}</p>
           <AddToCartButton product={localizedProduct} />
+          
+          <Card>
+              <CardHeader>
+                  <CardTitle className="flex items-center text-lg">
+                      <Truck className="h-5 w-5 mr-2" />
+                      {t('shipping.title')}
+                  </CardTitle>
+              </CardHeader>
+              <CardContent>
+                  {user && addresses.length > 0 ? (
+                    <div className="space-y-4">
+                      <Select onValueChange={calculateShipping}>
+                        <SelectTrigger>
+                          <SelectValue placeholder={t('shipping.select_address')} />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {addresses.map(address => (
+                            <SelectItem key={address.id} value={address.id!}>
+                               <div className="flex items-center">
+                                <AddressIcon type={address.type} />
+                                <span>{address.street}, {address.city}</span>
+                               </div>
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      {shippingCost !== null && (
+                          <p className="font-semibold text-primary">{t('shipping.cost_label')}: {shippingCost === 0 ? t('shipping.free') : `$${shippingCost.toFixed(2)}`}</p>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="text-center text-sm text-muted-foreground py-2">
+                       <p>{user ? t('shipping.no_address_found') : t('shipping.login_to_calculate')}</p>
+                       <Button variant="link" asChild className="mt-1">
+                         <Link href={user ? "/account" : "/login"}>
+                           {user ? t('shipping.add_address_link') : t('header.login')}
+                         </Link>
+                       </Button>
+                    </div>
+                  )}
+              </CardContent>
+          </Card>
+
           <div className="flex flex-wrap gap-2">
             {localizedProduct.tags.map(tag => (
                 <Badge key={tag} variant="outline" className="capitalize">{tag}</Badge>
@@ -147,3 +232,5 @@ export function ProductDetailsClient({ product, image }: ProductDetailsClientPro
     </div>
   );
 }
+
+    

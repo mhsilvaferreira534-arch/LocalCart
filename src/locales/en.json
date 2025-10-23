@@ -129,6 +129,7 @@
         "title": "Cart",
         "empty": "Your cart is empty",
         "total": "Total",
+        "subtotal": "Subtotal",
         "checkout": "Checkout",
         "checkout_success_title": "Checkout Successful!",
         "checkout_success_desc": "Your order has been placed."
@@ -403,5 +404,22 @@
             "subscribed_toast_title": "Welcome to LocalCart Plus!",
             "subscribed_toast_desc": "Your subscription is now active."
         }
+    },
+    "shipping": {
+        "title": "Calculate Shipping",
+        "select_address": "Select an address to calculate",
+        "login_to_calculate": "Login to calculate shipping",
+        "no_address_found": "No addresses found",
+        "add_address_link": "Add an address in your account",
+        "cost_label": "Shipping Cost",
+        "free": "Free",
+        "label": "Shipping",
+        "free_shipping_subscriber_title": "Free Shipping!",
+        "free_shipping_subscriber_desc": "As a LocalCart Plus member, your shipping is free.",
+        "calculated_title": "Shipping Calculated",
+        "calculated_desc": "Shipping cost for the selected address is ${cost}.",
+        "calculate_to_checkout": "Calculate shipping to checkout"
     }
 }
+
+    

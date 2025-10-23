@@ -104,6 +104,7 @@
         "title": "Warenkorb",
         "empty": "Ihr Warenkorb ist leer",
         "total": "Gesamt",
+        "subtotal": "Zwischensumme",
         "checkout": "Zur Kasse",
         "checkout_success_title": "Kauf erfolgreich!",
         "checkout_success_desc": "Ihre Bestellung wurde aufgegeben."
@@ -311,5 +312,22 @@
                 "stock_required": "Lagermenge ist erforderlich und darf nicht negativ sein."
             }
         }
+    },
+    "shipping": {
+        "title": "Versand berechnen",
+        "select_address": "Wählen Sie eine Adresse zur Berechnung aus",
+        "login_to_calculate": "Melden Sie sich an, um den Versand zu berechnen",
+        "no_address_found": "Keine Adressen gefunden",
+        "add_address_link": "Fügen Sie eine Adresse in Ihrem Konto hinzu",
+        "cost_label": "Versandkosten",
+        "free": "Kostenlos",
+        "label": "Versand",
+        "free_shipping_subscriber_title": "Kostenloser Versand!",
+        "free_shipping_subscriber_desc": "Als LocalCart Plus-Mitglied ist Ihr Versand kostenlos.",
+        "calculated_title": "Versand berechnet",
+        "calculated_desc": "Die Versandkosten für die ausgewählte Adresse betragen ${cost}.",
+        "calculate_to_checkout": "Versand zum Bezahlen berechnen"
     }
 }
+
+    

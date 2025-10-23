@@ -129,6 +129,7 @@
         "title": "Carrinho",
         "empty": "Seu carrinho está vazio",
         "total": "Total",
+        "subtotal": "Subtotal",
         "checkout": "Finalizar Compra",
         "checkout_success_title": "Compra realizada com sucesso!",
         "checkout_success_desc": "Seu pedido foi efetuado."
@@ -403,5 +404,22 @@
             "subscribed_toast_title": "Bem-vindo ao LocalCart Plus!",
             "subscribed_toast_desc": "Sua assinatura está ativa."
         }
+    },
+    "shipping": {
+        "title": "Calcular Frete",
+        "select_address": "Selecione um endereço para calcular",
+        "login_to_calculate": "Faça login para calcular o frete",
+        "no_address_found": "Nenhum endereço encontrado",
+        "add_address_link": "Adicionar um endereço na sua conta",
+        "cost_label": "Custo do Frete",
+        "free": "Grátis",
+        "label": "Frete",
+        "free_shipping_subscriber_title": "Frete Grátis!",
+        "free_shipping_subscriber_desc": "Como membro LocalCart Plus, seu frete é por nossa conta.",
+        "calculated_title": "Frete Calculado",
+        "calculated_desc": "O custo do frete para o endereço selecionado é de R${cost}.",
+        "calculate_to_checkout": "Calcular frete para finalizar"
     }
 }
+
+    

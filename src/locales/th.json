@@ -104,6 +104,7 @@
         "title": "รถเข็น",
         "empty": "รถเข็นของคุณว่างเปล่า",
         "total": "รวม",
+        "subtotal": "ยอดรวมย่อย",
         "checkout": "ชำระเงิน",
         "checkout_success_title": "ชำrateเงินสำเร็จ!",
         "checkout_success_desc": "คำสั่งซื้อของคุณถูก đặtแล้ว"
@@ -311,5 +312,22 @@
                 "stock_required": "จำนวนสต็อกเป็นสิ่งจำเป็นและไม่สามารถเป็นค่าลบได้"
             }
         }
+    },
+    "shipping": {
+        "title": "คำนวณค่าจัดส่ง",
+        "select_address": "เลือกที่อยู่ที่จะคำนวณ",
+        "login_to_calculate": "เข้าสู่ระบบเพื่อคำนวณค่าจัดส่ง",
+        "no_address_found": "ไม่พบที่อยู่",
+        "add_address_link": "เพิ่มที่อยู่ในบัญชีของคุณ",
+        "cost_label": "ค่าจัดส่ง",
+        "free": "ฟรี",
+        "label": "การจัดส่ง",
+        "free_shipping_subscriber_title": "จัดส่งฟรี!",
+        "free_shipping_subscriber_desc": "ในฐานะสมาชิก LocalCart Plus การจัดส่งของคุณฟรี",
+        "calculated_title": "คำนวณค่าจัดส่งแล้ว",
+        "calculated_desc": "ค่าจัดส่งสำหรับที่อยู่ที่เลือกคือ ${cost}",
+        "calculate_to_checkout": "คำนวณค่าจัดส่งเพื่อชำระเงิน"
     }
 }
+
+    

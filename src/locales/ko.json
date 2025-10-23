@@ -104,6 +104,7 @@
         "title": "장바구니",
         "empty": "장바구니가 비어 있습니다",
         "total": "합계",
+        "subtotal": "소계",
         "checkout": "결제하기",
         "checkout_success_title": "결제 성공!",
         "checkout_success_desc": "주문이 완료되었습니다."
@@ -311,5 +312,22 @@
                 "stock_required": "재고 수량은 필수이며 음수일 수 없습니다."
             }
         }
+    },
+    "shipping": {
+        "title": "배송비 계산",
+        "select_address": "계산할 주소 선택",
+        "login_to_calculate": "배송비를 계산하려면 로그인하세요",
+        "no_address_found": "주소를 찾을 수 없음",
+        "add_address_link": "계정에 주소 추가",
+        "cost_label": "배송비",
+        "free": "무료",
+        "label": "배송",
+        "free_shipping_subscriber_title": "무료 배송!",
+        "free_shipping_subscriber_desc": "LocalCart Plus 회원이므로 배송비가 무료입니다.",
+        "calculated_title": "배송비 계산됨",
+        "calculated_desc": "선택한 주소의 배송비는 ${cost}입니다.",
+        "calculate_to_checkout": "결제할 배송비 계산"
     }
 }
+
+    

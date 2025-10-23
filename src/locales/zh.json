@@ -104,6 +104,7 @@
         "title": "购物车",
         "empty": "您的购物车是空的",
         "total": "总计",
+        "subtotal": "小计",
         "checkout": "结账",
         "checkout_success_title": "结账成功！",
         "checkout_success_desc": "您的订单已下达。"
@@ -311,5 +312,22 @@
                 "stock_required": "库存数量是必需的，不能为负数。"
             }
         }
+    },
+    "shipping": {
+        "title": "计算运费",
+        "select_address": "选择要计算的地址",
+        "login_to_calculate": "登录以计算运费",
+        "no_address_found": "未找到地址",
+        "add_address_link": "在您的帐户中添加地址",
+        "cost_label": "运费",
+        "free": "免费",
+        "label": "运输",
+        "free_shipping_subscriber_title": "免运费！",
+        "free_shipping_subscriber_desc": "作为 LocalCart Plus 会员，您的运费是免费的。",
+        "calculated_title": "运费已计算",
+        "calculated_desc": "所选地址的运费为 ${cost}。",
+        "calculate_to_checkout": "计算运费以结帐"
     }
 }
+
+    

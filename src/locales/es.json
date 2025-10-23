@@ -129,6 +129,7 @@
         "title": "Carrito",
         "empty": "Tu carrito está vacío",
         "total": "Total",
+        "subtotal": "Subtotal",
         "checkout": "Pagar",
         "checkout_success_title": "¡Compra exitosa!",
         "checkout_success_desc": "Tu pedido ha sido realizado."
@@ -403,5 +404,22 @@
             "subscribed_toast_title": "¡Bienvenido a LocalCart Plus!",
             "subscribed_toast_desc": "Tu suscripción ya está activa."
         }
+    },
+    "shipping": {
+        "title": "Calcular Envío",
+        "select_address": "Selecciona una dirección para calcular",
+        "login_to_calculate": "Inicia sesión para calcular el envío",
+        "no_address_found": "No se encontraron direcciones",
+        "add_address_link": "Añade una dirección en tu cuenta",
+        "cost_label": "Costo de Envío",
+        "free": "Gratis",
+        "label": "Envío",
+        "free_shipping_subscriber_title": "¡Envío Gratis!",
+        "free_shipping_subscriber_desc": "Como miembro de LocalCart Plus, tu envío es gratuito.",
+        "calculated_title": "Envío Calculado",
+        "calculated_desc": "El costo de envío para la dirección seleccionada es de ${cost}.",
+        "calculate_to_checkout": "Calcular envío para pagar"
     }
 }
+
+    

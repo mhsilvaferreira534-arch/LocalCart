@@ -129,6 +129,7 @@
         "title": "Carrinho",
         "empty": "O seu carrinho está vazio",
         "total": "Total",
+        "subtotal": "Subtotal",
         "checkout": "Finalizar Compra",
         "checkout_success_title": "Compra efetuada com sucesso!",
         "checkout_success_desc": "A sua encomenda foi efetuada."
@@ -403,5 +404,22 @@
             "subscribed_toast_title": "Bem-vindo ao LocalCart Plus!",
             "subscribed_toast_desc": "A sua subscrição está agora ativa."
         }
+    },
+     "shipping": {
+        "title": "Calcular Portes",
+        "select_address": "Selecione uma morada para calcular",
+        "login_to_calculate": "Inicie sessão para calcular os portes",
+        "no_address_found": "Nenhuma morada encontrada",
+        "add_address_link": "Adicionar uma morada na sua conta",
+        "cost_label": "Custo dos Portes",
+        "free": "Grátis",
+        "label": "Portes",
+        "free_shipping_subscriber_title": "Portes Grátis!",
+        "free_shipping_subscriber_desc": "Como membro LocalCart Plus, os seus portes são por nossa conta.",
+        "calculated_title": "Portes Calculados",
+        "calculated_desc": "O custo dos portes para a morada selecionada é de {cost}€.",
+        "calculate_to_checkout": "Calcular portes para finalizar"
     }
 }
+
+    

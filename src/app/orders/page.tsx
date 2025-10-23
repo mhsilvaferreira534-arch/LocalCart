@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from 'next/image';
@@ -66,7 +67,6 @@ export default function OrdersPage() {
                   </AccordionTrigger>
                   <AccordionContent className="px-6 pb-4">
                     <div className="space-y-4">
-                      <Separator />
                       <h4 className="font-semibold">{t('orders.items')}</h4>
                       {order.items.map((item) => {
                         const image = getPlaceholderImage(item.imageUrlId);
@@ -96,6 +96,21 @@ export default function OrdersPage() {
                           </div>
                         );
                       })}
+                      <Separator />
+                       <div className="space-y-2">
+                          <div className="flex justify-between">
+                              <span>{t('cart.subtotal')}</span>
+                              <span>${order.subtotal.toFixed(2)}</span>
+                          </div>
+                           <div className="flex justify-between">
+                              <span>{t('shipping.label')}</span>
+                              <span>{order.shippingCost === 0 ? t('shipping.free') : `$${order.shippingCost.toFixed(2)}`}</span>
+                          </div>
+                           <div className="flex justify-between font-bold">
+                              <span>{t('cart.total')}</span>
+                              <span>${order.total.toFixed(2)}</span>
+                          </div>
+                       </div>
                     </div>
                   </AccordionContent>
                 </AccordionItem>
@@ -107,3 +122,5 @@ export default function OrdersPage() {
     </div>
   );
 }
+
+    

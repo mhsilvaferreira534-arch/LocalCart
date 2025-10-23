@@ -104,6 +104,7 @@
         "title": "カート",
         "empty": "カートは空です",
         "total": "合計",
+        "subtotal": "小計",
         "checkout": "チェックアウト",
         "checkout_success_title": "チェックアウト成功！",
         "checkout_success_desc": "ご注文が完了しました。"
@@ -311,5 +312,22 @@
                 "stock_required": "在庫数量は必須であり、負の値にすることはできません。"
             }
         }
+    },
+    "shipping": {
+        "title": "送料を計算",
+        "select_address": "計算する住所を選択",
+        "login_to_calculate": "送料を計算するにはログインしてください",
+        "no_address_found": "住所が見つかりません",
+        "add_address_link": "アカウントに住所を追加する",
+        "cost_label": "送料",
+        "free": "無料",
+        "label": "配送",
+        "free_shipping_subscriber_title": "送料無料！",
+        "free_shipping_subscriber_desc": "LocalCart Plusメンバーとして、送料は無料です。",
+        "calculated_title": "送料計算済み",
+        "calculated_desc": "選択した住所の送料は${cost}です。",
+        "calculate_to_checkout": "チェックアウトする送料を計算する"
     }
 }
+
+    
