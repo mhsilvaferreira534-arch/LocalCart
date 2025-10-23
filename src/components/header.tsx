@@ -59,37 +59,41 @@ export function Header() {
           ))}
         </nav>
         <div className="flex items-center justify-end space-x-2">
-           <Sheet>
-            <SheetTrigger asChild>
-               <Button variant="ghost" size="icon" className="relative">
-                <ShoppingCart className="h-5 w-5" />
-                {mounted && itemCount > 0 && (
-                  <Badge
-                    variant="destructive"
-                    className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full p-0 text-xs"
-                  >
-                    {itemCount}
-                  </Badge>
-                )}
-                <span className="sr-only">{t('cart.title')}</span>
-              </Button>
-            </SheetTrigger>
-            {mounted && <Cart />}
-          </Sheet>
+          {mounted && (
+            <>
+              <Sheet>
+                <SheetTrigger asChild>
+                  <Button variant="ghost" size="icon" className="relative">
+                    <ShoppingCart className="h-5 w-5" />
+                    {itemCount > 0 && (
+                      <Badge
+                        variant="destructive"
+                        className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full p-0 text-xs"
+                      >
+                        {itemCount}
+                      </Badge>
+                    )}
+                    <span className="sr-only">{t('cart.title')}</span>
+                  </Button>
+                </SheetTrigger>
+                <Cart />
+              </Sheet>
 
-          {mounted && !isUserLoading && (
-            user ? (
-              <Link href="/account">
-                <Button variant="ghost" size="icon">
-                  <User className="h-5 w-5" />
-                  <span className="sr-only">{t('header.account')}</span>
-                </Button>
-              </Link>
-            ) : (
-              <Link href="/login">
-                <Button>{t('header.login')}</Button>
-              </Link>
-            )
+              {!isUserLoading && (
+                user ? (
+                  <Link href="/account">
+                    <Button variant="ghost" size="icon">
+                      <User className="h-5 w-5" />
+                      <span className="sr-only">{t('header.account')}</span>
+                    </Button>
+                  </Link>
+                ) : (
+                  <Link href="/login">
+                    <Button>{t('header.login')}</Button>
+                  </Link>
+                )
+              )}
+            </>
           )}
         </div>
       </div>
