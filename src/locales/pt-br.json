@@ -421,5 +421,36 @@
         "calculated_title": "Frete Calculado",
         "calculated_desc": "O custo do frete para o endereço selecionado é de R${cost}.",
         "calculate_to_checkout": "Calcular frete para finalizar"
+    },
+    "landing": {
+        "hero": {
+            "title": "Produtos Locais, Entregues para Você",
+            "subtitle": "Descubra itens únicos de vendedores locais em sua comunidade e apoie pequenos negócios.",
+            "cta": "Explore a Loja"
+        },
+        "features": {
+            "local": {
+                "title": "Descubra Produtos Locais",
+                "description": "Encontre produtos artesanais, produtos frescos e criações únicas que você não encontrará em nenhum outro lugar."
+            },
+            "community": {
+                "title": "Apoie Sua Comunidade",
+                "description": "Cada compra apoia diretamente um artesão, agricultor ou empreendedor local em sua área."
+            },
+            "easy": {
+                "title": "Compra Fácil e Segura",
+                "description": "Desfrute de uma experiência de compra tranquila com pagamentos seguros e entrega confiável."
+            }
+        },
+        "featured": {
+            "title": "Produtos em Destaque",
+            "subtitle": "Confira alguns dos melhores itens que nossos vendedores locais têm a oferecer."
+        },
+        "cta": {
+            "title": "Pronto para se Juntar à Comunidade?",
+            "subtitle": "Cadastre-se hoje para começar a vender ou encontrar seu novo produto local favorito.",
+            "signup": "Criar uma Conta",
+            "explore": "Continue Explorando"
+        }
     }
 }

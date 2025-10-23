@@ -421,5 +421,36 @@
         "calculated_title": "Shipping Calculated",
         "calculated_desc": "Shipping cost for the selected address is ${cost}.",
         "calculate_to_checkout": "Calculate shipping to checkout"
+    },
+    "landing": {
+        "hero": {
+            "title": "Local Products, Delivered to You",
+            "subtitle": "Discover unique items from local sellers in your community and support small businesses.",
+            "cta": "Explore the Store"
+        },
+        "features": {
+            "local": {
+                "title": "Discover Local Products",
+                "description": "Find handmade goods, fresh produce, and unique creations you won't find anywhere else."
+            },
+            "community": {
+                "title": "Support Your Community",
+                "description": "Every purchase directly supports a local artisan, farmer, or entrepreneur in your area."
+            },
+            "easy": {
+                "title": "Easy & Secure Shopping",
+                "description": "Enjoy a seamless shopping experience with secure payments and reliable delivery."
+            }
+        },
+        "featured": {
+            "title": "Featured Products",
+            "subtitle": "Check out some of the best items our local sellers have to offer."
+        },
+        "cta": {
+            "title": "Ready to Join the Community?",
+            "subtitle": "Sign up today to start selling or find your new favorite local product.",
+            "signup": "Create an Account",
+            "explore": "Continue Exploring"
+        }
     }
 }

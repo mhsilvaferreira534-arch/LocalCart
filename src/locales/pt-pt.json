@@ -421,5 +421,36 @@
         "calculated_title": "Portes Calculados",
         "calculated_desc": "O custo dos portes para a morada selecionada é de {cost}€.",
         "calculate_to_checkout": "Calcular portes para finalizar"
+    },
+    "landing": {
+        "hero": {
+            "title": "Produtos Locais, Entregues a Si",
+            "subtitle": "Descubra artigos únicos de vendedores locais na sua comunidade e apoie as pequenas empresas.",
+            "cta": "Explore a Loja"
+        },
+        "features": {
+            "local": {
+                "title": "Descubra Produtos Locais",
+                "description": "Encontre artigos artesanais, produtos frescos e criações únicas que não encontrará em mais lado nenhum."
+            },
+            "community": {
+                "title": "Apoie a Sua Comunidade",
+                "description": "Cada compra apoia diretamente um artesão, agricultor ou empreendedor local na sua área."
+            },
+            "easy": {
+                "title": "Compras Fáceis e Seguras",
+                "description": "Desfrute de uma experiência de compra tranquila com pagamentos seguros e entrega fiável."
+            }
+        },
+        "featured": {
+            "title": "Produtos em Destaque",
+            "subtitle": "Veja alguns dos melhores artigos que os nossos vendedores locais têm para oferecer."
+        },
+        "cta": {
+            "title": "Pronto para se Juntar à Comunidade?",
+            "subtitle": "Registe-se hoje para começar a vender ou encontrar o seu novo produto local favorito.",
+            "signup": "Criar uma Conta",
+            "explore": "Continuar a Explorar"
+        }
     }
 }

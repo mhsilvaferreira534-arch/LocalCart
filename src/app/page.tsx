@@ -1,6 +1,7 @@
+
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { ProductCard } from '@/components/product-card';
 import { products } from '@/lib/data';
 import { Button } from '@/components/ui/button';
@@ -10,15 +11,45 @@ import { Input } from '@/components/ui/input';
 import { Search } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { SubscriptionCard } from '@/components/subscription-card';
+import LandingPage from './landing/page';
+import { Skeleton } from '@/components/ui/skeleton';
 
 const categories = ['All', ...Array.from(new Set(products.map((p) => p.category)))];
 const regions = ['All', ...Array.from(new Set(products.map((p) => p.region)))];
 
 export default function Home() {
+  const [isFirstVisit, setIsFirstVisit] = useState<boolean | null>(null);
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [selectedRegion, setSelectedRegion] = useState('All');
   const [searchTerm, setSearchTerm] = useState('');
   const { t } = useLanguage();
+  
+  useEffect(() => {
+    const visited = localStorage.getItem('hasVisited');
+    if (!visited) {
+      setIsFirstVisit(true);
+      localStorage.setItem('hasVisited', 'true');
+    } else {
+      setIsFirstVisit(false);
+    }
+  }, []);
+
+
+  if (isFirstVisit === null) {
+    return (
+      <div className="container mx-auto px-4 py-8">
+        <Skeleton className="h-12 w-1/2 mx-auto mb-8" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {[...Array(8)].map((_, i) => <Skeleton key={i} className="h-96 w-full" />)}
+        </div>
+      </div>
+    );
+  }
+
+  if (isFirstVisit) {
+    return <LandingPage onExplore={() => setIsFirstVisit(false)} />;
+  }
+
 
   const filteredProducts = products.filter(product => {
       const localizedProduct = {

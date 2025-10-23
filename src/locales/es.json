@@ -421,5 +421,36 @@
         "calculated_title": "Envío Calculado",
         "calculated_desc": "El costo de envío para la dirección seleccionada es de ${cost}.",
         "calculate_to_checkout": "Calcular envío para pagar"
+    },
+    "landing": {
+        "hero": {
+            "title": "Productos Locales, Entregados a Ti",
+            "subtitle": "Descubre artículos únicos de vendedores locales en tu comunidad y apoya a las pequeñas empresas.",
+            "cta": "Explora la Tienda"
+        },
+        "features": {
+            "local": {
+                "title": "Descubre Productos Locales",
+                "description": "Encuentra productos hechos a mano, productos frescos y creaciones únicas que no encontrarás en ningún otro lugar."
+            },
+            "community": {
+                "title": "Apoya a Tu Comunidad",
+                "description": "Cada compra apoya directamente a un artesano, agricultor o empresario local de tu zona."
+            },
+            "easy": {
+                "title": "Compras Fáciles y Seguras",
+                "description": "Disfruta de una experiencia de compra fluida con pagos seguros y entrega fiable."
+            }
+        },
+        "featured": {
+            "title": "Productos Destacados",
+            "subtitle": "Echa un vistazo a algunos de los mejores artículos que nuestros vendedores locales tienen para ofrecer."
+        },
+        "cta": {
+            "title": "¿Listo para Unirte a la Comunidad?",
+            "subtitle": "Regístrate hoy para empezar a vender o encontrar tu nuevo producto local favorito.",
+            "signup": "Crear una Cuenta",
+            "explore": "Continuar Explorando"
+        }
     }
 }
