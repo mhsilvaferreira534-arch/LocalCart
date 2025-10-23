@@ -35,7 +35,6 @@ export function Footer() {
                 <li><Link href="/" className="hover:text-primary transition-colors">Produtos</Link></li>
                 <li><Link href="/orders" className="hover:text-primary transition-colors">Pedidos</Link></li>
                 <li><Link href="/account" className="hover:text-primary transition-colors">Minha Conta</Link></li>
-                <li><Link href="/settings" className="hover:text-primary transition-colors">Configurações</Link></li>
               </ul>
             </div>
           </div>

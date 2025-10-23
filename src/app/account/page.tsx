@@ -1,17 +1,14 @@
 
 "use client";
 
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useLanguage } from '@/context/language-context';
-import { ProfileTab } from './profile-tab';
-import { SellTab } from './sell-tab';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { ProfileTab } from './tabs/profile-tab';
+import { SellTab } from './tabs/sell-tab';
+import { SettingsTab } from './tabs/settings-tab';
+import { ReceivedOrdersTab } from './tabs/received-orders-tab';
+import { PaymentTab } from './tabs/payment-tab';
+import { SecurityTab } from './tabs/security-tab';
 
 export default function AccountPage() {
   const { t } = useLanguage();
@@ -22,12 +19,24 @@ export default function AccountPage() {
         {t('account.title')}
       </h1>
       <Tabs defaultValue="profile" className="grid gap-6 md:grid-cols-4">
-        <TabsList className="flex flex-col items-start justify-start h-auto p-2 rounded-lg bg-secondary md:col-span-1">
+        <TabsList className="flex h-auto flex-col items-start justify-start rounded-lg bg-secondary p-2 md:col-span-1">
           <TabsTrigger value="profile" className="w-full justify-start">
             {t('account.profile.title')}
           </TabsTrigger>
           <TabsTrigger value="sell" className="w-full justify-start">
             {t('account.sell.title')}
+          </TabsTrigger>
+          <TabsTrigger value="orders" className="w-full justify-start">
+            {t('account.received_orders.title')}
+          </TabsTrigger>
+           <TabsTrigger value="payment" className="w-full justify-start">
+            {t('account.payment.title')}
+          </TabsTrigger>
+           <TabsTrigger value="security" className="w-full justify-start">
+            {t('account.security.title')}
+          </TabsTrigger>
+          <TabsTrigger value="settings" className="w-full justify-start">
+            {t('settings.title')}
           </TabsTrigger>
         </TabsList>
         <div className="md:col-span-3">
@@ -36,6 +45,18 @@ export default function AccountPage() {
           </TabsContent>
           <TabsContent value="sell">
             <SellTab />
+          </TabsContent>
+          <TabsContent value="orders">
+            <ReceivedOrdersTab />
+          </TabsContent>
+          <TabsContent value="payment">
+            <PaymentTab />
+          </TabsContent>
+           <TabsContent value="security">
+            <SecurityTab />
+          </TabsContent>
+          <TabsContent value="settings">
+            <SettingsTab />
           </TabsContent>
         </div>
       </Tabs>
