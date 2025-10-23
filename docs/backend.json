@@ -158,7 +158,8 @@
       "schema": {
         "$ref": "#/backend/entities/Product"
       },
-      "description": "Stores all products listed by users. Security rules will enforce that users can only create products under their own user ID and can only modify or delete their own products."
+      "description": "Stores all products listed by users. Security rules will enforce that users can only create products under their own user ID and can only modify or delete their own products.",
+      "subcollections": {}
     }
   }
 }
