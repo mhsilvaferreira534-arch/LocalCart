@@ -12,12 +12,14 @@ import { Cart } from '@/components/cart';
 import { Sheet, SheetTrigger } from "@/components/ui/sheet";
 import { useLanguage } from '@/context/language-context';
 import { cn } from '@/lib/utils';
+import { useUser } from '@/firebase';
 
 
 export function Header() {
   const { getCartItemCount } = useCart();
   const { t } = useLanguage();
   const pathname = usePathname();
+  const { user, isUserLoading } = useUser();
   
   const itemCount = getCartItemCount();
   const [mounted, setMounted] = useState(false);
@@ -29,7 +31,6 @@ export function Header() {
   const navLinks = [
     { href: '/', label: t('header.products'), icon: LayoutGrid },
     { href: '/orders', label: t('header.orders'), icon: Package },
-    { href: '/account', label: t('header.account'), icon: User },
   ];
 
   return (
@@ -74,6 +75,21 @@ export function Header() {
             </SheetTrigger>
             {mounted && <Cart />}
           </Sheet>
+
+          {!isUserLoading && (
+            user ? (
+              <Link href="/account">
+                <Button variant="ghost" size="icon">
+                  <User className="h-5 w-5" />
+                  <span className="sr-only">{t('header.account')}</span>
+                </Button>
+              </Link>
+            ) : (
+              <Link href="/login">
+                <Button>{t('header.login')}</Button>
+              </Link>
+            )
+          )}
         </div>
       </div>
     </header>

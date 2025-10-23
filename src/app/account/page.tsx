@@ -11,10 +11,34 @@ import { PaymentTab } from './tabs/payment-tab';
 import { SecurityTab } from './tabs/security-tab';
 import { WishlistTab } from './tabs/wishlist-tab';
 import { Heart, Package, Palette, User, CreditCard, Shield, ShoppingBag } from 'lucide-react';
+import { useUser } from '@/firebase';
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
+import { Skeleton } from '@/components/ui/skeleton';
 
 
 export default function AccountPage() {
   const { t } = useLanguage();
+  const { user, isUserLoading } = useUser();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!isUserLoading && !user) {
+      router.push('/login');
+    }
+  }, [user, isUserLoading, router]);
+
+  if (isUserLoading || !user) {
+    return (
+      <div className="container mx-auto max-w-6xl px-4 py-8">
+        <Skeleton className="h-12 w-1/4 mb-8" />
+        <div className="grid gap-6 md:grid-cols-4">
+          <Skeleton className="h-64 w-full md:col-span-1" />
+          <Skeleton className="h-96 w-full md:col-span-3" />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="container mx-auto max-w-6xl px-4 py-8">

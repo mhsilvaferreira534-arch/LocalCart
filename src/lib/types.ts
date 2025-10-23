@@ -58,12 +58,14 @@ export type ProductAnalysis = AnalyzeProductReviewsOutput & {
   productName: string;
 };
 
-export type UserAccount = {
+export type UserProfile = {
   id: string;
   email: string;
   firstName: string;
   lastName: string;
   registrationDate: string;
+  region?: string;
+  avatarUrl?: string;
 };
 
 export type Address = {

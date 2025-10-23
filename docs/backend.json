@@ -32,6 +32,42 @@
         "registrationDate"
       ]
     },
+    "UserProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User Profile",
+      "type": "object",
+      "description": "Represents a user's profile in the LocalCart application.",
+      "properties": {
+        "firstName": {
+          "type": "string",
+          "description": "The user's first name."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "The user's last name."
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's email address.",
+          "format": "email"
+        },
+        "region": {
+          "type": "string",
+          "description": "The user's region."
+        },
+        "registrationDate": {
+          "type": "string",
+          "description": "The date the user registered.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "firstName",
+        "lastName",
+        "email",
+        "registrationDate"
+      ]
+    },
     "Product": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "Product",
@@ -183,104 +219,35 @@
     ]
   },
   "firestore": {
-    "structure": [
-      {
-        "path": "/users/{userId}",
-        "definition": {
-          "entityName": "User",
-          "schema": {
-            "$ref": "#/backend/entities/User"
-          },
-          "description": "Stores user profiles.  Path-based ownership: only the user can read/write their profile data.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier of the user."
-            }
-          ]
-        }
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
       },
-      {
-        "path": "/products/{productId}",
-        "definition": {
-          "entityName": "Product",
-          "schema": {
-            "$ref": "#/backend/entities/Product"
-          },
-          "description": "Stores product information. Publicly readable.",
-          "params": [
-            {
-              "name": "productId",
-              "description": "The unique identifier of the product."
-            }
-          ]
-        }
+      "description": "Stores user profiles. Path-based ownership: only the user can read/write their profile data."
+    },
+    "/products/{productId}": {
+      "schema": {
+        "$ref": "#/entities/Product"
       },
-      {
-        "path": "/users/{userId}/orders/{orderId}",
-        "definition": {
-          "entityName": "Order",
-          "schema": {
-            "$ref": "#/backend/entities/Order"
-          },
-          "description": "Stores orders placed by users. Path-based ownership: only the user can access their orders.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier of the user."
-            },
-            {
-              "name": "orderId",
-              "description": "The unique identifier of the order."
-            }
-          ]
-        }
+      "description": "Stores product information. Publicly readable."
+    },
+    "/users/{userId}/orders/{orderId}": {
+      "schema": {
+        "$ref": "#/entities/Order"
       },
-      {
-        "path": "/users/{userId}/orders/{orderId}/orderItems/{orderItemId}",
-        "definition": {
-          "entityName": "OrderItem",
-          "schema": {
-            "$ref": "#/backend/entities/OrderItem"
-          },
-          "description": "Stores items within an order. Path-based ownership: only the user can access items in their orders.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier of the user."
-            },
-            {
-              "name": "orderId",
-              "description": "The unique identifier of the order."
-            },
-            {
-              "name": "orderItemId",
-              "description": "The unique identifier of the order item."
-            }
-          ]
-        }
+      "description": "Stores orders placed by users. Path-based ownership: only the user can access their orders."
+    },
+    "/users/{userId}/orders/{orderId}/orderItems/{orderItemId}": {
+      "schema": {
+        "$ref": "#/entities/OrderItem"
       },
-      {
-        "path": "/products/{productId}/productReviews/{productReviewId}",
-        "definition": {
-          "entityName": "ProductReview",
-          "schema": {
-            "$ref": "#/backend/entities/ProductReview"
-          },
-          "description": "Stores reviews for products. Includes denormalized `userId` for independent access control.",
-          "params": [
-            {
-              "name": "productId",
-              "description": "The unique identifier of the product."
-            },
-            {
-              "name": "productReviewId",
-              "description": "The unique identifier of the product review."
-            }
-          ]
-        }
-      }
-    ],
-    "reasoning": "The Firestore structure is designed to support the LocalCart application's features, including product catalog, shopping cart, order management, and product reviews, while prioritizing security and scalability. The design enforces Authorization Independence and supports secure list operations (QAPs). \n\n**Authorization Independence:** The structure uses path-based ownership for user-related data (orders, product reviews). No `get()` calls are needed to validate ownership. The ProductReview subcollection denormalizes the `userId` from the user who wrote the review.\n\n**Structural Segregation:** Each collection contains documents with the same security posture, simplifying rules. For example, user-specific data is stored under `/users/{userId}`.\n\n**Access Modeling:** Path-based ownership is used for `/users/{userId}/orders/{orderId}` and `/users/{userId}/productReviews/{productReviewId}`.\n\n**QAPs Support:** The structure supports secure list operations. Listing products is public. Listing orders requires `request.auth.uid == userId`. Listing product reviews under a specific product does not require any auth.\n"
+      "description": "Stores items within an order. Path-based ownership: only the user can access items in their orders."
+    },
+    "/products/{productId}/productReviews/{productReviewId}": {
+      "schema": {
+        "$ref": "#/entities/ProductReview"
+      },
+      "description": "Stores reviews for products. Includes denormalized `userId` for independent access control."
+    }
   }
 }

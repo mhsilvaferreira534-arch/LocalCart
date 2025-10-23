@@ -10,6 +10,7 @@ import { LanguageProvider } from '@/context/language-context';
 import { AccessibilityProvider } from '@/context/accessibility-context';
 import { Footer } from '@/components/footer';
 import { WishlistProvider } from '@/context/wishlist-context';
+import { FirebaseClientProvider } from '@/firebase';
 
 export const metadata: Metadata = {
   title: 'LocalCart',
@@ -40,16 +41,18 @@ export default function RootLayout({
         >
           <LanguageProvider>
             <AccessibilityProvider>
-              <CartProvider>
-                <WishlistProvider>
-                  <div className="flex min-h-screen w-full flex-col">
-                    <Header />
-                    <main className="flex-grow">{children}</main>
-                    <Footer />
-                  </div>
-                  <Toaster />
-                </WishlistProvider>
-              </CartProvider>
+              <FirebaseClientProvider>
+                <CartProvider>
+                  <WishlistProvider>
+                    <div className="flex min-h-screen w-full flex-col">
+                      <Header />
+                      <main className="flex-grow">{children}</main>
+                      <Footer />
+                    </div>
+                    <Toaster />
+                  </WishlistProvider>
+                </CartProvider>
+              </FirebaseClientProvider>
             </AccessibilityProvider>
           </LanguageProvider>
         </ThemeProvider>
