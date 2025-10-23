@@ -270,9 +270,6 @@
             "edit_title": "Editar endereço",
             "edit_button": "Editar",
             "delete_button": "Excluir",
-            "type_home": "Casa",
-            "type_work": "Trabalho",
-            "type_other": "Outro",
             "form": {
                 "type": "Tipo",
                 "select_type": "Selecione um tipo de endereço",
@@ -342,30 +339,29 @@
             "empty_desc": "Adicione um novo produto para começar a vender.",
             "add_button": "Adicionar Produto",
             "add_title": "Adicionar um Novo Produto",
+            "product_added_title": "Produto Adicionado",
+            "product_added_desc": "{name} foi adicionado aos seus produtos à venda.",
             "form": {
                 "name": "Nome do Produto",
-                "name_placeholder": "ex: Jaqueta de Couro Vintage",
                 "description": "Descrição Curta",
-                "description_placeholder": "ex: Uma jaqueta estilosa e durável",
                 "longDescription": "Descrição Completa",
-                "longDescription_placeholder": "Descreva seu produto em detalhes...",
                 "price": "Preço",
                 "category": "Categoria",
                 "select_category": "Selecione uma categoria",
-                "category_other": "Outro",
-                "imageUrlId": "URL da Imagem",
-                "imageUrlId_placeholder": "https://exemplo.com/imagem.jpg",
+                "stock": "Quantidade em Estoque",
+                "region": "Região",
+                "select_region": "Selecione uma região",
                 "save": "Salvar Produto",
-                "stock": "Quantidade em Estoque"
+                "cancel": "Cancelar"
             },
             "errors": {
                 "name_required": "O nome do produto é obrigatório.",
                 "description_required": "A descrição curta é obrigatória.",
                 "longDescription_required": "A descrição completa é obrigatória.",
-                "price_required": "O preço deve ser maior que 0.",
+                "price_required": "O preço deve ser um número positivo.",
                 "category_required": "Por favor, selecione uma categoria.",
-                "imageUrlId_required": "A URL da imagem é obrigatória.",
-                "stock_required": "A quantidade em estoque é obrigatória e não pode ser negativa."
+                "stock_required": "A quantidade em estoque é obrigatória e não pode ser negativa.",
+                "region_required": "A região é obrigatória."
             }
         },
         "wishlist": {
@@ -380,3 +376,5 @@
         }
     }
 }
+
+    

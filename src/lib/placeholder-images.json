@@ -107,6 +107,12 @@
       "description": "A jar of local organic honey",
       "imageUrl": "https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyYXclMjBob25leXxlbnwwfHx8fDE3NjEyODcyODJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "local honey"
+    },
+    {
+      "id": "placeholder",
+      "description": "A generic placeholder image",
+      "imageUrl": "https://placehold.co/600x400/EEE/31343C",
+      "imageHint": "gray placeholder"
     }
   ]
 }

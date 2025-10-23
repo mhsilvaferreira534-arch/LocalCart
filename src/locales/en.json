@@ -342,30 +342,29 @@
             "empty_desc": "Add a new product to start selling.",
             "add_button": "Add Product",
             "add_title": "Add a New Product",
+            "product_added_title": "Product Added",
+            "product_added_desc": "{name} has been added to your products for sale.",
             "form": {
                 "name": "Product Name",
-                "name_placeholder": "e.g., Vintage Leather Jacket",
                 "description": "Short Description",
-                "description_placeholder": "e.g., A stylish and durable jacket",
                 "longDescription": "Full Description",
-                "longDescription_placeholder": "Describe your product in detail...",
                 "price": "Price",
                 "category": "Category",
                 "select_category": "Select a category",
-                "category_other": "Other",
-                "imageUrlId": "Image URL",
-                "imageUrlId_placeholder": "https://example.com/image.jpg",
+                "stock": "Stock Quantity",
+                "region": "Region",
+                "select_region": "Select a region",
                 "save": "Save Product",
-                "stock": "Stock Quantity"
+                "cancel": "Cancel"
             },
             "errors": {
                 "name_required": "Product name is required.",
                 "description_required": "Short description is required.",
                 "longDescription_required": "Full description is required.",
-                "price_required": "Price must be greater than 0.",
+                "price_required": "Price must be a positive number.",
                 "category_required": "Please select a category.",
-                "imageUrlId_required": "Image URL is required.",
-                "stock_required": "Stock quantity is required and cannot be negative."
+                "stock_required": "Stock quantity is required and cannot be negative.",
+                "region_required": "Region is required."
             }
         },
         "wishlist": {
@@ -380,3 +379,5 @@
         }
     }
 }
+
+    
