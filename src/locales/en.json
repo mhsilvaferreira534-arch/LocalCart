@@ -306,8 +306,6 @@
         "security": {
             "title": "Security",
             "description": "Manage your security settings.",
-            "empty_title": "Coming Soon",
-            "empty_desc": "Advanced security features will be available here.",
             "update_name_title": "Update Name",
             "update_name_desc": "Change your first and last name.",
             "name_update_success": "Name updated successfully.",
@@ -320,6 +318,10 @@
             "current_password_label": "Current Password",
             "new_password_label": "New Password",
             "password_update_success": "Password updated successfully.",
+            "two_factor_title": "Two-Factor Authentication",
+            "two_factor_desc": "Add an extra layer of security to your account.",
+            "two_factor_enable": "Enable Two-Factor Authentication",
+            "two_factor_coming_soon": "This feature will be available soon.",
             "errors": {
                 "update_failed": "Update Failed",
                 "invalid_email": "Please enter a valid email.",
@@ -365,6 +367,16 @@
                 "imageUrlId_required": "Image URL is required.",
                 "stock_required": "Stock quantity is required and cannot be negative."
             }
+        },
+        "wishlist": {
+            "title": "Wishlist",
+            "description": "Your favorite products.",
+            "empty_title": "Your wishlist is empty",
+            "empty_desc": "Add products to your wishlist by clicking the heart icon.",
+            "added_title": "Added to Wishlist",
+            "added_desc": "has been added to your wishlist.",
+            "removed_title": "Removed from Wishlist",
+            "removed_desc": "has been removed from your wishlist."
         }
     }
 }

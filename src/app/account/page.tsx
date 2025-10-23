@@ -9,6 +9,9 @@ import { SettingsTab } from './tabs/settings-tab';
 import { ReceivedOrdersTab } from './tabs/received-orders-tab';
 import { PaymentTab } from './tabs/payment-tab';
 import { SecurityTab } from './tabs/security-tab';
+import { WishlistTab } from './tabs/wishlist-tab';
+import { Heart, Package, Palette, User, CreditCard, Shield, ShoppingBag } from 'lucide-react';
+
 
 export default function AccountPage() {
   const { t } = useLanguage();
@@ -21,27 +24,40 @@ export default function AccountPage() {
       <Tabs defaultValue="profile" className="grid gap-6 md:grid-cols-4">
         <TabsList className="flex h-auto flex-col items-start justify-start rounded-lg bg-secondary p-2 md:col-span-1">
           <TabsTrigger value="profile" className="w-full justify-start">
+            <User className="mr-2 h-4 w-4" />
             {t('account.profile.title')}
           </TabsTrigger>
+          <TabsTrigger value="wishlist" className="w-full justify-start">
+            <Heart className="mr-2 h-4 w-4" />
+            {t('account.wishlist.title')}
+          </TabsTrigger>
           <TabsTrigger value="sell" className="w-full justify-start">
+             <ShoppingBag className="mr-2 h-4 w-4" />
             {t('account.sell.title')}
           </TabsTrigger>
           <TabsTrigger value="orders" className="w-full justify-start">
+            <Package className="mr-2 h-4 w-4" />
             {t('account.received_orders.title')}
           </TabsTrigger>
            <TabsTrigger value="payment" className="w-full justify-start">
+            <CreditCard className="mr-2 h-4 w-4" />
             {t('account.payment.title')}
           </TabsTrigger>
            <TabsTrigger value="security" className="w-full justify-start">
+            <Shield className="mr-2 h-4 w-4" />
             {t('account.security.title')}
           </TabsTrigger>
           <TabsTrigger value="settings" className="w-full justify-start">
+            <Palette className="mr-2 h-4 w-4" />
             {t('settings.title')}
           </TabsTrigger>
         </TabsList>
         <div className="md:col-span-3">
           <TabsContent value="profile">
             <ProfileTab />
+          </TabsContent>
+           <TabsContent value="wishlist">
+            <WishlistTab />
           </TabsContent>
           <TabsContent value="sell">
             <SellTab />

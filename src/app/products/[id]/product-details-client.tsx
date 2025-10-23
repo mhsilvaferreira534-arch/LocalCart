@@ -9,9 +9,14 @@ import type { ImagePlaceholder } from '@/lib/placeholder-images';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ProductReviews } from '@/components/product-reviews';
 import { AddToCartButton } from './add-to-cart-button';
-import { Star, MapPin } from 'lucide-react';
+import { Star, MapPin, Heart } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { useWishlist } from '@/context/wishlist-context';
+import { cn } from '@/lib/utils';
+import { useToast } from '@/hooks/use-toast';
+
 
 interface ProductDetailsClientProps {
     product: Product;
@@ -42,6 +47,9 @@ const StarRating = ({ rating, reviewCount }: { rating: number; reviewCount: numb
 
 export function ProductDetailsClient({ product, image }: ProductDetailsClientProps) {
   const { t } = useLanguage();
+  const { wishlist, toggleWishlist } = useWishlist();
+  const { toast } = useToast();
+  const isInWishlist = wishlist.some(item => item.id === product.id);
 
   const localizedProduct = {
     ...product,
@@ -49,6 +57,14 @@ export function ProductDetailsClient({ product, image }: ProductDetailsClientPro
     description: t(`products.${product.id}.description`),
     longDescription: t(`products.${product.id}.longDescription`),
   };
+
+  const handleWishlistToggle = () => {
+    toggleWishlist(product);
+    toast({
+      title: isInWishlist ? t('account.wishlist.removed_title') : t('account.wishlist.added_title'),
+      description: `${product.name} ${isInWishlist ? t('account.wishlist.removed_desc') : t('account.wishlist.added_desc')}`,
+    });
+  }
 
   return (
     <div className="container mx-auto px-4 py-8 md:py-12">
@@ -66,6 +82,14 @@ export function ProductDetailsClient({ product, image }: ProductDetailsClientPro
                 priority
               />
             )}
+            <Button 
+                size="icon" 
+                variant="ghost" 
+                className="absolute top-4 right-4 bg-background/50 backdrop-blur-sm hover:bg-background/75"
+                onClick={handleWishlistToggle}
+            >
+                <Heart className={cn("h-5 w-5", isInWishlist ? "fill-red-500 text-red-500" : "text-foreground")} />
+            </Button>
           </div>
         </div>
         <div className="space-y-6">

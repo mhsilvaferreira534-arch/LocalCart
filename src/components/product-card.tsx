@@ -8,10 +8,13 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { useCart } from '@/context/cart-context';
 import { getPlaceholderImage } from '@/lib/placeholder-images';
-import { ShoppingCart, Star, PackageX } from 'lucide-react';
+import { ShoppingCart, Star, PackageX, Heart } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useLanguage } from '@/context/language-context';
 import { Badge } from '@/components/ui/badge';
+import { useWishlist } from '@/context/wishlist-context';
+import { cn } from '@/lib/utils';
+
 
 interface ProductCardProps {
   product: Product;
@@ -43,7 +46,10 @@ export function ProductCard({ product }: ProductCardProps) {
   const { addItem } = useCart();
   const { toast } = useToast();
   const { t } = useLanguage();
+  const { wishlist, toggleWishlist } = useWishlist();
   const image = getPlaceholderImage(product.imageUrlId);
+
+  const isInWishlist = wishlist.some(item => item.id === product.id);
   
   const averageRating = product.reviews.length > 0
     ? product.reviews.reduce((acc, review) => acc + review.rating, 0) / product.reviews.length
@@ -66,6 +72,15 @@ export function ProductCard({ product }: ProductCardProps) {
     });
   };
 
+  const handleWishlistToggle = (e: React.MouseEvent) => {
+    e.preventDefault();
+    toggleWishlist(product);
+     toast({
+      title: isInWishlist ? t('account.wishlist.removed_title') : t('account.wishlist.added_title'),
+      description: `${product.name} ${isInWishlist ? t('account.wishlist.removed_desc') : t('account.wishlist.added_desc')}`,
+    });
+  }
+
   return (
     <Card className="flex h-full flex-col overflow-hidden rounded-xl shadow-sm transition-all hover:shadow-lg group border-0">
       <Link href={`/products/${product.id}`} className="flex h-full flex-col">
@@ -81,6 +96,14 @@ export function ProductCard({ product }: ProductCardProps) {
                 data-ai-hint={image.imageHint}
                 />
               )}
+              <Button 
+                size="icon" 
+                variant="ghost" 
+                className="absolute top-2 left-2 bg-background/50 backdrop-blur-sm hover:bg-background/75 opacity-0 group-hover:opacity-100 transition-opacity"
+                onClick={handleWishlistToggle}
+                >
+                <Heart className={cn("h-5 w-5", isInWishlist ? "fill-red-500 text-red-500" : "text-foreground")} />
+              </Button>
               {product.stock === 0 && (
                 <Badge variant="destructive" className="absolute top-2 right-2">{t('product.out_of_stock')}</Badge>
               )}

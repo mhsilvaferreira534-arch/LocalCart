@@ -1,3 +1,4 @@
+
 import type { Metadata } from 'next';
 import './globals.css';
 import { cn } from '@/lib/utils';
@@ -8,6 +9,7 @@ import { ThemeProvider } from '@/components/theme-provider';
 import { LanguageProvider } from '@/context/language-context';
 import { AccessibilityProvider } from '@/context/accessibility-context';
 import { Footer } from '@/components/footer';
+import { WishlistProvider } from '@/context/wishlist-context';
 
 export const metadata: Metadata = {
   title: 'LocalCart',
@@ -39,12 +41,14 @@ export default function RootLayout({
           <LanguageProvider>
             <AccessibilityProvider>
               <CartProvider>
-                <div className="flex min-h-screen w-full flex-col">
-                  <Header />
-                  <main className="flex-grow">{children}</main>
-                  <Footer />
-                </div>
-                <Toaster />
+                <WishlistProvider>
+                  <div className="flex min-h-screen w-full flex-col">
+                    <Header />
+                    <main className="flex-grow">{children}</main>
+                    <Footer />
+                  </div>
+                  <Toaster />
+                </WishlistProvider>
               </CartProvider>
             </AccessibilityProvider>
           </LanguageProvider>

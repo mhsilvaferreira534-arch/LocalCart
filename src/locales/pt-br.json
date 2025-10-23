@@ -306,8 +306,6 @@
         "security": {
             "title": "Segurança",
             "description": "Gerencie suas configurações de segurança.",
-            "empty_title": "Em Breve",
-            "empty_desc": "Recursos avançados de segurança estarão disponíveis aqui.",
             "update_name_title": "Atualizar Nome",
             "update_name_desc": "Altere seu nome e sobrenome.",
             "name_update_success": "Nome atualizado com sucesso.",
@@ -320,6 +318,10 @@
             "current_password_label": "Senha Atual",
             "new_password_label": "Nova Senha",
             "password_update_success": "Senha atualizada com sucesso.",
+            "two_factor_title": "Autenticação de Dois Fatores",
+            "two_factor_desc": "Adicione uma camada extra de segurança à sua conta.",
+            "two_factor_enable": "Ativar Autenticação de Dois Fatores",
+            "two_factor_coming_soon": "Este recurso estará disponível em breve.",
             "errors": {
                 "update_failed": "Falha na Atualização",
                 "invalid_email": "Por favor, insira um e-mail válido.",
@@ -365,6 +367,16 @@
                 "imageUrlId_required": "A URL da imagem é obrigatória.",
                 "stock_required": "A quantidade em estoque é obrigatória e não pode ser negativa."
             }
+        },
+        "wishlist": {
+            "title": "Lista de Desejos",
+            "description": "Seus produtos favoritos.",
+            "empty_title": "Sua lista de desejos está vazia",
+            "empty_desc": "Adicione produtos à sua lista de desejos clicando no ícone de coração.",
+            "added_title": "Adicionado à Lista de Desejos",
+            "added_desc": "foi adicionado à sua lista de desejos.",
+            "removed_title": "Removido da Lista de Desejos",
+            "removed_desc": "foi removido da sua lista de desejos."
         }
     }
 }
