@@ -275,6 +275,9 @@
             "edit_title": "Editar endereço",
             "edit_button": "Editar",
             "delete_button": "Excluir",
+            "type_home": "Casa",
+            "type_work": "Trabalho",
+            "type_other": "Outro",
             "form": {
                 "type": "Tipo",
                 "select_type": "Selecione um tipo de endereço",

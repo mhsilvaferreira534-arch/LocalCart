@@ -67,6 +67,39 @@
         }
       },
       "required": ["plan", "status", "startDate", "renewalDate"]
+    },
+    "Address": {
+        "title": "Address",
+        "description": "Represents a user's shipping address.",
+        "type": "object",
+        "properties": {
+            "type": {
+                "type": "string",
+                "enum": ["Home", "Work", "Other"],
+                "description": "The type of address."
+            },
+            "street": {
+                "type": "string",
+                "description": "The street address."
+            },
+            "city": {
+                "type": "string",
+                "description": "The city."
+            },
+            "state": {
+                "type": "string",
+                "description": "The state or province."
+            },
+            "zipCode": {
+                "type": "string",
+                "description": "The postal or zip code."
+            },
+            "country": {
+                "type": "string",
+                "description": "The country."
+            }
+        },
+        "required": ["type", "street", "city", "state", "zipCode", "country"]
     }
   },
   "auth": {
@@ -84,6 +117,12 @@
         "$ref": "#/entities/Subscription"
       },
       "description": "Stores a user's subscription information. Only the user can read/write their subscription."
+    },
+    "/users/{userId}/addresses/{addressId}": {
+        "schema": {
+            "$ref": "#/entities/Address"
+        },
+        "description": "Stores a user's shipping addresses."
     }
   }
 }

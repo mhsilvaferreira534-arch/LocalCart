@@ -48,9 +48,9 @@ export type Order = {
   items: CartItem[];
   total: number;
   buyer: {
-    id: string;
-    name: string;
-    email: string;
+    id: 'local-user',
+    name: `User`,
+    email: `user@example.com`,
   }
 };
 
