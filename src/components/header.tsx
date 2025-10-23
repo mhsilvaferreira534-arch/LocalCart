@@ -21,12 +21,13 @@ export function Header() {
   const pathname = usePathname();
   const { user, isUserLoading } = useUser();
   
-  const itemCount = getCartItemCount();
   const [mounted, setMounted] = useState(false);
-
+  
   useEffect(() => {
     setMounted(true);
   }, []);
+  
+  const itemCount = getCartItemCount();
 
   const navLinks = [
     { href: '/', label: t('header.products'), icon: LayoutGrid },
@@ -76,7 +77,7 @@ export function Header() {
             {mounted && <Cart />}
           </Sheet>
 
-          {!isUserLoading && (
+          {mounted && !isUserLoading && (
             user ? (
               <Link href="/account">
                 <Button variant="ghost" size="icon">
