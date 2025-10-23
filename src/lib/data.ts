@@ -427,7 +427,7 @@ export const products: Product[] = [
     description: 'Single-origin, freshly roasted coffee beans.',
     longDescription: 'Experience the rich and complex flavors of our single-origin gourmet coffee beans. Sourced from the best coffee-growing regions of Pernambuco, these beans are roasted to perfection to bring out their unique notes of chocolate and citrus. Ideal for any brewing method.',
     price: 22.00,
-    imageUrlId: 'gourmet-coffee',
+    imageUrlId: 'https://i.pinimg.com/1200x/95/58/96/9558965f90196df6d9590438c851b2c7.jpg',
     category: 'Food',
     stock: 40,
     region: 'Garanhuns',
@@ -437,7 +437,7 @@ export const products: Product[] = [
       name: 'Juliana R.',
       rating: 4.3,
       reviewCount: 95,
-      avatarUrl: 'https://i.ibb.co/yN05M9k/pexels-anastasia-shuraeva-5704720.jpg'
+      avatarUrl: 'https://i.pinimg.com/1200x/95/58/96/9558965f90196df6d9590438c851b2c7.jpg'
     },
     reviews: [
       {
