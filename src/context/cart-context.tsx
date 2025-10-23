@@ -2,11 +2,8 @@
 "use client";
 
 import React, { createContext, useContext, useReducer, ReactNode, useEffect } from 'react';
-import type { CartItem, Order, UserAccount } from '@/lib/types';
+import type { CartItem, Order } from '@/lib/types';
 import useLocalStorage from '@/hooks/use-local-storage';
-import { useUser, useDoc, useMemoFirebase, useFirestore } from '@/firebase';
-import { doc } from 'firebase/firestore';
-
 
 type CartState = {
   items: CartItem[];
@@ -86,17 +83,8 @@ const getInitialCartState = (): CartItem[] => {
 
 
 export const CartProvider = ({ children }: { children: ReactNode }) => {
-  const { user } = useUser();
-  const firestore = useFirestore();
   const [state, dispatch] = useReducer(cartReducer, { items: getInitialCartState() });
   const [orders, setOrders] = useLocalStorage<Order[]>('orders', []);
-
-  const userDocRef = useMemoFirebase(() => {
-    if (!user) return null;
-    return doc(firestore, `users/${user.uid}`);
-  }, [user, firestore]);
-
-  const { data: userAccount } = useDoc<UserAccount>(userDocRef);
   
   useEffect(() => {
     try {
@@ -131,16 +119,16 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const checkout = () => {
-    if(state.items.length === 0 || !user || !userAccount) return;
+    if(state.items.length === 0) return;
     const newOrder: Order = {
       id: new Date().toISOString(),
       date: new Date().toLocaleDateString(),
       items: state.items,
       total: getCartTotal(),
       buyer: {
-        id: user.uid,
-        name: `${userAccount.firstName} ${userAccount.lastName}`,
-        email: userAccount.email,
+        id: 'local-user',
+        name: `User`,
+        email: `user@example.com`,
       }
     };
     setOrders([...orders, newOrder]);

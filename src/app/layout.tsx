@@ -6,7 +6,6 @@ import { Header } from '@/components/header';
 import { Toaster } from '@/components/ui/toaster';
 import { ThemeProvider } from '@/components/theme-provider';
 import { LanguageProvider } from '@/context/language-context';
-import { FirebaseClientProvider } from '@/firebase';
 import { AccessibilityProvider } from '@/context/accessibility-context';
 import { Footer } from '@/components/footer';
 
@@ -39,16 +38,14 @@ export default function RootLayout({
         >
           <LanguageProvider>
             <AccessibilityProvider>
-              <FirebaseClientProvider>
-                <CartProvider>
-                  <div className="flex min-h-screen w-full flex-col">
-                    <Header />
-                    <main className="flex-grow">{children}</main>
-                    <Footer />
-                  </div>
-                  <Toaster />
-                </CartProvider>
-              </FirebaseClientProvider>
+              <CartProvider>
+                <div className="flex min-h-screen w-full flex-col">
+                  <Header />
+                  <main className="flex-grow">{children}</main>
+                  <Footer />
+                </div>
+                <Toaster />
+              </CartProvider>
             </AccessibilityProvider>
           </LanguageProvider>
         </ThemeProvider>
