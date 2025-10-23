@@ -1,69 +1,80 @@
 /**
- * @fileoverview Firestore Security Rules for Prototyping.
+ * @fileoverview Firestore Security Rules for the application.
  *
  * Core Philosophy:
- * This ruleset enforces a strict user-ownership model. Each user can only
- * access their own data, with no cross-user access allowed. This ensures
- * privacy and prevents unauthorized data modification.  Schema enforcement is disabled.
+ * This ruleset enforces a strict user-ownership model.  Users can only
+ * access their own data.
  *
  * Data Structure:
- * - /users/{userId}: Stores user profile information.
- * - /users/{userId}/subscriptions/{subscriptionId}: Stores individual subscription details for a user.
+ * All data is nested under /users/{userId}, with user profiles stored
+ * directly and subscriptions stored in a subcollection.
  *
  * Key Security Decisions:
- * - Users can only create, read, update, and delete their own profiles and subscriptions.
- * - Listing of all users is disallowed to prevent information harvesting.
- *
- * Denormalization for Authorization:
- *  - Data required to determine access is denormalized.  The `subscriptionId` is enforced
- * during `create` to match the document ID, ensuring the correct path hierarchy.
+ * - Users can only manage their own profile and subscriptions.
+ * - No user listing is allowed.
  */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
-     * @description Controls access to user profiles.
-     * @path /users/{userId}
-     * @allow (create) - User with UID 'user123' can create their profile at /users/user123 if request.auth.uid == 'user123'.
-     * @allow (get) - User with UID 'user123' can read their profile at /users/user123.
-     * @allow (update) - User with UID 'user123' can update their profile at /users/user123.
-     * @allow (delete) - User with UID 'user123' can delete their profile at /users/user123.
-     * @deny (create) - User with UID 'user456' cannot create a profile at /users/user123.
-     * @deny (get) - User with UID 'user456' cannot read the profile at /users/user123.
-     * @principle Enforces document ownership for all operations on user profiles.
+     * @description Controls access to user profile documents.
+     * @path /databases/{database}/documents/users/{userId}
+     * @allow (create) User with ID 'user123' can create their profile.
+     *    - auth.uid: 'user123'
+     *    - request.resource.data.id: 'user123'
+     * @allow (get) User with ID 'user123' can read their profile.
+     *    - auth.uid: 'user123'
+     * @allow (update) User with ID 'user123' can update their profile.
+     *    - auth.uid: 'user123'
+     * @allow (delete) User with ID 'user123' can delete their profile.
+     *    - auth.uid: 'user123'
+     * @deny (create) User with ID 'user456' cannot create a profile with ID 'user123'.
+     *    - auth.uid: 'user456'
+     *    - request.resource.data.id: 'user123'
+     * @deny (get) User with ID 'user456' cannot read user 'user123' profile.
+     *    - auth.uid: 'user456'
+     * @principle Enforces document ownership for all operations.
      */
     match /users/{userId} {
       function isOwner(userId) {
         return request.auth != null && request.auth.uid == userId;
       }
-      allow create: if isOwner(userId) && request.resource.data.email is string;
+
+      function isExistingOwner(userId) {
+          return isOwner(userId) && resource != null;
+      }
+
       allow get: if isOwner(userId);
       allow list: if false;
-      allow update: if isOwner(userId) && resource != null;
-      allow delete: if isOwner(userId) && resource != null;
-    }
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
+      allow delete: if isExistingOwner(userId);
 
-    /**
-     * @description Controls access to user subscriptions.
-     * @path /users/{userId}/subscriptions/{subscriptionId}
-     * @allow (create) - User with UID 'user123' can create a subscription at /users/user123/subscriptions/sub123 if request.auth.uid == 'user123' and request.resource.data.id == 'sub123'.
-     * @allow (get) - User with UID 'user123' can read their subscription at /users/user123/subscriptions/sub123.
-     * @allow (update) - User with UID 'user123' can update their subscription at /users/user123/subscriptions/sub123.
-     * @allow (delete) - User with UID 'user123' can delete their subscription at /users/user123/subscriptions/sub123.
-     * @deny (create) - User with UID 'user456' cannot create a subscription at /users/user123/subscriptions/sub123.
-     * @deny (get) - User with UID 'user456' cannot read the subscription at /users/user123/subscriptions/sub123.
-     * @principle Enforces document ownership for all operations on user subscriptions, validates relational integrity.
-     */
-    match /users/{userId}/subscriptions/{subscriptionId} {
-      function isOwner(userId) {
-        return request.auth != null && request.auth.uid == userId;
+       /**
+        * @description Controls access to user subscription documents.
+        * @path /databases/{database}/documents/users/{userId}/subscriptions/{subscriptionId}
+        * @allow (create) User with ID 'user123' can create their subscription.
+        *    - auth.uid: 'user123'
+        * @allow (get) User with ID 'user123' can read their subscription.
+        *    - auth.uid: 'user123'
+        * @allow (update) User with ID 'user123' can update their subscription.
+        *    - auth.uid: 'user123'
+        * @allow (delete) User with ID 'user123' can delete their subscription.
+        *    - auth.uid: 'user123'
+        * @deny (create) User with ID 'user456' cannot create a subscription for user 'user123'.
+        *    - auth.uid: 'user456'
+        * @deny (get) User with ID 'user456' cannot read user 'user123' subscription.
+        *    - auth.uid: 'user456'
+        * @principle Enforces document ownership for all operations.
+        */
+      match /subscriptions/{subscriptionId} {
+        allow get: if isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId);
+        allow update: if isExistingOwner(userId);
+        allow delete: if isExistingOwner(userId);
       }
-      allow create: if isOwner(userId) && subscriptionId == request.resource.data.id;
-      allow get: if isOwner(userId);
-      allow list: if isOwner(userId);
-      allow update: if isOwner(userId) && resource != null;
-      allow delete: if isOwner(userId) && resource != null;
     }
   }
 }
