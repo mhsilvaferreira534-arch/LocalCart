@@ -1,4 +1,4 @@
-import data from './placeholder-images.json';
+import placeholderData from './placeholder-images.json';
 
 export type ImagePlaceholder = {
   id: string;
@@ -7,9 +7,11 @@ export type ImagePlaceholder = {
   imageHint: string;
 };
 
+// Explicitly type the imported data to match the structure of your JSON file
+const data: { placeholderImages: ImagePlaceholder[] } = placeholderData;
+
 export const placeholderImages: ImagePlaceholder[] = data.placeholderImages;
 
-
-export const getPlaceholderImage = (id: string) => {
+export const getPlaceholderImage = (id: string): ImagePlaceholder | undefined => {
   return placeholderImages.find(img => img.id === id);
-}
+};
