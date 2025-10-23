@@ -104,7 +104,7 @@ export default function OrdersPage() {
                           </div>
                            <div className="flex justify-between">
                               <span>{t('shipping.label')}</span>
-                              <span>{order.shippingCost === 0 ? t('shipping.free') : `$${order.shippingCost.toFixed(2)}`}</span>
+                              <span>{(order.shippingCost ?? 0) === 0 ? t('shipping.free') : `$${(order.shippingCost ?? 0).toFixed(2)}`}</span>
                           </div>
                            <div className="flex justify-between font-bold">
                               <span>{t('cart.total')}</span>
