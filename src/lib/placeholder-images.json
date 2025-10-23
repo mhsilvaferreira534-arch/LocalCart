@@ -15,7 +15,7 @@
     {
       "id": "backpack",
       "description": "A minimalist backpack for everyday use",
-      "imageUrl": "https://images.unsplash.com/photo-1553062407-98eeb68c6a62?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageUrl": "https://images.unsplash.com/photo-1622260614153-03223fb72052?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8bW9jaGlsYXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=500",
       "imageHint": "durable backpack"
     },
     {
@@ -27,19 +27,19 @@
     {
       "id": "smartwatch",
       "description": "A sleek smartwatch with fitness tracking",
-      "imageUrl": "https://images.unsplash.com/photo-1654208398202-1edef1cf23b5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxzbGVlayUyMHNtYXJ0d2F0Y2h8ZW58MHx8fHwxNzYxMDEwODE4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8c21hcnR3YXRjaHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=500",
       "imageHint": "sleek smartwatch"
     },
     {
       "id": "speaker",
       "description": "A portable wireless bluetooth speaker",
-      "imageUrl": "https://images.unsplash.com/photo-1591452706295-06d0d6abc3aa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx3aXJlbGVzcyUyMHNwZWFrZXJ8ZW58MHx8fHwxNzYxMDEwODE4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1529359744902-86b2ab9edaea?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fGNhaXhhJTIwZGUlMjBzb218ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=500",
       "imageHint": "wireless speaker"
     },
     {
       "id": "mug",
       "description": "A ceramic coffee mug",
-      "imageUrl": "https://images.unsplash.com/photo-1616241673347-67fb5dfa3167?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjZXJhbWljJTIwbXVnfGVufDB8fHx8MTc2MTAwMTA4M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1739467516242-530496b2f9c8?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzZ8fGNhbmVjYSUyMHRlcnJhfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=500",
       "imageHint": "ceramic mug"
     },
     {
@@ -87,25 +87,25 @@
     {
       "id": "gourmet-coffee",
       "description": "A bag of gourmet coffee beans",
-      "imageUrl": "https://images.unsplash.com/photo-1502462041640-b3d7e50d0662?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mjh8fGNvZmZlZXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=500",
+      "imageUrl": "https://i.ibb.co/6gCHbSP/pexels-anete-lusina-5240336.jpg",
       "imageHint": "coffee beans"
     },
     {
       "id": "handmade-soap",
       "description": "A bar of handmade artisan soap",
-      "imageUrl": "https://images.unsplash.com/photo-1618840313409-66c0d92d6f26?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8c2Fib25ldGV8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=500",
+      "imageUrl": "https://i.ibb.co/hCKg3ks/pexels-karolina-grabowska-4210315-1.jpg",
       "imageHint": "handmade soap"
     },
     {
       "id": "linen-shirt",
       "description": "A natural-colored linen shirt",
-      "imageUrl": "https://plus.unsplash.com/premium_photo-1691367279381-0bc5f1048916?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8Y2FtaXNhJTIwbGluaG98ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=500",
+      "imageUrl": "https://images.unsplash.com/photo-1622445275463-afa8ab342834?q=80&w=1964&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "linen shirt"
     },
     {
       "id": "local-honey",
       "description": "A jar of local organic honey",
-      "imageUrl": "https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageUrl": "https://i.ibb.co/qxv1MhG/pexels-pixabay-264771-1.jpg",
       "imageHint": "local honey"
     }
   ]
