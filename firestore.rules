@@ -1,162 +1,69 @@
 /**
- * @fileoverview Firestore Security Rules for LocalCart application.
+ * @fileoverview Firestore Security Rules for Prototyping.
  *
  * Core Philosophy:
- * This ruleset enforces a strict user-ownership model for user profiles,
- * orders, and order items. Product data and product reviews are publicly
- * readable, but writing access is restricted.
+ * This ruleset enforces a strict user-ownership model. Each user can only
+ * access their own data, with no cross-user access allowed. This ensures
+ * privacy and prevents unauthorized data modification.  Schema enforcement is disabled.
  *
  * Data Structure:
- * - /users/{userId}: Stores user profile data. Only the user can read/write
- *   their own profile.
- * - /products/{productId}: Stores product information. This collection is
- *   publicly readable.
- * - /users/{userId}/orders/{orderId}: Stores orders placed by users. Only the
- *   user can access their orders.
- * - /users/{userId}/orders/{orderId}/orderItems/{orderItemId}: Stores items
- *   within an order. Only the user can access items in their orders.
- * - /products/{productId}/productReviews/{productReviewId}: Stores product
- *   reviews. Publicly readable, but requires authentication to create, update,
- *   or delete. `userId` is denormalized from the user who wrote the review.
+ * - /users/{userId}: Stores user profile information.
+ * - /users/{userId}/subscriptions/{subscriptionId}: Stores individual subscription details for a user.
  *
  * Key Security Decisions:
- * - Users can only access their own data under /users/{userId}.
- * - Products are publicly readable.
- * - Product reviews are publicly readable.
- * - No listing of users is allowed.
+ * - Users can only create, read, update, and delete their own profiles and subscriptions.
+ * - Listing of all users is disallowed to prevent information harvesting.
  *
  * Denormalization for Authorization:
- * - Product reviews denormalize the `userId` of the reviewer to allow
- *   authorization checks without additional `get()` calls.
- *
- * Structural Segregation:
- * - User-specific data is stored under /users/{userId}, ensuring clear
- *   separation of private data.
+ *  - Data required to determine access is denormalized.  The `subscriptionId` is enforced
+ * during `create` to match the document ID, ensuring the correct path hierarchy.
  */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
-     * @description Controls access to user profile documents.
+     * @description Controls access to user profiles.
      * @path /users/{userId}
-     * @allow (create) - User with ID 'user123' can create their profile.
-     *    request.auth.uid == 'user123'
-     *    request.resource.data.id == 'user123'
-     * @allow (get, update, delete, list) - User with ID 'user123' can read, update, and delete their profile.
-     *    request.auth.uid == 'user123'
-     *    resource.data.id == 'user123'
-     * @deny (create) - User with ID 'user456' cannot create a profile for 'user123'.
-     *    request.auth.uid == 'user456'
-     *    request.resource.data.id == 'user123'
-     * @principle Enforces document ownership for user profiles.
+     * @allow (create) - User with UID 'user123' can create their profile at /users/user123 if request.auth.uid == 'user123'.
+     * @allow (get) - User with UID 'user123' can read their profile at /users/user123.
+     * @allow (update) - User with UID 'user123' can update their profile at /users/user123.
+     * @allow (delete) - User with UID 'user123' can delete their profile at /users/user123.
+     * @deny (create) - User with UID 'user456' cannot create a profile at /users/user123.
+     * @deny (get) - User with UID 'user456' cannot read the profile at /users/user123.
+     * @principle Enforces document ownership for all operations on user profiles.
      */
     match /users/{userId} {
       function isOwner(userId) {
         return request.auth != null && request.auth.uid == userId;
       }
-
-      function isExistingOwner(userId) {
-        return isOwner(userId) && resource != null;
-      }
-
+      allow create: if isOwner(userId) && request.resource.data.email is string;
       allow get: if isOwner(userId);
-      allow list: if false; // Listing users is not permitted.
-      allow create: if isOwner(userId) && request.resource.data.id == userId;
-      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
-      allow delete: if isExistingOwner(userId);
+      allow list: if false;
+      allow update: if isOwner(userId) && resource != null;
+      allow delete: if isOwner(userId) && resource != null;
     }
 
     /**
-     * @description Controls access to product documents.
-     * @path /products/{productId}
-     * @allow (get, list) - Any user can read product information.
-     * @deny (create, update, delete) - Only authenticated users can create, update, or delete products. // TODO: Add admin role check in the future.
-     * @principle Allows public read access to product information, restricts write access.
+     * @description Controls access to user subscriptions.
+     * @path /users/{userId}/subscriptions/{subscriptionId}
+     * @allow (create) - User with UID 'user123' can create a subscription at /users/user123/subscriptions/sub123 if request.auth.uid == 'user123' and request.resource.data.id == 'sub123'.
+     * @allow (get) - User with UID 'user123' can read their subscription at /users/user123/subscriptions/sub123.
+     * @allow (update) - User with UID 'user123' can update their subscription at /users/user123/subscriptions/sub123.
+     * @allow (delete) - User with UID 'user123' can delete their subscription at /users/user123/subscriptions/sub123.
+     * @deny (create) - User with UID 'user456' cannot create a subscription at /users/user123/subscriptions/sub123.
+     * @deny (get) - User with UID 'user456' cannot read the subscription at /users/user123/subscriptions/sub123.
+     * @principle Enforces document ownership for all operations on user subscriptions, validates relational integrity.
      */
-    match /products/{productId} {
-      allow get, list: if true;
-      allow create, update, delete: if false; // TODO: Add admin role check in the future.
-    }
-
-    /**
-     * @description Controls access to order documents under a user.
-     * @path /users/{userId}/orders/{orderId}
-     * @allow (create, get, list, update, delete) - Only the user can manage their orders.
-     *    request.auth.uid == userId
-     * @deny (create) - User with ID 'user456' cannot create an order for 'user123'.
-     *    request.auth.uid == 'user456'
-     *    request.resource.data.userId == 'user123'
-     * @principle Enforces document ownership for orders.
-     */
-    match /users/{userId}/orders/{orderId} {
+    match /users/{userId}/subscriptions/{subscriptionId} {
       function isOwner(userId) {
         return request.auth != null && request.auth.uid == userId;
       }
-
-      function isExistingOwner(userId) {
-        return isOwner(userId) && resource != null;
-      }
-
-      allow get, list: if isOwner(userId);
-      allow create: if isOwner(userId) && request.resource.data.userId == userId;
-      allow update: if isExistingOwner(userId) && request.resource.data.userId == userId;
-      allow delete: if isExistingOwner(userId);
-    }
-
-    /**
-     * @description Controls access to order item documents under an order.
-     * @path /users/{userId}/orders/{orderId}/orderItems/{orderItemId}
-     * @allow (create, get, list, update, delete) - Only the user can manage their order items.
-     *    request.auth.uid == userId
-     * @deny (create) - User with ID 'user456' cannot create an orderItem for orderId for user 'user123'.
-     *    request.auth.uid == 'user456'
-     *    request.resource.data.orderId == 'orderId' && request.resource.data.userId == 'user123'
-     * @principle Enforces document ownership for order items.
-     */
-    match /users/{userId}/orders/{orderId}/orderItems/{orderItemId} {
-      function isOwner(userId) {
-        return request.auth != null && request.auth.uid == userId;
-      }
-
-      function isExistingOwner(userId) {
-        return isOwner(userId) && resource != null;
-      }
-
-      allow get, list: if isOwner(userId);
-      allow create: if isOwner(userId);
-      allow update: if isExistingOwner(userId);
-      allow delete: if isExistingOwner(userId);
-    }
-
-    /**
-     * @description Controls access to product review documents under a product.
-     * @path /products/{productId}/productReviews/{productReviewId}
-     * @allow (get, list) - Any user can read product reviews.
-     * @allow (create) - Any authenticated user can create a product review for a specific product.
-     * @allow (update, delete) - Only the user who created the review can update or delete it.
-     * @deny (update, delete) - User with ID 'user456' cannot modify a review created by 'user123'.
-     *    request.auth.uid == 'user456'
-     *    resource.data.userId == 'user123'
-     * @principle Allows public read access to product reviews, enforces ownership for updates and deletes.
-     */
-    match /products/{productId}/productReviews/{productReviewId} {
-      function isSignedIn() {
-        return request.auth != null;
-      }
-
-      function isOwner(userId) {
-        return isSignedIn() && request.auth.uid == userId;
-      }
-
-      function isExistingOwner(userId) {
-        return isOwner(userId) && resource != null && resource.data.userId == userId;
-      }
-
-      allow get, list: if true;
-      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
-      allow update: if isExistingOwner(resource.data.userId);
-      allow delete: if isExistingOwner(resource.data.userId);
+      allow create: if isOwner(userId) && subscriptionId == request.resource.data.id;
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      allow update: if isOwner(userId) && resource != null;
+      allow delete: if isOwner(userId) && resource != null;
     }
   }
 }
