@@ -99,18 +99,20 @@ export function Cart() {
         <ScrollArea className="flex-1 px-6">
             <div className="flex flex-col gap-4 py-4">
             {cart.map((item) => {
-              const image = getPlaceholderImage(item.imageUrlId);
+              const imagePlaceholder = getPlaceholderImage(item.imageUrlId);
+              const imageUrl = item.imageUrl || imagePlaceholder?.imageUrl;
+              const imageHint = item.imageUrl ? item.name : imagePlaceholder?.imageHint;
               return (
                 <div key={item.id} className="flex items-start justify-between gap-4">
                     <div className="flex items-start gap-4">
-                        {image && (
+                        {imageUrl && (
                             <div className="relative h-20 w-20 overflow-hidden rounded-md">
                                 <Image
-                                src={image.imageUrl}
+                                src={imageUrl}
                                 alt={item.name}
                                 fill
                                 className="object-cover"
-                                data-ai-hint={image.imageHint}
+                                data-ai-hint={imageHint}
                                 />
                             </div>
                         )}
@@ -206,5 +208,3 @@ export function Cart() {
     </SheetContent>
   );
 }
-
-    

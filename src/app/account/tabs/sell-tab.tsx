@@ -50,6 +50,7 @@ const productSchema = z.object({
   category: z.string().min(1, { message: "errors.category_required" }),
   stock: z.coerce.number().min(0, { message: "errors.stock_required" }),
   region: z.string().min(1, { message: "errors.region_required" }),
+  imageUrl: z.string().url({ message: "errors.imageUrl_invalid" }).optional().or(z.literal('')),
 });
 
 type ProductFormValues = z.infer<typeof productSchema>;
@@ -69,6 +70,7 @@ export function SellTab() {
       ...data,
       id: `user-prod-${Date.now()}`,
       imageUrlId: 'placeholder', // Using a generic placeholder
+      imageUrl: data.imageUrl || undefined,
       reviews: [],
       tags: [],
       seller: { // Using mock seller data
@@ -100,75 +102,88 @@ export function SellTab() {
             <DialogTrigger asChild>
               <Button>{t('account.sell.add_button')}</Button>
             </DialogTrigger>
-            <DialogContent className="sm:max-w-[425px]">
+            <DialogContent className="sm:max-w-md">
               <DialogHeader>
                 <DialogTitle>{t('account.sell.add_title')}</DialogTitle>
               </DialogHeader>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="grid gap-4 py-4">
-                <div className="grid grid-cols-4 items-center gap-4">
-                  <Label htmlFor="name" className="text-right">{t('account.sell.form.name')}</Label>
-                  <div className="col-span-3">
-                    <Input id="name" {...form.register('name')} />
-                    {form.formState.errors.name && <p className="text-sm text-destructive mt-1">{t(`account.sell.${form.formState.errors.name.message}`)}</p>}
-                  </div>
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 py-4">
+                <div className="space-y-2">
+                  <Label htmlFor="name">{t('account.sell.form.name')}</Label>
+                  <Input id="name" {...form.register('name')} />
+                  {form.formState.errors.name && <p className="text-sm text-destructive mt-1">{t(`account.sell.${form.formState.errors.name.message}`)}</p>}
                 </div>
-                <div className="grid grid-cols-4 items-center gap-4">
-                  <Label htmlFor="description" className="text-right">{t('account.sell.form.description')}</Label>
-                  <div className="col-span-3">
-                    <Textarea id="description" {...form.register('description')} />
-                     {form.formState.errors.description && <p className="text-sm text-destructive mt-1">{t(`account.sell.${form.formState.errors.description.message}`)}</p>}
-                  </div>
+
+                <div className="space-y-2">
+                   <Label htmlFor="imageUrl">{t('account.sell.form.imageUrl')}</Label>
+                   <Input id="imageUrl" {...form.register('imageUrl')} placeholder="https://..." />
+                   {form.formState.errors.imageUrl && <p className="text-sm text-destructive mt-1">{t(`account.sell.${form.formState.errors.imageUrl.message}`)}</p>}
                 </div>
-                 <div className="grid grid-cols-4 items-center gap-4">
-                  <Label htmlFor="longDescription" className="text-right">{t('account.sell.form.longDescription')}</Label>
-                  <div className="col-span-3">
-                    <Textarea id="longDescription" {...form.register('longDescription')} />
-                     {form.formState.errors.longDescription && <p className="text-sm text-destructive mt-1">{t(`account.sell.${form.formState.errors.longDescription.message}`)}</p>}
-                  </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="description">{t('account.sell.form.description')}</Label>
+                  <Textarea id="description" {...form.register('description')} />
+                  {form.formState.errors.description && <p className="text-sm text-destructive mt-1">{t(`account.sell.${form.formState.errors.description.message}`)}</p>}
                 </div>
-                <div className="grid grid-cols-4 items-center gap-4">
-                  <Label htmlFor="price" className="text-right">{t('account.sell.form.price')}</Label>
-                  <div className="col-span-3">
-                    <Input id="price" type="number" step="0.01" {...form.register('price')} />
-                     {form.formState.errors.price && <p className="text-sm text-destructive mt-1">{t(`account.sell.${form.formState.errors.price.message}`)}</p>}
-                  </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="longDescription">{t('account.sell.form.longDescription')}</Label>
+                  <Textarea id="longDescription" {...form.register('longDescription')} />
+                  {form.formState.errors.longDescription && <p className="text-sm text-destructive mt-1">{t(`account.sell.${form.formState.errors.longDescription.message}`)}</p>}
                 </div>
-                 <div className="grid grid-cols-4 items-center gap-4">
-                  <Label htmlFor="stock" className="text-right">{t('account.sell.form.stock')}</Label>
-                  <div className="col-span-3">
-                    <Input id="stock" type="number" {...form.register('stock')} />
-                     {form.formState.errors.stock && <p className="text-sm text-destructive mt-1">{t(`account.sell.${form.formState.errors.stock.message}`)}</p>}
-                  </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                        <Label htmlFor="price">{t('account.sell.form.price')}</Label>
+                        <Input id="price" type="number" step="0.01" {...form.register('price')} />
+                        {form.formState.errors.price && <p className="text-sm text-destructive mt-1">{t(`account.sell.${form.formState.errors.price.message}`)}</p>}
+                    </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="stock">{t('account.sell.form.stock')}</Label>
+                        <Input id="stock" type="number" {...form.register('stock')} />
+                        {form.formState.errors.stock && <p className="text-sm text-destructive mt-1">{t(`account.sell.${form.formState.errors.stock.message}`)}</p>}
+                    </div>
                 </div>
-                <div className="grid grid-cols-4 items-center gap-4">
-                  <Label htmlFor="category" className="text-right">{t('account.sell.form.category')}</Label>
-                  <div className="col-span-3">
-                    <Select onValueChange={(value) => form.setValue('category', value)}>
-                      <SelectTrigger>
-                        <SelectValue placeholder={t('account.sell.form.select_category')} />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {categories.map((cat) => <SelectItem key={cat} value={cat}>{t(`categories.${cat.toLowerCase()}`)}</SelectItem>)}
-                      </SelectContent>
-                    </Select>
-                     {form.formState.errors.category && <p className="text-sm text-destructive mt-1">{t(`account.sell.${form.formState.errors.category.message}`)}</p>}
-                  </div>
+
+                 <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                        <Label htmlFor="category">{t('account.sell.form.category')}</Label>
+                        <Controller
+                            name="category"
+                            control={form.control}
+                            render={({ field }) => (
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                <SelectTrigger>
+                                <SelectValue placeholder={t('account.sell.form.select_category')} />
+                                </SelectTrigger>
+                                <SelectContent>
+                                {categories.map((cat) => <SelectItem key={cat} value={cat}>{t(`categories.${cat.toLowerCase()}`)}</SelectItem>)}
+                                </SelectContent>
+                            </Select>
+                            )}
+                        />
+                        {form.formState.errors.category && <p className="text-sm text-destructive mt-1">{t(`account.sell.${form.formState.errors.category.message}`)}</p>}
+                    </div>
+                     <div className="space-y-2">
+                        <Label htmlFor="region">{t('account.sell.form.region')}</Label>
+                         <Controller
+                            name="region"
+                            control={form.control}
+                            render={({ field }) => (
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <SelectTrigger>
+                                <SelectValue placeholder={t('account.sell.form.select_region')} />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {regions.map((reg) => <SelectItem key={reg} value={reg}>{reg}</SelectItem>)}
+                            </SelectContent>
+                            </Select>
+                            )}
+                        />
+                        {form.formState.errors.region && <p className="text-sm text-destructive mt-1">{t(`account.sell.${form.formState.errors.region.message}`)}</p>}
+                    </div>
                 </div>
-                <div className="grid grid-cols-4 items-center gap-4">
-                  <Label htmlFor="region" className="text-right">{t('account.sell.form.region')}</Label>
-                  <div className="col-span-3">
-                    <Select onValueChange={(value) => form.setValue('region', value)}>
-                      <SelectTrigger>
-                        <SelectValue placeholder={t('account.sell.form.select_region')} />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {regions.map((reg) => <SelectItem key={reg} value={reg}>{reg}</SelectItem>)}
-                      </SelectContent>
-                    </Select>
-                     {form.formState.errors.region && <p className="text-sm text-destructive mt-1">{t(`account.sell.${form.formState.errors.region.message}`)}</p>}
-                  </div>
-                </div>
-                <DialogFooter>
+                
+                <DialogFooter className="pt-4">
                   <DialogClose asChild>
                     <Button type="button" variant="secondary">{t('account.sell.form.cancel')}</Button>
                   </DialogClose>
@@ -194,5 +209,3 @@ export function SellTab() {
     </Card>
   );
 }
-
-    

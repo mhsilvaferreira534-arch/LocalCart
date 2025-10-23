@@ -47,7 +47,10 @@ export function ProductCard({ product }: ProductCardProps) {
   const { toast } = useToast();
   const { t } = useLanguage();
   const { wishlist, toggleWishlist } = useWishlist();
-  const image = getPlaceholderImage(product.imageUrlId);
+  const imagePlaceholder = getPlaceholderImage(product.imageUrlId);
+  const imageUrl = product.imageUrl || imagePlaceholder?.imageUrl;
+  const imageHint = product.imageUrl ? product.name : imagePlaceholder?.imageHint;
+
 
   const isInWishlist = wishlist.some(item => item.id === product.id);
   
@@ -65,7 +68,7 @@ export function ProductCard({ product }: ProductCardProps) {
       });
       return;
     }
-    addItem({ id: product.id, name: product.name, price: product.price, imageUrlId: product.imageUrlId, sellerId: product.seller.id });
+    addItem({ id: product.id, name: product.name, price: product.price, imageUrlId: product.imageUrlId, imageUrl: product.imageUrl });
     toast({
       title: t('product.added_to_cart_title'),
       description: t('product.added_to_cart_desc', { name: product.name }),
@@ -86,14 +89,14 @@ export function ProductCard({ product }: ProductCardProps) {
       <Link href={`/products/${product.id}`} className="flex h-full flex-col">
         <CardHeader className="p-0">
           <div className="aspect-square relative w-full overflow-hidden rounded-t-xl">
-              {image && (
+              {imageUrl && (
                 <Image
-                src={image.imageUrl}
+                src={imageUrl}
                 alt={product.name}
                 fill
                 className="object-cover transition-transform duration-300 group-hover:scale-105"
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                data-ai-hint={image.imageHint}
+                data-ai-hint={imageHint}
                 />
               )}
               <Button 

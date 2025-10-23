@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Button } from "@/components/ui/button";
@@ -21,7 +22,7 @@ export function AddToCartButton({ product }: { product: Product }) {
       });
       return;
     }
-    addItem({ id: product.id, name: product.name, price: product.price, imageUrlId: product.imageUrlId, sellerId: product.seller.id });
+    addItem({ id: product.id, name: product.name, price: product.price, imageUrlId: product.imageUrlId, imageUrl: product.imageUrl, sellerId: product.seller.id });
     toast({
       title: t('product.added_to_cart_title'),
       description: t('product.added_to_cart_desc', { name: product.name }),

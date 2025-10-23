@@ -22,6 +22,7 @@ import { collection } from 'firebase/firestore';
 import useLocalStorage from '@/hooks/use-local-storage';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { getPlaceholderImage } from '@/lib/placeholder-images';
 
 
 interface ProductDetailsClientProps {
@@ -61,7 +62,7 @@ const AddressIcon = ({ type }: { type: Address['type'] }) => {
   }
 };
 
-export function ProductDetailsClient({ product, image }: ProductDetailsClientProps) {
+export function ProductDetailsClient({ product }: ProductDetailsClientProps) {
   const { t } = useLanguage();
   const { wishlist, toggleWishlist } = useWishlist();
   const { toast } = useToast();
@@ -99,6 +100,11 @@ export function ProductDetailsClient({ product, image }: ProductDetailsClientPro
     description: t(`products.${product.id}.description`),
     longDescription: t(`products.${product.id}.longDescription`),
   };
+  
+  const imagePlaceholder = getPlaceholderImage(localizedProduct.imageUrlId);
+  const imageUrl = localizedProduct.imageUrl || imagePlaceholder?.imageUrl;
+  const imageHint = localizedProduct.imageUrl ? localizedProduct.name : imagePlaceholder?.imageHint;
+
 
   const handleWishlistToggle = () => {
     toggleWishlist(product);
@@ -113,14 +119,14 @@ export function ProductDetailsClient({ product, image }: ProductDetailsClientPro
       <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-start">
         <div className="flex flex-col gap-4">
           <div className="aspect-square relative w-full overflow-hidden rounded-xl shadow-lg">
-            {image && (
+            {imageUrl && (
               <Image
-                src={image.imageUrl}
+                src={imageUrl}
                 alt={localizedProduct.name}
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 50vw"
-                data-ai-hint={image.imageHint}
+                data-ai-hint={imageHint}
                 priority
               />
             )}
@@ -232,5 +238,3 @@ export function ProductDetailsClient({ product, image }: ProductDetailsClientPro
     </div>
   );
 }
-
-    

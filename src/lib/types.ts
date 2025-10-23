@@ -16,6 +16,7 @@ export type Product = {
   longDescription: string;
   price: number;
   imageUrlId: string;
+  imageUrl?: string;
   category: 'Office' | 'Accessories' | 'Electronics' | 'Home' | 'Bakery' | 'Food' | 'Apparel' | 'Other';
   reviews: Review[];
   seller: Seller;
@@ -39,6 +40,7 @@ export type CartItem = {
   name:string;
   price: number;
   imageUrlId: string;
+  imageUrl?: string;
   quantity: number;
   sellerId?: string;
 };
