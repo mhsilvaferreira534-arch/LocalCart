@@ -35,7 +35,7 @@ const nextConfig: NextConfig = {
         pathname: '/**',
       },
       {
-        protocol: 'https',
+        protocol: 'https'
         hostname: 'i.ibb.co',
         port: '',
         pathname: '/**',
@@ -45,3 +45,5 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+    
